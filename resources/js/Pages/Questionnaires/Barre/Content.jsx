@@ -1,5 +1,13 @@
 import { formatDateShort } from '@/Utils/dateFormatter';
 
+export const QUESTIONS = {
+    sustenta_60_segundos: '1. O paciente consegue permanecer em decúbito ventral, mantendo ambos os joelhos flexionados aproximadamente a 90°, com as pernas elevadas durante 60 segundos?',
+    queda_progressiva: '2. Durante a execução da manobra, observa-se queda progressiva de uma ou ambas as pernas?',
+    tremor_oscilacao: '3. O paciente apresenta tremor, oscilação ou dificuldade para manter as pernas elevadas?',
+    assimetria: '4. Observa-se assimetria da força muscular ou da capacidade de sustentação entre os membros inferiores?',
+    interrupcao: '5. Durante a manobra, o paciente apresentou queda de uma ou ambas as pernas, perda da posição ou incapacidade de completar o tempo solicitado?',
+};
+
 export const ALTERACOES = [
     ['queda_progressiva_direita', 'Queda progressiva da perna direita'],
     ['queda_progressiva_esquerda', 'Queda progressiva da perna esquerda'],
@@ -28,18 +36,56 @@ export function Instructions() {
     </div>;
 }
 const yesNo = value => value === true || value === 1 ? 'Sim' : value === false || value === 0 ? 'Não' : 'Não informado';
-const withSides = (value, sides) => yesNo(value) + (value && sides?.length ? ` — ${sides.join(', ')}` : '');
+const conditionalAnswer = (applies, value) => {
+    if (yesNo(applies) === 'Não') return 'Não se aplica';
+    return value || 'Não informado';
+};
+const seconds = value => value != null && value !== '' ? `${value} segundos` : null;
+
 export function Results({ questionnaire: q, compact = false }) {
     const rows = [
-        ['Sustenta as pernas elevadas por 60 segundos', yesNo(q.sustenta_60_segundos)],
-        ['Queda progressiva de uma ou ambas as pernas', withSides(q.queda_progressiva, q.queda_lados)],
-        ['Tremor, oscilação ou dificuldade para manter as pernas elevadas', withSides(q.tremor_oscilacao, q.tremor_lados)],
-        ['Assimetria da força ou da capacidade de sustentação', yesNo(q.assimetria) + (q.assimetria && q.assimetria_lado ? ` — maior comprometimento: ${q.assimetria_lado}` : '')],
-        ['Queda, perda da posição ou incapacidade de completar o tempo solicitado', withSides(q.interrupcao, q.interrupcao_lados)],
-        ['Tempo até a queda ou interrupção — membro inferior direito', q.interrupcao && q.tempo_direito_segundos != null ? `${q.tempo_direito_segundos} segundos` : q.interrupcao ? 'Não informado' : 'Não se aplica'],
-        ['Tempo até a queda ou interrupção — membro inferior esquerdo', q.interrupcao && q.tempo_esquerdo_segundos != null ? `${q.tempo_esquerdo_segundos} segundos` : q.interrupcao ? 'Não informado' : 'Não se aplica'],
+        [QUESTIONS.sustenta_60_segundos, yesNo(q.sustenta_60_segundos)],
+        [QUESTIONS.queda_progressiva, yesNo(q.queda_progressiva), [
+            ['Lado observado (queda progressiva)', conditionalAnswer(q.queda_progressiva, q.queda_lados?.join(', '))],
+        ]],
+        [QUESTIONS.tremor_oscilacao, yesNo(q.tremor_oscilacao), [
+            ['Lado observado (tremor, oscilação ou dificuldade)', conditionalAnswer(q.tremor_oscilacao, q.tremor_lados?.join(', '))],
+        ]],
+        [QUESTIONS.assimetria, yesNo(q.assimetria), [
+            ['Maior comprometimento', conditionalAnswer(q.assimetria, q.assimetria_lado)],
+        ]],
+        [QUESTIONS.interrupcao, yesNo(q.interrupcao), [
+            ['Membro inferior afetado', conditionalAnswer(q.interrupcao, q.interrupcao_lados?.length === 2 ? 'Bilateral' : q.interrupcao_lados?.[0])],
+            ['Tempo até a queda ou interrupção — membro inferior direito', conditionalAnswer(q.interrupcao, seconds(q.tempo_direito_segundos))],
+            ['Tempo até a queda ou interrupção — membro inferior esquerdo', conditionalAnswer(q.interrupcao, seconds(q.tempo_esquerdo_segundos))],
+        ]],
     ];
-    return <div className={compact ? 'space-y-2 text-xs' : 'space-y-5'}><dl className={compact ? 'space-y-2' : 'space-y-4'}>{rows.map(([label, value]) => <div key={label}><dt className="font-semibold">{label}</dt><dd className="mt-1 whitespace-pre-wrap break-words">{value}</dd></div>)}</dl><div><h4 className="font-semibold">Tipo de alteração observada</h4>{q.alteracoes?.length ? <ul className="mt-1 list-disc space-y-1 pl-5">{ALTERACOES.filter(([key]) => q.alteracoes.includes(key)).map(([key, label]) => <li key={key}>{label}</li>)}</ul> : <p className="mt-1">Não informado</p>}</div></div>;
+    const selectedAlterations = ALTERACOES.filter(([key]) => q.alteracoes?.includes(key));
+
+    return <div className={compact ? 'space-y-3 text-xs' : 'space-y-5'}>
+        <dl className={compact ? 'space-y-3' : 'space-y-5'}>
+            {rows.map(([label, answer, details]) => (
+                <div key={label}>
+                    <dt className="font-semibold">{label}</dt>
+                    <dd className="mt-1">{answer}</dd>
+                    {details && <dd className="mt-2 pl-3">
+                        <dl className="space-y-1">
+                            {details.map(([detail, value]) => <div key={detail}>
+                                <dt className="inline font-semibold">{detail}</dt>{' '}
+                                <dd className="inline">— {value}</dd>
+                            </div>)}
+                        </dl>
+                    </dd>}
+                </div>
+            ))}
+        </dl>
+        <div>
+            <h4 className="font-semibold">Tipo de alteração observada</h4>
+            {selectedAlterations.length ? <ul className="mt-1 list-disc space-y-1 pl-5">
+                {selectedAlterations.map(([key, label]) => <li key={key}>{label}</li>)}
+            </ul> : <p className="mt-1">Não informado</p>}
+        </div>
+    </div>;
 }
 
 export function PatientDetails({ questionnaire: q }) {

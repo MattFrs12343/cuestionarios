@@ -138,7 +138,7 @@ export default function MingazziniIndex({
         setExportingId(questionnaire.id);
         try {
             const { exportQuestionnaireToJPG } = await import('@/Utils/exportMotorManeuver');
-            await exportQuestionnaireToJPG(questionnaire, 'mingazzini', 'questionario_mingazzini', questionnaire.nome_completo);
+            await exportQuestionnaireToJPG(questionnaire, 'mingazzini', 'questionario_mingazzini', questionnaire.nome_completo, questionnaire.assinatura_paciente_url);
         } catch (error) {
             console.error('Error al exportar:', error);
             alert('Erro ao exportar o questionário. Por favor, tente novamente.');

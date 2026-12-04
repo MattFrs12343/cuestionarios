@@ -7,7 +7,7 @@ import AnexosUploader from '@/Components/AnexosUploader';
 import useDraftAutosave from '@/Hooks/useDraftAutosave';
 import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 import { upperAll } from '@/Utils/uppercase';
-import { Instructions, ALTERACOES } from './Content';
+import { Instructions, ALTERACOES, QUESTIONS } from './Content';
 
 const inputClass = "w-full rounded-md border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:ring-blue-600 dark:border-zinc-500 dark:bg-zinc-600 dark:text-zinc-100";
 const dateValue = value => value ? value.slice(0, 10) : '';
@@ -86,12 +86,12 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
                 </div></Section>
                 <Section id="instrucoes" title="Instruções de Aplicação"><Instructions /></Section>
                 <Section id="avaliacao" title="Avaliação dos Membros Inferiores"><div className="space-y-7">
-                    <div>{yesNo('sustenta_60_segundos', '1. O paciente consegue permanecer em decúbito ventral, mantendo ambos os joelhos flexionados aproximadamente a 90°, com as pernas elevadas durante 60 segundos?')}</div>
-                    <div>{yesNo('queda_progressiva', '2. Durante a execução da manobra, observa-se queda progressiva de uma ou ambas as pernas?')}{data.queda_progressiva === true && sides('queda_lados')}</div>
-                    <div>{yesNo('tremor_oscilacao', '3. O paciente apresenta tremor, oscilação ou dificuldade para manter as pernas elevadas?')}{data.tremor_oscilacao === true && sides('tremor_lados')}</div>
-                    <div>{yesNo('assimetria', '4. Observa-se assimetria da força muscular ou da capacidade de sustentação entre os membros inferiores?')}{data.assimetria === true && <div className="mt-3"><Field name="assimetria_lado" label="Maior comprometimento" errors={errors}><select id="assimetria_lado" value={data.assimetria_lado} onChange={e => setData('assimetria_lado', e.target.value)} className={inputClass}><option value="">Selecione...</option><option value="Direita">À direita</option><option value="Esquerda">À esquerda</option></select></Field></div>}</div>
+                    <div>{yesNo('sustenta_60_segundos', QUESTIONS.sustenta_60_segundos)}</div>
+                    <div>{yesNo('queda_progressiva', QUESTIONS.queda_progressiva)}{data.queda_progressiva === true && sides('queda_lados')}</div>
+                    <div>{yesNo('tremor_oscilacao', QUESTIONS.tremor_oscilacao)}{data.tremor_oscilacao === true && sides('tremor_lados')}</div>
+                    <div>{yesNo('assimetria', QUESTIONS.assimetria)}{data.assimetria === true && <div className="mt-3"><Field name="assimetria_lado" label="Maior comprometimento" errors={errors}><select id="assimetria_lado" value={data.assimetria_lado} onChange={e => setData('assimetria_lado', e.target.value)} className={inputClass}><option value="">Selecione...</option><option value="Direita">À direita</option><option value="Esquerda">À esquerda</option></select></Field></div>}</div>
                     <div className="space-y-5">
-                        {yesNo('interrupcao', '5. Durante a manobra, o paciente apresentou queda de uma ou ambas as pernas, perda da posição ou incapacidade de completar o tempo solicitado?')}
+                        {yesNo('interrupcao', QUESTIONS.interrupcao)}
                         <fieldset disabled={data.interrupcao === false}>
                             <legend className="font-semibold">Membro inferior afetado</legend>
                             <div className="flex flex-wrap gap-x-5">

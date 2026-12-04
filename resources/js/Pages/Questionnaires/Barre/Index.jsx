@@ -138,7 +138,7 @@ export default function BarreIndex({
         setExportingId(questionnaire.id);
         try {
             const { exportQuestionnaireToJPG } = await import('@/Utils/exportQuestionnaire');
-            await exportQuestionnaireToJPG(questionnaire, 'barre', 'questionario_barre', questionnaire.nome_completo);
+            await exportQuestionnaireToJPG(questionnaire, 'barre', 'questionario_barre', questionnaire.nome_completo, [], questionnaire.assinatura_paciente_url);
         } catch (error) {
             console.error('Error al exportar:', error);
             alert('Erro ao exportar o questionário. Por favor, tente novamente.');

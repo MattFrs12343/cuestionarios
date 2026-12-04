@@ -28,10 +28,7 @@ class FingerTappingController extends Controller
 
         $questionnaires = $query->paginate($request->boolean('directory') ? 100 : 15);
 
-        // No mandamos al listado la firma (LONGTEXT base64) ni el pedido
-        // medico: no se muestran en la tabla y engordaban el payload de
-        // cada pagina (el EEG, con mas registros/fotos, era el que mas sufria).
-        $questionnaires->through(fn ($q) => $q->makeHidden(['assinatura_paciente', 'pedido_medico']));
+        $questionnaires->through(fn ($q) => $this->withListSignatureUrl($q, 'finger-tapping'));
 
         return Inertia::render('Questionnaires/FingerTapping/Index', [
             'questionnaires' => $questionnaires,

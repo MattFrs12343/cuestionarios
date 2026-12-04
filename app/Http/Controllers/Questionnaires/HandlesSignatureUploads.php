@@ -91,4 +91,14 @@ trait HandlesSignatureUploads
 
         return route('signatures.show', ['type' => $type, 'id' => $model->id, 'field' => $field]);
     }
+
+    protected function withListSignatureUrl($model, string $type)
+    {
+        $url = $model->assinatura_paciente
+            ? route('signatures.show', ['type' => $type, 'id' => $model->id, 'field' => 'assinatura_paciente'])
+            : null;
+
+        return $model->setAttribute('assinatura_paciente_url', $url)
+            ->makeHidden(['assinatura_paciente', 'pedido_medico']);
+    }
 }

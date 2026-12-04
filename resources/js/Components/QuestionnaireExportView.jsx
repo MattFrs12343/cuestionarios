@@ -38,7 +38,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
 
     if (type === 'electroencefalograma') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '11px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '11px' }}>
                 {/* Header */}
                 <div className={QT.electroencefalograma.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -154,7 +154,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 )}
 
                 {/* Footer */}
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -167,7 +167,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
     // Potencial Evocado
     if (type === 'potencial') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '6mm 8mm 8mm 8mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '6mm 8mm 8mm 8mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 {/* Header */}
                 <div className={QT.potencial.header + " px-3 py-1 mb-1.5"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -269,7 +269,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 )}
 
                 {/* Footer */}
-                <div className="mt-1 pt-1 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '8mm', left: '8mm', right: '8mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-1 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -282,7 +282,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
     // Electroneuromiografia
     if (type === 'electroneuromiografia') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '7mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '7mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
                 {/* Header */}
                 <div className={QT.electroneuromiografia.header + " px-2 py-1 mb-2"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -417,7 +417,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 )}
 
                 {/* Footer */}
-                <div className="mt-1 pt-1 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '7mm', left: '7mm', right: '7mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-1 text-center">
                     <p className="mb-0" style={{ fontSize: '8px', lineHeight: '1.2', color: '#6b7280' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} • Por: {questionnaire.creator?.name || 'Sistema'}
                     </p>
@@ -429,7 +429,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
     // Electroneuromiografia Facial
     if (type === 'electroneuromiografia-facial') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '11px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '11px' }}>
                 {/* Header */}
                 <div className={QT.electroneuromiografia_facial.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -495,7 +495,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 )}
 
                 {/* Footer */}
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -525,7 +525,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
         ];
 
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
                 {/* Header */}
                 <div className={QT.equilibrio.header + " px-3 py-2 mb-2"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -592,7 +592,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 </div>
 
                 {/* Footer */}
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '8mm', left: '8mm', right: '8mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -605,7 +605,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
     // Rastreio Cognitivo (MoCA)
     if (type === 'rastreio-cognitivo') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
                 {/* Header */}
                 <div className={QT.rastreio_cognitivo.header + " px-3 py-2 mb-2"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -669,7 +669,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 </div>
 
                 {/* Footer */}
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '8mm', left: '8mm', right: '8mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -682,7 +682,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
     // Mini Exame do Estado Mental (MEEM)
     if (type === 'mini-exame-mental') {
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '8mm', fontFamily: 'Arial, sans-serif', fontSize: '9px' }}>
                 {/* Header */}
                 <div className={QT.mini_exame_mental.header + " px-3 py-2 mb-2"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
@@ -746,7 +746,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                 </div>
 
                 {/* Footer */}
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '8mm', left: '8mm', right: '8mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -798,7 +798,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
             </ul>
         );
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 <div className={QT.tdah_adulto.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
                         <div>
@@ -850,7 +850,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                     </div>
                 )}
 
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -902,7 +902,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
             </ul>
         );
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 <div className={QT.tdah_infantil.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
                         <div>
@@ -954,7 +954,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                     </div>
                 )}
 
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -974,7 +974,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
         };
         const boolVal = (v) => (v ? 'Sim' : 'Não');
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 <div className={QT.dinamometro.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
                         <div>
@@ -1052,7 +1052,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                     )}
                 </div>
 
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -1101,7 +1101,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
             </div>
         );
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 <div className={QT.estesiometria.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
                         <div>
@@ -1157,7 +1157,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                     )}
                 </div>
 
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>
@@ -1173,7 +1173,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
         const din = questionnaire.dinamometria || [];
         const listLabel = (arr) => (Array.isArray(arr) && arr.length > 0 ? arr.join(', ') : '-');
         return (
-            <div className="bg-white" style={{ width: '210mm', height: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
+            <div className="flex flex-col break-words bg-white" style={{ width: '210mm', minHeight: '297mm', padding: '10mm', fontFamily: 'Arial, sans-serif', fontSize: '10px' }}>
                 <div className={QT.dinamometria_mmii.header + " px-3 py-2 mb-3"} style={{ borderRadius: '3px' }}>
                     <div className="flex justify-between items-start">
                         <div>
@@ -1285,7 +1285,7 @@ export default function QuestionnaireExportView({ questionnaire, type = 'electro
                     </div>
                 </div>
 
-                <div className="mt-2 pt-2 text-center" style={{ borderTop: '1px solid #d1d5db', position: 'absolute', bottom: '10mm', left: '10mm', right: '10mm' }}>
+                <div className="mt-auto border-t border-gray-300 pt-2 text-center">
                     <p className="text-xs text-gray-600 mb-0" style={{ lineHeight: '1.2' }}>
                         Criado em: {new Date(questionnaire.created_at).toLocaleDateString('pt-BR')} {new Date(questionnaire.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}
                     </p>

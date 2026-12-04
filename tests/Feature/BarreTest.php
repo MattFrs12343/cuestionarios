@@ -74,13 +74,15 @@ class BarreTest extends TestCase
         $this->actingAs($this->user)->post(route('questionnaires.barre.store'), $this->payload([
             'pedido_medico' => UploadedFile::fake()->image('pedido.png'),
             'anexos' => [UploadedFile::fake()->image('anexo.png')],
-            'assinatura_paciente' => 'data:image/png;base64,dGVzdA==',
+            'assinatura_paciente' => UploadedFile::fake()->image('assinatura.png'),
         ]))->assertSessionHasNoErrors();
         $q = Barre::sole();
         $pedido = $q->pedido_medico;
+        $signature = $q->assinatura_paciente;
         $attachment = $q->attachments()->sole();
         $response = $this->get(route('questionnaires.barre.edit', $q))->assertOk();
         $this->assertSame(route('pedidos-medicos.show', ['type' => 'barre', 'id' => $q->id]), $response->inertiaPage()['props']['pedidoMedicoUrl']);
+        $this->get($response->inertiaPage()['props']['assinaturaPacienteUrl'])->assertOk()->assertHeader('Content-Type', 'image/png');
         $this->get(route('pedidos-medicos.show', ['type' => 'barre', 'id' => $q->id]))->assertOk();
         $this->get(route('attachments.show', $attachment))->assertOk();
         $this->post(route('questionnaires.barre.update', $q), $this->payload([
@@ -99,7 +101,8 @@ class BarreTest extends TestCase
         $this->assertSame(['sem_alteracoes'], $q->alteracoes);
         $this->assertSame($pedido, $q->pedido_medico);
         $this->assertSame($this->user->id, $q->updated_by);
-        $this->assertSame('data:image/png;base64,dGVzdA==', $q->assinatura_paciente);
+        $this->assertSame($signature, $q->assinatura_paciente);
+        Storage::disk('private')->assertExists($signature);
         Storage::disk('private')->assertExists($pedido);
         $this->delete(route('questionnaires.barre.destroy', $q))->assertRedirect();
         $this->assertModelMissing($q);
@@ -167,12 +170,26 @@ class BarreTest extends TestCase
 
     public function test_filters_and_list_payload_match_existing_questionnaires(): void
     {
-        Barre::factory()->create(['team_id' => $this->team->id, 'nome_completo' => 'Maria Silva', 'clinica' => 'Centro', 'data_exame' => '2026-11-15', 'assinatura_paciente' => 'large-signature']);
+        $signed = Barre::factory()->create(['team_id' => $this->team->id, 'nome_completo' => 'Maria Silva', 'clinica' => 'Centro', 'data_exame' => '2026-11-15', 'assinatura_paciente' => 'signatures/barre.png']);
         Barre::factory()->create(['team_id' => $this->team->id, 'nome_completo' => 'Outro', 'data_exame' => '2026-01-01']);
         $response = $this->actingAs($this->user)->get(route('questionnaires.barre.index', ['search' => 'maria', 'clinica' => 'centro', 'date_from' => '2026-11-01', 'date_to' => '2026-11-30', 'sort' => 'nome_completo', 'direction' => 'asc']))->assertOk();
         $rows = $response->inertiaPage()['props']['questionnaires']['data'];
         $this->assertCount(1, $rows);
         $this->assertSame('MARIA SILVA', $rows[0]['nome_completo']);
         $this->assertArrayNotHasKey('assinatura_paciente', $rows[0]);
+        $this->assertSame(route('signatures.show', ['type' => 'barre', 'id' => $signed->id, 'field' => 'assinatura_paciente']), $rows[0]['assinatura_paciente_url']);
+    }
+
+    public function test_legacy_signature_can_be_loaded_for_export_by_the_owner_team(): void
+    {
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a94sAAAAASUVORK5CYII=');
+        $signed = Barre::factory()->create([
+            'team_id' => $this->team->id,
+            'assinatura_paciente' => 'data:image/png;base64,'.base64_encode($png),
+        ]);
+        $url = route('signatures.show', ['type' => 'barre', 'id' => $signed->id, 'field' => 'assinatura_paciente']);
+
+        $this->actingAs($this->user)->get($url)->assertOk()->assertHeader('Content-Type', 'image/png')->assertContent($png);
+        $this->actingAs(User::factory()->create())->get($url)->assertForbidden();
     }
 }

@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { flushSync } from 'react-dom';
 import html2canvas from 'html2canvas';
 import QuestionnaireExportView from '@/Components/QuestionnaireExportView';
 
@@ -7,48 +8,53 @@ export async function exportQuestionnaireToJPG(questionnaire, type, fileNamePref
     tempContainer.style.position = 'absolute';
     tempContainer.style.left = '-9999px';
     tempContainer.style.top = '0';
+    tempContainer.style.width = '210mm';
     document.body.appendChild(tempContainer);
 
     const root = createRoot(tempContainer);
 
-    await new Promise((resolve) => {
-        root.render(
+    try {
+        flushSync(() => root.render(
             <QuestionnaireExportView questionnaire={questionnaire} type={type} hiddenFields={hiddenFields} assinaturaPacienteUrl={assinaturaPacienteUrl} />
-        );
-        setTimeout(resolve, 1000);
-    });
-
-    const canvas = await html2canvas(tempContainer.firstChild, {
-        scale: 2,
-        useCORS: false,
-        allowTaint: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: 794,
-        height: 1123,
-        windowWidth: 794,
-        ignoreElements: (element) =>
+        ));
+        const page = tempContainer.firstElementChild;
+        const ignoreElement = (element) =>
             element.tagName === 'IMG' &&
-            (element.src.includes('/anexos/') || element.src.includes('/pedidos-medicos/')),
-    });
+            (element.src.includes('/anexos/') || element.src.includes('/pedidos-medicos/'));
 
-    await new Promise((resolve) => {
-        canvas.toBlob((blob) => {
-            if (blob) {
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement('a');
-                const fileName = `${fileNamePrefix}_${(patientName || 'questionario').replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.jpg`;
-                link.href = url;
-                link.download = fileName;
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-            }
+        await document.fonts.ready;
+        await Promise.all(Array.from(page.querySelectorAll('img'))
+            .filter(image => !ignoreElement(image))
+            .map(image => image.decode()));
 
-            root.unmount();
-            document.body.removeChild(tempContainer);
-            resolve();
-        }, 'image/jpeg', 0.95);
-    });
+        const canvas = await html2canvas(page, {
+            scale: 2,
+            logging: false,
+            backgroundColor: '#ffffff',
+            windowWidth: 794,
+            ignoreElements: ignoreElement,
+        });
+
+        const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(value => {
+                if (value) resolve(value);
+                else reject(new Error('Não foi possível gerar a imagem.'));
+            }, 'image/jpeg', 0.95);
+        });
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `${fileNamePrefix}_${(patientName || 'questionario').replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.jpg`;
+        document.body.appendChild(link);
+        try {
+            link.click();
+        } finally {
+            link.remove();
+            URL.revokeObjectURL(url);
+        }
+    } finally {
+        root.unmount();
+        tempContainer.remove();
+    }
 }

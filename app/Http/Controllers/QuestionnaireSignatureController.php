@@ -21,9 +21,7 @@ class QuestionnaireSignatureController extends Controller
 
     /**
      * Sirve el archivo de una firma/dibujo de forma autenticada (disco
-     * privado). Reutiliza el mapa de tipos de AttachmentController. Los
-     * valores legados en base64 no pasan por acá: se devuelven inline desde
-     * HandlesSignatureUploads::signatureUrl().
+     * privado o PNG legado). Reutiliza el mapa de tipos de AttachmentController.
      */
     public function show(string $type, int $id, string $field)
     {
@@ -36,12 +34,23 @@ class QuestionnaireSignatureController extends Controller
 
         $value = $model->{$field};
         abort_unless($value, 404);
-        abort_if(str_starts_with($value, 'data:'), 404);
 
         $user = auth()->user();
 
         if (! $user->isSuperAdmin() && ! $user->teams->contains('id', $model->team_id ?? null)) {
             abort(403, 'Você não tem permissão para acessar este arquivo.');
+        }
+
+        if (str_starts_with($value, 'data:')) {
+            $prefix = 'data:image/png;base64,';
+            abort_unless(str_starts_with($value, $prefix), 404);
+            $image = base64_decode(substr($value, strlen($prefix)), true);
+            abort_unless($image !== false && str_starts_with($image, "\x89PNG\r\n\x1a\n"), 404);
+
+            return response($image, 200, [
+                'Content-Type' => 'image/png',
+                'Cache-Control' => 'private, max-age=3600',
+            ]);
         }
 
         abort_unless(Storage::disk('private')->exists($value), 404);

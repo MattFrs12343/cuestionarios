@@ -96,10 +96,15 @@ class MotorManeuversTest extends TestCase
         $this->actingAs($this->user)->post(route("questionnaires.{$case['slug']}.store"), $this->payload($case, [
             'pedido_medico' => UploadedFile::fake()->image('pedido.png'),
             'anexos' => [UploadedFile::fake()->image('anexo.png')],
-            'assinatura_paciente' => 'data:image/png;base64,dGVzdA==',
+            'assinatura_paciente' => UploadedFile::fake()->image('assinatura.png'),
         ]))->assertSessionHasNoErrors();
         $q = $case['model']::sole();
         $pedido = $q->pedido_medico;
+        $signature = $q->assinatura_paciente;
+        $index = $this->get(route("questionnaires.{$case['slug']}.index"))->assertOk();
+        $row = $index->inertiaPage()['props']['questionnaires']['data'][0];
+        $this->assertArrayNotHasKey('assinatura_paciente', $row);
+        $this->get($row['assinatura_paciente_url'])->assertOk()->assertHeader('Content-Type', 'image/png');
         $attachment = $q->attachments()->sole();
         $edit = $this->get(route("questionnaires.{$case['slug']}.edit", $q))->assertOk();
         $this->assertSame(route('pedidos-medicos.show', ['type' => $case['slug'], 'id' => $q->id]), $edit->inertiaPage()['props']['pedidoMedicoUrl']);
@@ -116,7 +121,8 @@ class MotorManeuversTest extends TestCase
             $this->assertFalse($q->$field, $field);
         }
         $this->assertSame($pedido, $q->pedido_medico);
-        $this->assertSame('data:image/png;base64,dGVzdA==', $q->assinatura_paciente);
+        $this->assertSame($signature, $q->assinatura_paciente);
+        Storage::disk('private')->assertExists($signature);
         $this->assertSame($this->user->id, $q->updated_by);
         $this->delete(route("questionnaires.{$case['slug']}.destroy", $q))->assertRedirect();
         $this->assertModelMissing($q);
