@@ -1,4 +1,14 @@
 import { formatDateShort } from '@/Utils/dateFormatter';
+import {
+    BooleanBadge,
+    DependentValue,
+    NeutralBadge,
+    ResultCard,
+    ResultChildren,
+    ResultGrid,
+    ResultItem,
+    ResultText,
+} from '@/Components/Questionnaires/ResultsDisplay';
 
 export const QUESTIONS = {
     sustenta_60_segundos: '1. O paciente consegue permanecer em decúbito ventral, mantendo ambos os joelhos flexionados aproximadamente a 90°, com as pernas elevadas durante 60 segundos?',
@@ -35,57 +45,85 @@ export function Instructions() {
         <p className="mt-5 max-w-prose">Avaliação neurológica da força muscular, da capacidade de sustentação e da presença de paresia nos membros inferiores.</p>
     </div>;
 }
-const yesNo = value => value === true || value === 1 ? 'Sim' : value === false || value === 0 ? 'Não' : 'Não informado';
-const conditionalAnswer = (applies, value) => {
-    if (yesNo(applies) === 'Não') return 'Não se aplica';
-    return value || 'Não informado';
+const sidesAnswer = value => {
+    if (!Array.isArray(value) || value.length === 0) return null;
+    return value.length === 2 ? 'Bilateral' : value[0];
 };
-const seconds = value => value != null && value !== '' ? `${value} segundos` : null;
+const sideText = value => value === 'Direita' ? 'À direita' : value === 'Esquerda' ? 'À esquerda' : value;
+const secondsAnswer = value => value === null || value === undefined || value === ''
+    ? <NeutralBadge>Não informado</NeutralBadge>
+    : <span>{value} segundos</span>;
 
-export function Results({ questionnaire: q, compact = false }) {
-    const rows = [
-        [QUESTIONS.sustenta_60_segundos, yesNo(q.sustenta_60_segundos)],
-        [QUESTIONS.queda_progressiva, yesNo(q.queda_progressiva), [
-            ['Lado observado (queda progressiva)', conditionalAnswer(q.queda_progressiva, q.queda_lados?.join(', '))],
-        ]],
-        [QUESTIONS.tremor_oscilacao, yesNo(q.tremor_oscilacao), [
-            ['Lado observado (tremor, oscilação ou dificuldade)', conditionalAnswer(q.tremor_oscilacao, q.tremor_lados?.join(', '))],
-        ]],
-        [QUESTIONS.assimetria, yesNo(q.assimetria), [
-            ['Maior comprometimento', conditionalAnswer(q.assimetria, q.assimetria_lado)],
-        ]],
-        [QUESTIONS.interrupcao, yesNo(q.interrupcao), [
-            ['Membro inferior afetado', conditionalAnswer(q.interrupcao, q.interrupcao_lados?.length === 2 ? 'Bilateral' : q.interrupcao_lados?.[0])],
-            ['Tempo até a queda ou interrupção — membro inferior direito', conditionalAnswer(q.interrupcao, seconds(q.tempo_direito_segundos))],
-            ['Tempo até a queda ou interrupção — membro inferior esquerdo', conditionalAnswer(q.interrupcao, seconds(q.tempo_esquerdo_segundos))],
-        ]],
-    ];
+export function Results({ questionnaire: q }) {
     const selectedAlterations = ALTERACOES.filter(([key]) => q.alteracoes?.includes(key));
 
-    return <div className={compact ? 'space-y-3 text-xs' : 'space-y-5'}>
-        <dl className={compact ? 'space-y-3' : 'space-y-5'}>
-            {rows.map(([label, answer, details]) => (
-                <div key={label}>
-                    <dt className="font-semibold">{label}</dt>
-                    <dd className="mt-1">{answer}</dd>
-                    {details && <dd className="mt-2 pl-3">
-                        <dl className="space-y-1">
-                            {details.map(([detail, value]) => <div key={detail}>
-                                <dt className="inline font-semibold">{detail}</dt>{' '}
-                                <dd className="inline">— {value}</dd>
-                            </div>)}
-                        </dl>
-                    </dd>}
-                </div>
-            ))}
-        </dl>
-        <div>
-            <h4 className="font-semibold">Tipo de alteração observada</h4>
-            {selectedAlterations.length ? <ul className="mt-1 list-disc space-y-1 pl-5">
-                {selectedAlterations.map(([key, label]) => <li key={key}>{label}</li>)}
-            </ul> : <p className="mt-1">Não informado</p>}
-        </div>
-    </div>;
+    return <ResultCard title="Avaliação dos Membros Inferiores">
+        <ResultGrid>
+            <ResultItem label={QUESTIONS.sustenta_60_segundos}>
+                <BooleanBadge value={q.sustenta_60_segundos} />
+            </ResultItem>
+
+            <ResultItem label={QUESTIONS.queda_progressiva}>
+                <BooleanBadge value={q.queda_progressiva} />
+                <ResultChildren>
+                    <ResultItem label="Lado observado (queda progressiva)">
+                        <DependentValue applies={q.queda_progressiva}>
+                            <ResultText value={sidesAnswer(q.queda_lados)} />
+                        </DependentValue>
+                    </ResultItem>
+                </ResultChildren>
+            </ResultItem>
+
+            <ResultItem label={QUESTIONS.tremor_oscilacao}>
+                <BooleanBadge value={q.tremor_oscilacao} />
+                <ResultChildren>
+                    <ResultItem label="Lado observado (tremor, oscilação ou dificuldade)">
+                        <DependentValue applies={q.tremor_oscilacao}>
+                            <ResultText value={sidesAnswer(q.tremor_lados)} />
+                        </DependentValue>
+                    </ResultItem>
+                </ResultChildren>
+            </ResultItem>
+
+            <ResultItem label={QUESTIONS.assimetria}>
+                <BooleanBadge value={q.assimetria} />
+                <ResultChildren>
+                    <ResultItem label="Maior comprometimento">
+                        <DependentValue applies={q.assimetria}>
+                            <ResultText value={sideText(q.assimetria_lado)} />
+                        </DependentValue>
+                    </ResultItem>
+                </ResultChildren>
+            </ResultItem>
+
+            <ResultItem label={QUESTIONS.interrupcao}>
+                <BooleanBadge value={q.interrupcao} />
+                <ResultChildren>
+                    <ResultItem label="Membro inferior afetado">
+                        <DependentValue applies={q.interrupcao}>
+                            <ResultText value={sidesAnswer(q.interrupcao_lados)} />
+                        </DependentValue>
+                    </ResultItem>
+                    <ResultItem label="Tempo até a queda ou interrupção — membro inferior direito">
+                        <DependentValue applies={q.interrupcao}>
+                            {secondsAnswer(q.tempo_direito_segundos)}
+                        </DependentValue>
+                    </ResultItem>
+                    <ResultItem label="Tempo até a queda ou interrupção — membro inferior esquerdo">
+                        <DependentValue applies={q.interrupcao}>
+                            {secondsAnswer(q.tempo_esquerdo_segundos)}
+                        </DependentValue>
+                    </ResultItem>
+                </ResultChildren>
+            </ResultItem>
+
+            <ResultItem label="Tipo de alteração observada">
+                {selectedAlterations.length ? <ul className="list-disc space-y-1 pl-4">
+                    {selectedAlterations.map(([key, label]) => <li key={key}>{label}</li>)}
+                </ul> : <NeutralBadge>Não informado</NeutralBadge>}
+            </ResultItem>
+        </ResultGrid>
+    </ResultCard>;
 }
 
 export function PatientDetails({ questionnaire: q }) {
