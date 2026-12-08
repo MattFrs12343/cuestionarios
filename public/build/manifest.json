@@ -1,7 +1,7 @@
 {
-  "_AdminShell.module-!~{01$}~.js": {
+  "_AdminShell.module-!~{021}~.js": {
     "file": "assets/AdminShell-Dacihjmj.css",
-    "src": "_AdminShell.module-!~{01$}~.js"
+    "src": "_AdminShell.module-!~{021}~.js"
   },
   "_AdminShell.module-AelAcM1Z.js": {
     "file": "assets/AdminShell.module-AelAcM1Z.js",
@@ -10,161 +10,168 @@
       "assets/AdminShell-Dacihjmj.css"
     ]
   },
-  "_AnexosUploader-CCKPobXh.js": {
-    "file": "assets/AnexosUploader-CCKPobXh.js",
+  "_AnexosUploader-R3pHsgmd.js": {
+    "file": "assets/AnexosUploader-R3pHsgmd.js",
     "name": "AnexosUploader",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_AuthenticatedLayout-BvDDCE3H.js": {
-    "file": "assets/AuthenticatedLayout-BvDDCE3H.js",
+  "_AuthenticatedLayout-ChnPcpCK.js": {
+    "file": "assets/AuthenticatedLayout-ChnPcpCK.js",
     "name": "AuthenticatedLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
-  "_BirthDateSelectInput-llGdgHJy.js": {
-    "file": "assets/BirthDateSelectInput-llGdgHJy.js",
+  "_BirthDateSelectInput-ChfeaOJn.js": {
+    "file": "assets/BirthDateSelectInput-ChfeaOJn.js",
     "name": "BirthDateSelectInput",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_Checkbox-CVT11RW9.js": {
-    "file": "assets/Checkbox-CVT11RW9.js",
+  "_Checkbox-C3TkxpDG.js": {
+    "file": "assets/Checkbox-C3TkxpDG.js",
     "name": "Checkbox",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_DangerButton-BT7_xauy.js": {
-    "file": "assets/DangerButton-BT7_xauy.js",
+  "_DangerButton-G3u3DAdI.js": {
+    "file": "assets/DangerButton-G3u3DAdI.js",
     "name": "DangerButton",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_DraftRestoreBanner-DUBgEmuM.js": {
-    "file": "assets/DraftRestoreBanner-DUBgEmuM.js",
+  "_DraftRestoreBanner-DaH2YVKG.js": {
+    "file": "assets/DraftRestoreBanner-DaH2YVKG.js",
     "name": "DraftRestoreBanner",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_EyeIcon-CCJ_GH5t.js": {
-    "file": "assets/EyeIcon-CCJ_GH5t.js",
+  "_EyeIcon-RTBLV2w0.js": {
+    "file": "assets/EyeIcon-RTBLV2w0.js",
     "name": "EyeIcon",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_GuestLayout-wiSJrJx3.js": {
-    "file": "assets/GuestLayout-wiSJrJx3.js",
+  "_GuestLayout-wCCnUkI2.js": {
+    "file": "assets/GuestLayout-wCCnUkI2.js",
     "name": "GuestLayout",
     "imports": [
       "resources/js/app.jsx",
-      "_ShellIcon-C5KYYMDJ.js"
+      "_ShellIcon-W3A6W0Hh.js"
     ]
   },
-  "_ImageZoomModal-aKydxgIz.js": {
-    "file": "assets/ImageZoomModal-aKydxgIz.js",
+  "_ImageZoomModal-Cr2UtKN3.js": {
+    "file": "assets/ImageZoomModal-Cr2UtKN3.js",
     "name": "ImageZoomModal",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_InputError-B-tgE7uD.js": {
-    "file": "assets/InputError-B-tgE7uD.js",
+  "_InputError-B_Oj8z8R.js": {
+    "file": "assets/InputError-B_Oj8z8R.js",
     "name": "InputError",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_InputLabel-BMJZW-ML.js": {
-    "file": "assets/InputLabel-BMJZW-ML.js",
+  "_InputLabel-BepkUn7f.js": {
+    "file": "assets/InputLabel-BepkUn7f.js",
     "name": "InputLabel",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_Modal-Dbb-Z_TX.js": {
-    "file": "assets/Modal-Dbb-Z_TX.js",
+  "_Modal-tJVQzYGR.js": {
+    "file": "assets/Modal-tJVQzYGR.js",
     "name": "Modal",
     "imports": [
       "resources/js/app.jsx",
-      "_transition-DL5SknBf.js"
+      "_transition-INOvJruE.js"
     ]
   },
-  "_PencilIcon-BoDAMD9P.js": {
-    "file": "assets/PencilIcon-BoDAMD9P.js",
+  "_PencilIcon-DNTc3Fsd.js": {
+    "file": "assets/PencilIcon-DNTc3Fsd.js",
     "name": "PencilIcon",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_PrimaryButton-1uM2ZQ9G.js": {
-    "file": "assets/PrimaryButton-1uM2ZQ9G.js",
+  "_PrimaryButton-BXIXzTUt.js": {
+    "file": "assets/PrimaryButton-BXIXzTUt.js",
     "name": "PrimaryButton",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_QuestionnaireSectionNav-c1WVY12H.js": {
-    "file": "assets/QuestionnaireSectionNav-c1WVY12H.js",
+  "_QuestionnaireSectionNav-6OSShCn5.js": {
+    "file": "assets/QuestionnaireSectionNav-6OSShCn5.js",
     "name": "QuestionnaireSectionNav",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_ResultsDisplay-BiGsTM66.js": {
-    "file": "assets/ResultsDisplay-BiGsTM66.js",
+  "_ResultsDisplay-B2Vrz9p7.js": {
+    "file": "assets/ResultsDisplay-B2Vrz9p7.js",
     "name": "ResultsDisplay",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_ShellIcon-C5KYYMDJ.js": {
-    "file": "assets/ShellIcon-C5KYYMDJ.js",
+  "_SecondaryButton-DSOG6gnj.js": {
+    "file": "assets/SecondaryButton-DSOG6gnj.js",
+    "name": "SecondaryButton",
+    "imports": [
+      "resources/js/app.jsx"
+    ]
+  },
+  "_ShellIcon-W3A6W0Hh.js": {
+    "file": "assets/ShellIcon-W3A6W0Hh.js",
     "name": "ShellIcon",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_SignaturePad-U3_fVYQi.js": {
-    "file": "assets/SignaturePad-U3_fVYQi.js",
+  "_SignaturePad-CpZOexCb.js": {
+    "file": "assets/SignaturePad-CpZOexCb.js",
     "name": "SignaturePad",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_TextInput-BEeYAjeQ.js": {
-    "file": "assets/TextInput-BEeYAjeQ.js",
+  "_TextInput-k2f-O9tW.js": {
+    "file": "assets/TextInput-k2f-O9tW.js",
     "name": "TextInput",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_UserIcon-B8-hm5uv.js": {
-    "file": "assets/UserIcon-B8-hm5uv.js",
+  "_UserIcon-CUbuR-hV.js": {
+    "file": "assets/UserIcon-CUbuR-hV.js",
     "name": "UserIcon",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_UserSearchSelect-DPYZDbef.js": {
-    "file": "assets/UserSearchSelect-DPYZDbef.js",
+  "_UserSearchSelect-TRqL68YM.js": {
+    "file": "assets/UserSearchSelect-TRqL68YM.js",
     "name": "UserSearchSelect",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_XMarkIcon-D9YJ_MWa.js": {
-    "file": "assets/XMarkIcon-D9YJ_MWa.js",
+  "_XMarkIcon-CA0IsQB4.js": {
+    "file": "assets/XMarkIcon-CA0IsQB4.js",
     "name": "XMarkIcon",
     "imports": [
       "resources/js/app.jsx"
@@ -191,15 +198,15 @@
     "file": "assets/html2canvas.esm-Cd_m6xXs.js",
     "name": "html2canvas.esm"
   },
-  "_presentation-CRxhCkpN.js": {
-    "file": "assets/presentation-CRxhCkpN.js",
+  "_presentation-jKR3QFKs.js": {
+    "file": "assets/presentation-jKR3QFKs.js",
     "name": "presentation",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_transition-DL5SknBf.js": {
-    "file": "assets/transition-DL5SknBf.js",
+  "_transition-INOvJruE.js": {
+    "file": "assets/transition-INOvJruE.js",
     "name": "transition",
     "imports": [
       "resources/js/app.jsx"
@@ -209,15 +216,15 @@
     "file": "assets/uppercase-BrurkYn8.js",
     "name": "uppercase"
   },
-  "_useFieldVisibility-uB8yZCqs.js": {
-    "file": "assets/useFieldVisibility-uB8yZCqs.js",
+  "_useFieldVisibility-MPf-Rtrb.js": {
+    "file": "assets/useFieldVisibility-MPf-Rtrb.js",
     "name": "useFieldVisibility",
     "imports": [
       "resources/js/app.jsx"
     ]
   },
-  "_useTranslation-BW5UibCU.js": {
-    "file": "assets/useTranslation-BW5UibCU.js",
+  "_useTranslation-CFPySpmh.js": {
+    "file": "assets/useTranslation-CFPySpmh.js",
     "name": "useTranslation",
     "imports": [
       "resources/js/app.jsx"
@@ -244,398 +251,433 @@
     "src": "resources/js/Assets/moca/rinoceronte.jpg"
   },
   "resources/js/Pages/Admin/Dashboard.jsx": {
-    "file": "assets/Dashboard-CHZgjUWn.js",
+    "file": "assets/Dashboard-4yzMsqMS.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Admin/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Roles/Create.jsx": {
-    "file": "assets/Create-B6oxaDF_.js",
+    "file": "assets/Create-CcenEpAG.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Roles/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Roles/Edit.jsx": {
-    "file": "assets/Edit-CZPM-Erg.js",
+    "file": "assets/Edit-D_DsFg_7.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Roles/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Roles/Index.jsx": {
-    "file": "assets/Index-BbV1G19n.js",
+    "file": "assets/Index-Bab-nBdQ.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Roles/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Teams/Create.jsx": {
-    "file": "assets/Create-c2LHbzgZ.js",
+    "file": "assets/Create-DiVE8bXK.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Teams/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_UserSearchSelect-DPYZDbef.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_UserSearchSelect-TRqL68YM.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Teams/Edit.jsx": {
-    "file": "assets/Edit-FaxTaKrr.js",
+    "file": "assets/Edit-D1r3rEko.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Teams/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_UserSearchSelect-DPYZDbef.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_UserSearchSelect-TRqL68YM.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Teams/Index.jsx": {
-    "file": "assets/Index-4kaSWfMf.js",
+    "file": "assets/Index-q97ErFN3.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Teams/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Teams/Show.jsx": {
-    "file": "assets/Show-DAYuQrwd.js",
+    "file": "assets/Show-E8R0qi42.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Teams/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/UserModules/Edit.jsx": {
-    "file": "assets/Edit-Di2p6pP7.js",
+    "file": "assets/Edit-D478Ayhk.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/UserModules/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_UserIcon-B8-hm5uv.js",
-      "_XMarkIcon-D9YJ_MWa.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_UserIcon-CUbuR-hV.js",
+      "_XMarkIcon-CA0IsQB4.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/UserModules/Index.jsx": {
-    "file": "assets/Index-DhSj68x1.js",
+    "file": "assets/Index-xRNR0k49.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/UserModules/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_PencilIcon-BoDAMD9P.js",
-      "_UserIcon-B8-hm5uv.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_PencilIcon-DNTc3Fsd.js",
+      "_UserIcon-CUbuR-hV.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/Create.jsx": {
-    "file": "assets/Create-C8UuHp9Z.js",
+    "file": "assets/Create-ClpSTAay.js",
     "name": "Create",
     "src": "resources/js/Pages/Admin/Users/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/Edit.jsx": {
-    "file": "assets/Edit-BhA9hwBI.js",
+    "file": "assets/Edit-CZlznHSS.js",
     "name": "Edit",
     "src": "resources/js/Pages/Admin/Users/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/Index.jsx": {
-    "file": "assets/Index-T-UR_4zH.js",
+    "file": "assets/Index-ImRrnEyx.js",
     "name": "Index",
     "src": "resources/js/Pages/Admin/Users/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/IndexSimple.jsx": {
-    "file": "assets/IndexSimple-DRyLEHEl.js",
+    "file": "assets/IndexSimple-BBF3q4CN.js",
     "name": "IndexSimple",
     "src": "resources/js/Pages/Admin/Users/IndexSimple.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/IndexWithFilters.jsx": {
-    "file": "assets/IndexWithFilters-BSKe4gqZ.js",
+    "file": "assets/IndexWithFilters-DokiEkz8.js",
     "name": "IndexWithFilters",
     "src": "resources/js/Pages/Admin/Users/IndexWithFilters.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Admin/Users/Show.jsx": {
-    "file": "assets/Show-9DKUVfTH.js",
+    "file": "assets/Show-DB_UerhX.js",
     "name": "Show",
     "src": "resources/js/Pages/Admin/Users/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Auth/ConfirmPassword.jsx": {
-    "file": "assets/ConfirmPassword-CL0er9jh.js",
+    "file": "assets/ConfirmPassword-B7h6yQiS.js",
     "name": "ConfirmPassword",
     "src": "resources/js/Pages/Auth/ConfirmPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_GuestLayout-wiSJrJx3.js",
-      "_ShellIcon-C5KYYMDJ.js"
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js",
+      "_GuestLayout-wCCnUkI2.js",
+      "_ShellIcon-W3A6W0Hh.js"
     ]
   },
   "resources/js/Pages/Auth/ForgotPassword.jsx": {
-    "file": "assets/ForgotPassword-t1iDWTMC.js",
+    "file": "assets/ForgotPassword-DXFySMNe.js",
     "name": "ForgotPassword",
     "src": "resources/js/Pages/Auth/ForgotPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-B-tgE7uD.js",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_GuestLayout-wiSJrJx3.js",
-      "_ShellIcon-C5KYYMDJ.js"
+      "_InputError-B_Oj8z8R.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js",
+      "_GuestLayout-wCCnUkI2.js",
+      "_ShellIcon-W3A6W0Hh.js"
     ]
   },
   "resources/js/Pages/Auth/Login.jsx": {
-    "file": "assets/Login-DNHgge3S.js",
+    "file": "assets/Login-sDUkhsEB.js",
     "name": "Login",
     "src": "resources/js/Pages/Auth/Login.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_ShellIcon-C5KYYMDJ.js",
+      "_ShellIcon-W3A6W0Hh.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_EyeIcon-CCJ_GH5t.js"
+      "_Checkbox-C3TkxpDG.js",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_EyeIcon-RTBLV2w0.js"
     ],
     "assets": [
       "assets/login-cover-D1UjThE9.svg"
     ]
   },
   "resources/js/Pages/Auth/ResetPassword.jsx": {
-    "file": "assets/ResetPassword-ClJosx8B.js",
+    "file": "assets/ResetPassword-DSoUDUrp.js",
     "name": "ResetPassword",
     "src": "resources/js/Pages/Auth/ResetPassword.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_GuestLayout-wiSJrJx3.js",
-      "_ShellIcon-C5KYYMDJ.js"
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js",
+      "_GuestLayout-wCCnUkI2.js",
+      "_ShellIcon-W3A6W0Hh.js"
     ]
   },
   "resources/js/Pages/Auth/VerifyEmail.jsx": {
-    "file": "assets/VerifyEmail-BcIb-c_E.js",
+    "file": "assets/VerifyEmail-LIE4CFcr.js",
     "name": "VerifyEmail",
     "src": "resources/js/Pages/Auth/VerifyEmail.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_GuestLayout-wiSJrJx3.js",
-      "_ShellIcon-C5KYYMDJ.js"
+      "_PrimaryButton-BXIXzTUt.js",
+      "_GuestLayout-wCCnUkI2.js",
+      "_ShellIcon-W3A6W0Hh.js"
+    ]
+  },
+  "resources/js/Pages/Collaborator/CompleteProfile.jsx": {
+    "file": "assets/CompleteProfile-CE3hPSEk.js",
+    "name": "CompleteProfile",
+    "src": "resources/js/Pages/Collaborator/CompleteProfile.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js"
+    ]
+  },
+  "resources/js/Pages/Collaborators/Index.jsx": {
+    "file": "assets/Index-CFzbSR3L.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Collaborators/Index.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_Modal-tJVQzYGR.js",
+      "_InputLabel-BepkUn7f.js",
+      "_TextInput-k2f-O9tW.js",
+      "_InputError-B_Oj8z8R.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_SecondaryButton-DSOG6gnj.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Dashboard.jsx": {
-    "file": "assets/Dashboard-C8QlQQcQ.js",
+    "file": "assets/Dashboard-BiOzoL0u.js",
     "name": "Dashboard",
     "src": "resources/js/Pages/Dashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/History/Index.jsx": {
-    "file": "assets/Index-B6NphKas.js",
+    "file": "assets/Index-B8jDsQjW.js",
     "name": "Index",
     "src": "resources/js/Pages/History/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Profile/Edit.jsx": {
-    "file": "assets/Edit-Dzo02MYv.js",
+    "file": "assets/Edit-BP0oCL_N.js",
     "name": "Edit",
     "src": "resources/js/Pages/Profile/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
       "resources/js/Pages/Profile/Partials/SwitchTeamForm.jsx",
       "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
       "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_DangerButton-BT7_xauy.js",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_useTranslation-BW5UibCU.js",
-      "_PrimaryButton-1uM2ZQ9G.js"
+      "_DangerButton-G3u3DAdI.js",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_SecondaryButton-DSOG6gnj.js",
+      "_TextInput-k2f-O9tW.js",
+      "_useTranslation-CFPySpmh.js",
+      "_PrimaryButton-BXIXzTUt.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx": {
-    "file": "assets/DeleteUserForm-DEogBmGH.js",
+    "file": "assets/DeleteUserForm-CJnvtvY-.js",
     "name": "DeleteUserForm",
     "src": "resources/js/Pages/Profile/Partials/DeleteUserForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_DangerButton-BT7_xauy.js",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_Modal-Dbb-Z_TX.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js"
+      "_DangerButton-G3u3DAdI.js",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_Modal-tJVQzYGR.js",
+      "_SecondaryButton-DSOG6gnj.js",
+      "_TextInput-k2f-O9tW.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/SwitchTeamForm.jsx": {
-    "file": "assets/SwitchTeamForm-CEy3DvsO.js",
+    "file": "assets/SwitchTeamForm-DpMdZDLc.js",
     "name": "SwitchTeamForm",
     "src": "resources/js/Pages/Profile/Partials/SwitchTeamForm.jsx",
     "isDynamicEntry": true,
@@ -644,84 +686,84 @@
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx": {
-    "file": "assets/UpdatePasswordForm-CgPb2Wsy.js",
+    "file": "assets/UpdatePasswordForm-CYHMuLeJ.js",
     "name": "UpdatePasswordForm",
     "src": "resources/js/Pages/Profile/Partials/UpdatePasswordForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_transition-DL5SknBf.js"
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js",
+      "_transition-INOvJruE.js"
     ]
   },
   "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx": {
-    "file": "assets/UpdateProfileInformationForm-Blg3cGuM.js",
+    "file": "assets/UpdateProfileInformationForm-ko-uoanD.js",
     "name": "UpdateProfileInformationForm",
     "src": "resources/js/Pages/Profile/Partials/UpdateProfileInformationForm.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_PrimaryButton-1uM2ZQ9G.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_transition-DL5SknBf.js"
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_PrimaryButton-BXIXzTUt.js",
+      "_TextInput-k2f-O9tW.js",
+      "_transition-INOvJruE.js"
     ]
   },
   "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Create.jsx": {
-    "file": "assets/Create-OT0efFRf.js",
+    "file": "assets/Create-DYz_50Wk.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Edit.jsx": {
-    "file": "assets/Edit-CLxZnC-g.js",
+    "file": "assets/Edit-CoOArN8-.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Index.jsx": {
-    "file": "assets/Index-CI7fV61E.js",
+    "file": "assets/Index-BZYSSshG.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -729,60 +771,60 @@
     ]
   },
   "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Show.jsx": {
-    "file": "assets/Show-Bgj3pVBB.js",
+    "file": "assets/Show-CPcml5Gi.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/AvaliacaoEquilibrio/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Content.jsx": {
-    "file": "assets/Content-CApG90bh.js",
+    "file": "assets/Content-chrEfgBn.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/Barre/Content.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Create.jsx": {
-    "file": "assets/Create-BQ-CEw9w.js",
+    "file": "assets/Create-BhvyeOQf.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Barre/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Barre/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Edit.jsx": {
-    "file": "assets/Edit-CmfD0Gy2.js",
+    "file": "assets/Edit-Biyi_jHh.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Barre/Edit.jsx",
     "isDynamicEntry": true,
@@ -790,70 +832,70 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Barre/Form.jsx",
       "resources/js/Pages/Questionnaires/Barre/Create.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Export.jsx": {
-    "file": "assets/Export-tLiRheU2.js",
+    "file": "assets/Export-BK21jEno.js",
     "name": "Export",
     "src": "resources/js/Pages/Questionnaires/Barre/Export.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Form.jsx": {
-    "file": "assets/Form-CyUdIkwD.js",
+    "file": "assets/Form-DGD_OZnH.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/Barre/Form.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Index.jsx": {
-    "file": "assets/Index-DygSHgLd.js",
+    "file": "assets/Index-ZIUyaV6h.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Barre/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -861,96 +903,96 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Barre/Show.jsx": {
-    "file": "assets/Show-BY0SPLz9.js",
+    "file": "assets/Show-BO7O4UPN.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Barre/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ],
     "dynamicImports": [
       "resources/js/Utils/exportQuestionnaire.jsx"
     ]
   },
   "resources/js/Pages/Questionnaires/Create.jsx": {
-    "file": "assets/Create-DtbY8gJW.js",
+    "file": "assets/Create-DnLN1rWu.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/DinamometriaMmii/Create.jsx": {
-    "file": "assets/Create-DlUMicTi.js",
+    "file": "assets/Create-DqQYe2rL.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/DinamometriaMmii/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_QuestionnaireSectionNav-c1WVY12H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_QuestionnaireSectionNav-6OSShCn5.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/DinamometriaMmii/Edit.jsx": {
-    "file": "assets/Edit-ZaNvZQac.js",
+    "file": "assets/Edit-8gfeZ9V7.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/DinamometriaMmii/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_QuestionnaireSectionNav-c1WVY12H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_QuestionnaireSectionNav-6OSShCn5.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/DinamometriaMmii/Index.jsx": {
-    "file": "assets/Index-U3gSbZ3S.js",
+    "file": "assets/Index-Cdnzpq6s.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/DinamometriaMmii/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -958,76 +1000,76 @@
     ]
   },
   "resources/js/Pages/Questionnaires/DinamometriaMmii/Show.jsx": {
-    "file": "assets/Show-Dt-fuulO.js",
+    "file": "assets/Show-B6izPaPq.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/DinamometriaMmii/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Dinamometro/Create.jsx": {
-    "file": "assets/Create-CrDDoGk3.js",
+    "file": "assets/Create-Bd8a_1nu.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Dinamometro/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_QuestionnaireSectionNav-c1WVY12H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_QuestionnaireSectionNav-6OSShCn5.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Dinamometro/Edit.jsx": {
-    "file": "assets/Edit-C_CdjsfC.js",
+    "file": "assets/Edit-BdovUObY.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Dinamometro/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_QuestionnaireSectionNav-c1WVY12H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_QuestionnaireSectionNav-6OSShCn5.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Dinamometro/Index.jsx": {
-    "file": "assets/Index-CphAiBnn.js",
+    "file": "assets/Index-DNZl30UB.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Dinamometro/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1035,74 +1077,74 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Dinamometro/Show.jsx": {
-    "file": "assets/Show-BQzxahZD.js",
+    "file": "assets/Show-BZHg-ZsF.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Dinamometro/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroencefalograma/Create.jsx": {
-    "file": "assets/Create-CR1bVs1k.js",
+    "file": "assets/Create-BxIHMEgY.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Electroencefalograma/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroencefalograma/Edit.jsx": {
-    "file": "assets/Edit-3mrUa3gh.js",
+    "file": "assets/Edit-DCCtAQ2Z.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Electroencefalograma/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroencefalograma/Index.jsx": {
-    "file": "assets/Index-Dq2iHUpd.js",
+    "file": "assets/Index-BLwgmIe6.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Electroencefalograma/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1110,75 +1152,75 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Electroencefalograma/Show.jsx": {
-    "file": "assets/Show-ClUgcoZG.js",
+    "file": "assets/Show-FkWuNsY0.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Electroencefalograma/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroneuromiografia/Create.jsx": {
-    "file": "assets/Create-CxsBKG8g.js",
+    "file": "assets/Create-BO8ZPlJy.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Electroneuromiografia/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroneuromiografia/Edit.jsx": {
-    "file": "assets/Edit-DHx8YeEu.js",
+    "file": "assets/Edit-BngFW8NA.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Electroneuromiografia/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Electroneuromiografia/Index.jsx": {
-    "file": "assets/Index-CWnSLTGL.js",
+    "file": "assets/Index-BmCIjoUz.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Electroneuromiografia/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_useTranslation-BW5UibCU.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_useTranslation-CFPySpmh.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1186,79 +1228,79 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Electroneuromiografia/Show.jsx": {
-    "file": "assets/Show-DXIBLQyk.js",
+    "file": "assets/Show-ZZXwvwyV.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Electroneuromiografia/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Create.jsx": {
-    "file": "assets/Create-BQ2NSrEG.js",
+    "file": "assets/Create-CfnvNSoM.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Edit.jsx": {
-    "file": "assets/Edit-c4lewD_S.js",
+    "file": "assets/Edit-CfQppJvm.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Index.jsx": {
-    "file": "assets/Index-B6K40ztB.js",
+    "file": "assets/Index-CbcU3OKR.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_useTranslation-BW5UibCU.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_useTranslation-CFPySpmh.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1266,26 +1308,26 @@
     ]
   },
   "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Show.jsx": {
-    "file": "assets/Show-BOgnT03L.js",
+    "file": "assets/Show-BevFEuPz.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/ElectroneuromiografiaFacial/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Content.jsx": {
-    "file": "assets/Content-DxZ146e6.js",
+    "file": "assets/Content-BPw6UxKq.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/Epley/Content.jsx",
     "isDynamicEntry": true,
@@ -1295,30 +1337,30 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Create.jsx": {
-    "file": "assets/Create-D28P0idx.js",
+    "file": "assets/Create-i2CsWi5I.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Epley/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Epley/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Epley/Content.jsx",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Edit.jsx": {
-    "file": "assets/Edit-uJ6ZCwzk.js",
+    "file": "assets/Edit-r4Fdt73k.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Epley/Edit.jsx",
     "isDynamicEntry": true,
@@ -1326,23 +1368,23 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Epley/Form.jsx",
       "resources/js/Pages/Questionnaires/Epley/Create.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Epley/Content.jsx",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Export.jsx": {
-    "file": "assets/Export-DOQPoDNU.js",
+    "file": "assets/Export-BLtgmyLA.js",
     "name": "Export",
     "src": "resources/js/Pages/Questionnaires/Epley/Export.jsx",
     "isDynamicEntry": true,
@@ -1353,40 +1395,40 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Form.jsx": {
-    "file": "assets/Form-BNVy8peX.js",
+    "file": "assets/Form-DguKti9j.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/Epley/Form.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/Epley/Content.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Index.jsx": {
-    "file": "assets/Index-BD-v4i0p.js",
+    "file": "assets/Index-D_Icm53L.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Epley/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1394,20 +1436,20 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Epley/Show.jsx": {
-    "file": "assets/Show-CP6f1nyj.js",
+    "file": "assets/Show-BsbrE4ve.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Epley/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/Epley/Content.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_dateFormatter-Dn0_eFuj.js"
     ],
@@ -1416,56 +1458,56 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Estesiometria/Create.jsx": {
-    "file": "assets/Create-CsOoLSu5.js",
+    "file": "assets/Create-BqX-4z6R.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Estesiometria/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Estesiometria/Edit.jsx": {
-    "file": "assets/Edit-ByAc7P-J.js",
+    "file": "assets/Edit-D8eZlglt.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Estesiometria/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Estesiometria/Index.jsx": {
-    "file": "assets/Index-Cbd5MlxH.js",
+    "file": "assets/Index-zssba_bH.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Estesiometria/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1473,25 +1515,25 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Estesiometria/Show.jsx": {
-    "file": "assets/Show-RJJW-Bjy.js",
+    "file": "assets/Show-DCrtXIDa.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Estesiometria/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Content.jsx": {
-    "file": "assets/Content-DpVA5yvt.js",
+    "file": "assets/Content-DtfTdcte.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Content.jsx",
     "isDynamicEntry": true,
@@ -1499,13 +1541,13 @@
       "resources/js/app.jsx",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Create.jsx": {
-    "file": "assets/Create-YGREusSM.js",
+    "file": "assets/Create-EaFnhnYD.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Create.jsx",
     "isDynamicEntry": true,
@@ -1513,23 +1555,23 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/FingerTapping/Form.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Edit.jsx": {
-    "file": "assets/Edit-BzT7OL1b.js",
+    "file": "assets/Edit-Bci-gWSM.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Edit.jsx",
     "isDynamicEntry": true,
@@ -1538,23 +1580,23 @@
       "resources/js/Pages/Questionnaires/FingerTapping/Form.jsx",
       "resources/js/Pages/Questionnaires/FingerTapping/Create.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Form.jsx": {
-    "file": "assets/Form-XINg064s.js",
+    "file": "assets/Form-D__-mUbQ.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Form.jsx",
     "isDynamicEntry": true,
@@ -1562,33 +1604,33 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
       "_definitions-D72YSErC.js",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx"
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Index.jsx": {
-    "file": "assets/Index-BuRUoE-l.js",
+    "file": "assets/Index-CRHhCfMx.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1596,25 +1638,25 @@
     ]
   },
   "resources/js/Pages/Questionnaires/FingerTapping/Show.jsx": {
-    "file": "assets/Show-C92rJSMA.js",
+    "file": "assets/Show-DHx28tNa.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/FingerTapping/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/FingerTapping/Content.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "_dateFormatter-Dn0_eFuj.js"
     ],
     "dynamicImports": [
@@ -1622,25 +1664,25 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Index.jsx": {
-    "file": "assets/Index-BPweSWbZ.js",
+    "file": "assets/Index-DyN-jCW4.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_ShellIcon-C5KYYMDJ.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_ShellIcon-W3A6W0Hh.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_transition-DL5SknBf.js"
+      "_transition-INOvJruE.js"
     ],
     "assets": [
       "assets/hero-brain-B8T4XV0l.webp"
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Content.jsx": {
-    "file": "assets/Content-C7sI0pMa.js",
+    "file": "assets/Content-CeX_6qBS.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Content.jsx",
     "isDynamicEntry": true,
@@ -1648,13 +1690,13 @@
       "resources/js/app.jsx",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Create.jsx": {
-    "file": "assets/Create-DYEFHZvQ.js",
+    "file": "assets/Create-DF5d6CKG.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Create.jsx",
     "isDynamicEntry": true,
@@ -1662,23 +1704,23 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Mingazzini/Form.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Edit.jsx": {
-    "file": "assets/Edit-Cv5V3sPT.js",
+    "file": "assets/Edit-64jbdS96.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Edit.jsx",
     "isDynamicEntry": true,
@@ -1687,23 +1729,23 @@
       "resources/js/Pages/Questionnaires/Mingazzini/Form.jsx",
       "resources/js/Pages/Questionnaires/Mingazzini/Create.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Form.jsx": {
-    "file": "assets/Form-BXpVDiCw.js",
+    "file": "assets/Form-DiX3RiCu.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Form.jsx",
     "isDynamicEntry": true,
@@ -1711,33 +1753,33 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
       "_definitions-D72YSErC.js",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx"
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Index.jsx": {
-    "file": "assets/Index-DpEtZVfF.js",
+    "file": "assets/Index-uSdp8Iim.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1745,25 +1787,25 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Mingazzini/Show.jsx": {
-    "file": "assets/Show-BYQaG3Tq.js",
+    "file": "assets/Show-CZfR3PTe.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Mingazzini/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/Mingazzini/Content.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "_dateFormatter-Dn0_eFuj.js"
     ],
     "dynamicImports": [
@@ -1771,56 +1813,56 @@
     ]
   },
   "resources/js/Pages/Questionnaires/MiniExameMental/Create.jsx": {
-    "file": "assets/Create-BaWSnrhZ.js",
+    "file": "assets/Create-CuSgj53O.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/MiniExameMental/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/MiniExameMental/Edit.jsx": {
-    "file": "assets/Edit-DZGzmC8i.js",
+    "file": "assets/Edit-CF6TMRvL.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/MiniExameMental/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/MiniExameMental/Index.jsx": {
-    "file": "assets/Index-BvuNkz5K.js",
+    "file": "assets/Index-CuMv0j4j.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/MiniExameMental/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1828,37 +1870,37 @@
     ]
   },
   "resources/js/Pages/Questionnaires/MiniExameMental/Show.jsx": {
-    "file": "assets/Show-DBd9OZ-s.js",
+    "file": "assets/Show-CAbphsT_.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/MiniExameMental/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/MotorManeuvers/Export.jsx": {
-    "file": "assets/Export-CRjQEJRM.js",
+    "file": "assets/Export-DvCPYHNY.js",
     "name": "Export",
     "src": "resources/js/Pages/Questionnaires/MotorManeuvers/Export.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "_dateFormatter-Dn0_eFuj.js"
     ]
   },
   "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx": {
-    "file": "assets/Fields-XvX9Bwq2.js",
+    "file": "assets/Fields-BBPT0MUc.js",
     "name": "Fields",
     "src": "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
     "isDynamicEntry": true,
@@ -1867,28 +1909,28 @@
     ]
   },
   "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx": {
-    "file": "assets/Form-B0gH34Np.js",
+    "file": "assets/Form-BXNYhvx8.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx": {
-    "file": "assets/PatientDetails-u7WK7uRW.js",
+    "file": "assets/PatientDetails-Cj9-4lh_.js",
     "name": "PatientDetails",
     "src": "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
     "isDynamicEntry": true,
@@ -1898,76 +1940,76 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Potencial/Create.jsx": {
-    "file": "assets/Create-DERp7s1-.js",
+    "file": "assets/Create-MCxCwUll.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Potencial/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_Checkbox-CVT11RW9.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
+      "_presentation-jKR3QFKs.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_TextInput-k2f-O9tW.js",
+      "_Checkbox-C3TkxpDG.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Potencial/Edit.jsx": {
-    "file": "assets/Edit-vC5hZIha.js",
+    "file": "assets/Edit-nhZHllgn.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Potencial/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_InputError-B-tgE7uD.js",
-      "_InputLabel-BMJZW-ML.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_Checkbox-CVT11RW9.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_InputError-B_Oj8z8R.js",
+      "_InputLabel-BepkUn7f.js",
+      "_TextInput-k2f-O9tW.js",
+      "_Checkbox-C3TkxpDG.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Potencial/Index.jsx": {
-    "file": "assets/Index-HuERIkcH.js",
+    "file": "assets/Index-Bo-rKnHZ.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Potencial/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_useTranslation-BW5UibCU.js",
-      "_DangerButton-BT7_xauy.js",
-      "_TextInput-BEeYAjeQ.js",
-      "_Modal-Dbb-Z_TX.js",
-      "_useFieldVisibility-uB8yZCqs.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_useTranslation-CFPySpmh.js",
+      "_DangerButton-G3u3DAdI.js",
+      "_TextInput-k2f-O9tW.js",
+      "_Modal-tJVQzYGR.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_PencilIcon-BoDAMD9P.js",
-      "_XMarkIcon-D9YJ_MWa.js",
-      "_UserIcon-B8-hm5uv.js",
-      "_EyeIcon-CCJ_GH5t.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
+      "_PencilIcon-DNTc3Fsd.js",
+      "_XMarkIcon-CA0IsQB4.js",
+      "_UserIcon-CUbuR-hV.js",
+      "_EyeIcon-RTBLV2w0.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -1975,27 +2017,27 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Potencial/Show.jsx": {
-    "file": "assets/Show-BNx83MW_.js",
+    "file": "assets/Show-CdRUnEft.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Potencial/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_useTranslation-BW5UibCU.js",
-      "_useFieldVisibility-uB8yZCqs.js",
-      "_presentation-CRxhCkpN.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_useTranslation-CFPySpmh.js",
+      "_useFieldVisibility-MPf-Rtrb.js",
+      "_presentation-jKR3QFKs.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Content.jsx": {
-    "file": "assets/Content-DF8jeLDT.js",
+    "file": "assets/Content-Bke7gRwy.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Content.jsx",
     "isDynamicEntry": true,
@@ -2008,7 +2050,7 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Create.jsx": {
-    "file": "assets/Create-C8GlYGvS.js",
+    "file": "assets/Create-Cv4NWvYk.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Create.jsx",
     "isDynamicEntry": true,
@@ -2016,23 +2058,23 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Raimiste/Form.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Edit.jsx": {
-    "file": "assets/Edit-C9WyAcbw.js",
+    "file": "assets/Edit-ZNB7dd88.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Edit.jsx",
     "isDynamicEntry": true,
@@ -2041,23 +2083,23 @@
       "resources/js/Pages/Questionnaires/Raimiste/Form.jsx",
       "resources/js/Pages/Questionnaires/Raimiste/Create.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Form.jsx": {
-    "file": "assets/Form-yeVP2Thq.js",
+    "file": "assets/Form-Bonx4dJ5.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Form.jsx",
     "isDynamicEntry": true,
@@ -2065,33 +2107,33 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
       "_definitions-D72YSErC.js",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx"
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Index.jsx": {
-    "file": "assets/Index-DLLFUi6Z.js",
+    "file": "assets/Index-DkI_KABI.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -2099,21 +2141,21 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Raimiste/Show.jsx": {
-    "file": "assets/Show-CIC9fPvA.js",
+    "file": "assets/Show-BdtSlINy.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Raimiste/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/Raimiste/Content.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
@@ -2124,58 +2166,58 @@
     ]
   },
   "resources/js/Pages/Questionnaires/RastreioCognitivo/Create.jsx": {
-    "file": "assets/Create-BzuNQ5Dp.js",
+    "file": "assets/Create-Dn3495PB.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/RastreioCognitivo/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_camelo-hmG3n4fU.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/RastreioCognitivo/Edit.jsx": {
-    "file": "assets/Edit-Dd-ExWM-.js",
+    "file": "assets/Edit-CvZdg1AY.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/RastreioCognitivo/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_camelo-hmG3n4fU.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/RastreioCognitivo/Index.jsx": {
-    "file": "assets/Index-BWruAP7U.js",
+    "file": "assets/Index-CRE-iy_Q.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/RastreioCognitivo/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -2183,74 +2225,74 @@
     ]
   },
   "resources/js/Pages/Questionnaires/RastreioCognitivo/Show.jsx": {
-    "file": "assets/Show-D57wp0eh.js",
+    "file": "assets/Show-atDa3ZX_.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/RastreioCognitivo/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahAdulto/Create.jsx": {
-    "file": "assets/Create-DB6MP4cC.js",
+    "file": "assets/Create-B373JweB.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/TdahAdulto/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahAdulto/Edit.jsx": {
-    "file": "assets/Edit-BihojJo3.js",
+    "file": "assets/Edit-Daf7fVXD.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/TdahAdulto/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahAdulto/Index.jsx": {
-    "file": "assets/Index-DKzixOOQ.js",
+    "file": "assets/Index-Ce6B4VAg.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/TdahAdulto/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -2258,74 +2300,74 @@
     ]
   },
   "resources/js/Pages/Questionnaires/TdahAdulto/Show.jsx": {
-    "file": "assets/Show-Dilx9gM6.js",
+    "file": "assets/Show-uUd20ENe.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/TdahAdulto/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahInfantil/Create.jsx": {
-    "file": "assets/Create-Ca_aB8I-.js",
+    "file": "assets/Create-LgpCneBl.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/TdahInfantil/Create.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahInfantil/Edit.jsx": {
-    "file": "assets/Edit-BGn4RRgu.js",
+    "file": "assets/Edit-BA-Zg4vb.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/TdahInfantil/Edit.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
       "_uppercase-BrurkYn8.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/TdahInfantil/Index.jsx": {
-    "file": "assets/Index-CwC48FW6.js",
+    "file": "assets/Index-C3a__iCX.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/TdahInfantil/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -2333,25 +2375,25 @@
     ]
   },
   "resources/js/Pages/Questionnaires/TdahInfantil/Show.jsx": {
-    "file": "assets/Show-aE8Bhq2I.js",
+    "file": "assets/Show-Dxir6oYz.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/TdahInfantil/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ImageZoomModal-aKydxgIz.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Content.jsx": {
-    "file": "assets/Content-eE8oFkaO.js",
+    "file": "assets/Content-CP6Y22Bi.js",
     "name": "Content",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Content.jsx",
     "isDynamicEntry": true,
@@ -2364,7 +2406,7 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Create.jsx": {
-    "file": "assets/Create-DCve1Riz.js",
+    "file": "assets/Create-DlVHJuLA.js",
     "name": "Create",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Create.jsx",
     "isDynamicEntry": true,
@@ -2372,23 +2414,23 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/Wartenberg/Form.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Edit.jsx": {
-    "file": "assets/Edit--fy-xnSR.js",
+    "file": "assets/Edit-CbBC5Zzv.js",
     "name": "Edit",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Edit.jsx",
     "isDynamicEntry": true,
@@ -2397,23 +2439,23 @@
       "resources/js/Pages/Questionnaires/Wartenberg/Form.jsx",
       "resources/js/Pages/Questionnaires/Wartenberg/Create.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
       "_definitions-D72YSErC.js"
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Form.jsx": {
-    "file": "assets/Form-QmRvDkPL.js",
+    "file": "assets/Form-B3POHEc3.js",
     "name": "Form",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Form.jsx",
     "isDynamicEntry": true,
@@ -2421,33 +2463,33 @@
       "resources/js/app.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Form.jsx",
       "_definitions-D72YSErC.js",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
-      "_BirthDateSelectInput-llGdgHJy.js",
-      "_SignaturePad-U3_fVYQi.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_DraftRestoreBanner-DUBgEmuM.js",
+      "_BirthDateSelectInput-ChfeaOJn.js",
+      "_SignaturePad-CpZOexCb.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_DraftRestoreBanner-DaH2YVKG.js",
       "_uppercase-BrurkYn8.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx"
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Index.jsx": {
-    "file": "assets/Index-t1s9XAlv.js",
+    "file": "assets/Index-BiuI6zKy.js",
     "name": "Index",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Index.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
       "_dateFormatter-Dn0_eFuj.js",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js"
     ],
     "dynamicImports": [
@@ -2455,21 +2497,21 @@
     ]
   },
   "resources/js/Pages/Questionnaires/Wartenberg/Show.jsx": {
-    "file": "assets/Show-Comc6g85.js",
+    "file": "assets/Show-20T31az9.js",
     "name": "Show",
     "src": "resources/js/Pages/Questionnaires/Wartenberg/Show.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
-      "_presentation-CRxhCkpN.js",
-      "_AuthenticatedLayout-BvDDCE3H.js",
-      "_AnexosUploader-CCKPobXh.js",
-      "_ImageZoomModal-aKydxgIz.js",
+      "_presentation-jKR3QFKs.js",
+      "_AuthenticatedLayout-ChnPcpCK.js",
+      "_AnexosUploader-R3pHsgmd.js",
+      "_ImageZoomModal-Cr2UtKN3.js",
       "resources/js/Pages/Questionnaires/Wartenberg/Content.jsx",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
-      "_transition-DL5SknBf.js",
-      "_ShellIcon-C5KYYMDJ.js",
-      "_Modal-Dbb-Z_TX.js",
+      "_transition-INOvJruE.js",
+      "_ShellIcon-W3A6W0Hh.js",
+      "_Modal-tJVQzYGR.js",
       "_AdminShell.module-AelAcM1Z.js",
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/Fields.jsx",
@@ -2480,7 +2522,7 @@
     ]
   },
   "resources/js/Utils/exportMotorManeuver.jsx": {
-    "file": "assets/exportMotorManeuver-CRsMsy1L.js",
+    "file": "assets/exportMotorManeuver-Bf9WgF8N.js",
     "name": "exportMotorManeuver",
     "src": "resources/js/Utils/exportMotorManeuver.jsx",
     "isDynamicEntry": true,
@@ -2491,28 +2533,28 @@
       "_definitions-D72YSErC.js",
       "resources/js/Pages/Questionnaires/MotorManeuvers/PatientDetails.jsx",
       "_dateFormatter-Dn0_eFuj.js",
-      "_ResultsDisplay-BiGsTM66.js"
+      "_ResultsDisplay-B2Vrz9p7.js"
     ]
   },
   "resources/js/Utils/exportQuestionnaire.jsx": {
-    "file": "assets/exportQuestionnaire-DpbNUBzz.js",
+    "file": "assets/exportQuestionnaire-IaHWRcm3.js",
     "name": "exportQuestionnaire",
     "src": "resources/js/Utils/exportQuestionnaire.jsx",
     "isDynamicEntry": true,
     "imports": [
       "resources/js/app.jsx",
       "_html2canvas.esm-Cd_m6xXs.js",
-      "_presentation-CRxhCkpN.js",
+      "_presentation-jKR3QFKs.js",
       "resources/js/Pages/Questionnaires/Barre/Export.jsx",
       "resources/js/Pages/Questionnaires/Epley/Export.jsx",
       "_dateFormatter-Dn0_eFuj.js",
       "resources/js/Pages/Questionnaires/Barre/Content.jsx",
-      "_ResultsDisplay-BiGsTM66.js",
+      "_ResultsDisplay-B2Vrz9p7.js",
       "resources/js/Pages/Questionnaires/Epley/Content.jsx"
     ]
   },
   "resources/js/app.jsx": {
-    "file": "assets/app-gI5AyBa0.js",
+    "file": "assets/app-RzaFvPtZ.js",
     "name": "app",
     "src": "resources/js/app.jsx",
     "isEntry": true,
@@ -2538,6 +2580,8 @@
       "resources/js/Pages/Auth/Login.jsx",
       "resources/js/Pages/Auth/ResetPassword.jsx",
       "resources/js/Pages/Auth/VerifyEmail.jsx",
+      "resources/js/Pages/Collaborator/CompleteProfile.jsx",
+      "resources/js/Pages/Collaborators/Index.jsx",
       "resources/js/Pages/Dashboard.jsx",
       "resources/js/Pages/History/Index.jsx",
       "resources/js/Pages/Profile/Edit.jsx",
@@ -2639,7 +2683,7 @@
       "resources/js/Pages/Questionnaires/Wartenberg/Show.jsx"
     ],
     "css": [
-      "assets/app-yymJ9Ngf.css"
+      "assets/app-CrOA9a_N.css"
     ]
   }
 }

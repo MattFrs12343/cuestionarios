@@ -14,6 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\CurrentTeam::class,
             \App\Http\Middleware\HandleInertiaRequests::class,
+            \App\Http\Middleware\EnsureCollaboratorProfileCompleted::class,
+            \App\Http\Middleware\EnsureCollaboratorActionAllowed::class,
             \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\UpdateLastLogin::class,
@@ -25,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role_or_permission' => \Spatie\Permission\Middleware\RoleOrPermissionMiddleware::class,
             'module.access' => \App\Http\Middleware\CheckModuleAccess::class,
             'admin.access' => \App\Http\Middleware\EnsureIsAdministrator::class,
+            'collaborators.manage' => \App\Http\Middleware\EnsureCanManageCollaborators::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

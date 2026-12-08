@@ -37,6 +37,11 @@ class Team extends Model
         return $this->hasMany(TeamModule::class);
     }
 
+    public function encargados(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'team_encargados')->withTimestamps();
+    }
+
     public function activeModuleNames(): array
     {
         return $this->modules()->active()->pluck('module_name')->all();

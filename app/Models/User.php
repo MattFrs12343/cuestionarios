@@ -4,8 +4,10 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
@@ -27,6 +29,12 @@ class User extends Authenticatable
         'address',
         'is_active',
         'last_login_at',
+        'access_code',
+        'is_collaborator',
+        'must_complete_profile',
+        'collaborator_team_id',
+        'created_by_user_id',
+        'profile_completed_at',
     ];
 
     /**
@@ -52,12 +60,35 @@ class User extends Authenticatable
             'last_login_at' => 'datetime',
             'is_active' => 'boolean',
             'is_super_admin' => 'boolean',
+            'is_collaborator' => 'boolean',
+            'must_complete_profile' => 'boolean',
+            'profile_completed_at' => 'datetime',
         ];
     }
 
     public function teams(): BelongsToMany
     {
         return $this->belongsToMany(Team::class);
+    }
+
+    public function collaboratorTeam(): BelongsTo
+    {
+        return $this->belongsTo(Team::class, 'collaborator_team_id');
+    }
+
+    public function creator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'created_by_user_id');
+    }
+
+    public function collaboratorPermission(): HasOne
+    {
+        return $this->hasOne(CollaboratorPermission::class);
+    }
+
+    public function collaboratorModuleAccess(): HasMany
+    {
+        return $this->hasMany(CollaboratorModuleAccess::class);
     }
 
     public function createdQuestionnaires(): HasMany
@@ -76,6 +107,52 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->hasRole('administrador');
+    }
+
+    public function isCollaborator(): bool
+    {
+        return (bool) $this->is_collaborator || $this->hasRole('colaborador');
+    }
+
+    public function isEncargado(): bool
+    {
+        return $this->hasRole('encargado');
+    }
+
+    public function managedTeams(): BelongsToMany
+    {
+        return $this->belongsToMany(Team::class, 'team_encargados')->withTimestamps();
+    }
+
+    public function canManageCollaborators(): bool
+    {
+        return $this->isSuperAdmin() || $this->isAdmin() || $this->isEncargado() || $this->managedTeams()->exists();
+    }
+
+    public function canManageCollaboratorsForTeam($team): bool
+    {
+        if (! $team) {
+            return $this->isSuperAdmin() || $this->isAdmin();
+        }
+
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        if ($this->isAdmin()) {
+            return $this->teams()->where('teams.id', $team->id)->exists();
+        }
+
+        if ($this->isEncargado() || $this->managedTeams()->exists()) {
+            $managed = $this->managedTeams()->pluck('teams.id');
+            if ($managed->isNotEmpty()) {
+                return $managed->contains($team->id);
+            }
+            // Compatibilidad: encargados antiguos sin managed_teams asignados.
+            return $this->isEncargado() && $this->teams()->where('teams.id', $team->id)->exists();
+        }
+
+        return false;
     }
 
     /**
@@ -154,6 +231,10 @@ class User extends Authenticatable
             return true;
         }
 
+        if ($this->isCollaborator()) {
+            return $this->collaboratorHasModuleAccess($moduleName);
+        }
+
         if ($this->isAdmin()) {
             return $this->teamPlanGrants($moduleName, $team);
         }
@@ -174,6 +255,71 @@ class User extends Authenticatable
         return $this->activeModules()
             ->forModule($moduleName)
             ->exists();
+    }
+
+    public function collaboratorHasModuleAccess(string $moduleName): bool
+    {
+        $team = $this->collaboratorTeam;
+        if (! $team || ! $team->hasModuleEnabled($moduleName)) {
+            return false;
+        }
+
+        $permission = $this->relationLoaded('collaboratorPermission')
+            ? $this->collaboratorPermission
+            : $this->collaboratorPermission()->first();
+
+        if (! $permission) {
+            return false;
+        }
+
+        if ($permission->questionnaire_scope === 'all') {
+            return true;
+        }
+
+        $modules = $this->relationLoaded('collaboratorModuleAccess')
+            ? $this->collaboratorModuleAccess->pluck('module_name')->all()
+            : $this->collaboratorModuleAccess()->pluck('module_name')->all();
+
+        return in_array($moduleName, $modules, true);
+    }
+
+    public function collaboratorAllowsAction(string $action): bool
+    {
+        if (! $this->isCollaborator()) {
+            return true;
+        }
+
+        $permission = $this->relationLoaded('collaboratorPermission')
+            ? $this->collaboratorPermission
+            : $this->collaboratorPermission()->first();
+
+        if (! $permission) {
+            return false;
+        }
+
+        $actions = $permission->allowed_actions ?? [];
+
+        return in_array($action, $actions, true);
+    }
+
+    public function canQuestionnaire(string $action): bool
+    {
+        if ($this->isSuperAdmin()) {
+            return true;
+        }
+
+        if ($this->isCollaborator()) {
+            $mapped = $action === 'create' ? 'edit' : $action;
+            return $this->collaboratorAllowsAction($mapped);
+        }
+
+        return match ($action) {
+            'view' => $this->can('view questionnaires'),
+            'edit' => $this->can('edit questionnaires'),
+            'delete' => $this->can('delete questionnaires'),
+            'create' => $this->can('create questionnaires'),
+            default => false,
+        };
     }
 
     /**
@@ -219,6 +365,33 @@ class User extends Authenticatable
     {
         if ($this->isSuperAdmin()) {
             return array_keys(config('questionnaires.types'));
+        }
+
+        if ($this->isCollaborator()) {
+            $team = $this->collaboratorTeam;
+            if (! $team) {
+                return [];
+            }
+
+            $teamModules = collect($team->activeModuleNames());
+            $permission = $this->relationLoaded('collaboratorPermission')
+                ? $this->collaboratorPermission
+                : $this->collaboratorPermission()->first();
+
+            if (! $permission) {
+                return [];
+            }
+
+            if ($permission->questionnaire_scope === 'selected') {
+                $allowed = $this->relationLoaded('collaboratorModuleAccess')
+                    ? $this->collaboratorModuleAccess->pluck('module_name')->all()
+                    : $this->collaboratorModuleAccess()->pluck('module_name')->all();
+                $teamModules = $teamModules->intersect($allowed);
+            }
+
+            $catalog = array_keys(config('questionnaires.types'));
+
+            return collect($catalog)->intersect($teamModules)->values()->all();
         }
 
         if ($this->isAdmin()) {

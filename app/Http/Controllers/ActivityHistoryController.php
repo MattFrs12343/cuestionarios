@@ -39,7 +39,7 @@ class ActivityHistoryController extends Controller
 
         abort_if(! $team, 403, 'Você não tem nenhuma equipe atribuída.');
 
-        $canViewAll = $user->isSuperAdmin() || $user->isAdmin();
+        $canViewAll = $user->isSuperAdmin() || $user->isAdmin() || $user->canManageCollaborators();
 
         [$range, $from, $to] = $this->resolveRange($request);
 

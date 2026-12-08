@@ -199,6 +199,8 @@ class UserController extends Controller
             'roles.*' => 'exists:roles,id',
             'teams' => 'array',
             'teams.*' => $teamIds === null ? 'exists:teams,id' : [Rule::in($teamIds)],
+            'managed_teams' => 'array',
+            'managed_teams.*' => $teamIds === null ? 'exists:teams,id' : [Rule::in($teamIds)],
         ]);
 
         $this->authorizeAdminRoleChange($request->user(), null, $request->roles);
@@ -219,6 +221,8 @@ class UserController extends Controller
         if ($request->teams) {
             $user->teams()->sync($request->teams);
         }
+
+        $this->syncManagedTeams($user, $request->roles ?? [], $request->managed_teams ?? []);
 
         // El plan del equipo siembra los módulos con los que nace la persona.
         // Después de esto, lo que manda es su asignación individual.
@@ -243,6 +247,43 @@ class UserController extends Controller
         }
     }
 
+    /**
+     * Sincroniza los equipos que un encargado gestiona (team_encargados).
+     * Solo aplica si el usuario tiene rol encargado; si no, se limpia.
+     */
+    private function syncManagedTeams(User $user, array $roleIds, array $managedTeamIds): void
+    {
+        $encargadoRoleId = Role::where('name', 'encargado')->value('id');
+        $isEncargado = $encargadoRoleId && in_array((int) $encargadoRoleId, array_map('intval', $roleIds), true);
+
+        if (! $isEncargado) {
+            $user->managedTeams()->sync([]);
+            return;
+        }
+
+        // Solo permitir equipos a los que el usuario pertenece.
+        $allowedTeamIds = $user->teams()->pluck('teams.id')->map(fn ($id) => (int) $id)->all();
+        $filtered = collect($managedTeamIds)
+            ->map(fn ($id) => (int) $id)
+            ->filter(fn ($id) => in_array($id, $allowedTeamIds, true))
+            ->unique()
+            ->values()
+            ->all();
+
+        // Si pertenece a un solo equipo, asignarlo automáticamente.
+        if (empty($filtered) && count($allowedTeamIds) === 1) {
+            $filtered = $allowedTeamIds;
+        }
+
+        if (empty($filtered) && count($allowedTeamIds) > 1) {
+            throw \Illuminate\Validation\ValidationException::withMessages([
+                'managed_teams' => 'Seleccioná al menos un equipo para el encargado.',
+            ]);
+        }
+
+        $user->managedTeams()->sync($filtered);
+    }
+
     public function show(Request $request, User $user)
     {
         $admin = $request->user();
@@ -261,7 +302,7 @@ class UserController extends Controller
         $teamIds = $this->scopedTeamIds($admin);
         $this->authorizeUserAccess($admin, $user, $teamIds);
 
-        $user->load(['roles', 'teams']);
+        $user->load(['roles', 'teams', 'managedTeams']);
         $roles = Role::all();
         $teams = $teamIds === null ? Team::all() : Team::whereIn('id', $teamIds)->get();
 
@@ -290,6 +331,8 @@ class UserController extends Controller
             'roles.*' => 'exists:roles,id',
             'teams' => 'array',
             'teams.*' => $teamIds === null ? 'exists:teams,id' : [Rule::in($teamIds)],
+            'managed_teams' => 'array',
+            'managed_teams.*' => $teamIds === null ? 'exists:teams,id' : [Rule::in($teamIds)],
         ]);
 
         $newRoleIds = $request->roles;
@@ -328,6 +371,12 @@ class UserController extends Controller
             // del plan de ese equipo; los que ya tenía de antes no se tocan.
             $this->provisionModulesFor($user);
         }
+
+        $rolesForManaged = $request->has('roles') ? ($request->roles ?? []) : $user->roles()->pluck('id')->all();
+        $managedTeams = $request->has('managed_teams')
+            ? ($request->managed_teams ?? [])
+            : $user->managedTeams()->pluck('teams.id')->all();
+        $this->syncManagedTeams($user, $rolesForManaged, $managedTeams);
 
         return redirect()->route('admin.users.index')
             ->with('success', __('admin.user_updated_successfully'));

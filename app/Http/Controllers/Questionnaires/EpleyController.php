@@ -36,9 +36,9 @@ class EpleyController extends Controller
                 return $value !== null && $value !== '';
             }),
             'can' => [
-                'create' => $user->can('create questionnaires'),
-                'edit' => $user->can('edit questionnaires'),
-                'delete' => $user->can('delete questionnaires'),
+                'create' => $user->canQuestionnaire('create'),
+                'edit' => $user->canQuestionnaire('edit'),
+                'delete' => $user->canQuestionnaire('delete'),
             ],
         ]);
     }

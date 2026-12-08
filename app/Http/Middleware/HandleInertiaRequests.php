@@ -89,6 +89,7 @@ class HandleInertiaRequests extends Middleware
             'navigation' => [
                 'administration' => $user && ($user->isSuperAdmin() || $user->isAdmin()),
                 'manageRoles' => $user && $user->isSuperAdmin(),
+                'manageCollaborators' => $user && $user->canManageCollaborators(),
             ],
             // Lo que el usuario ve de verdad. Se comparte para que el layout no
             // pueda enlazar a un módulo que la persona no tiene: el menú móvil
@@ -104,6 +105,7 @@ class HandleInertiaRequests extends Middleware
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
+                'generated_collaborator' => fn () => $request->session()->get('generated_collaborator'),
             ],
         ];
     }

@@ -24,6 +24,17 @@ class CurrentTeam
         }
 
         $user = auth()->user();
+
+        if ($user->isCollaborator()) {
+            $team = $user->collaboratorTeam;
+            if ($team) {
+                $request->session()->put('current_team_id', $team->id);
+            }
+            $request->attributes->set('currentTeam', $team);
+
+            return $next($request);
+        }
+
         $teamId = $request->session()->get('current_team_id');
         $team = $teamId ? $this->resolveTeam($user, (int) $teamId) : null;
 

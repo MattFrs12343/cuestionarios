@@ -13,8 +13,12 @@ export default function EditUser({ auth, user, roles, teams }) {
         address: user.address || '',
         is_active: user.is_active ?? true,
         roles: user.roles ? user.roles.map(role => role.id) : [],
-        teams: user.teams ? user.teams.map(team => team.id) : []
+        teams: user.teams ? user.teams.map(team => team.id) : [],
+        managed_teams: (user.managed_teams || user.managedTeams || []).map(team => team.id),
     });
+
+    const encargadoRoleId = (roles || []).find(r => r.name === 'encargado')?.id;
+    const isEncargadoSelected = encargadoRoleId ? data.roles.includes(encargadoRoleId) : false;
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -25,14 +29,32 @@ export default function EditUser({ auth, user, roles, teams }) {
         const updatedRoles = data.roles.includes(roleId)
             ? data.roles.filter(id => id !== roleId)
             : [...data.roles, roleId];
-        setData('roles', updatedRoles);
+        const updates = { ...data, roles: updatedRoles };
+        // Si se quita encargado, limpiar equipos gestionados.
+        if (encargadoRoleId && roleId === encargadoRoleId && data.roles.includes(roleId)) {
+            updates.managed_teams = [];
+        }
+        setData(updates);
     };
 
     const handleTeamChange = (teamId) => {
         const updatedTeams = data.teams.includes(teamId)
             ? data.teams.filter(id => id !== teamId)
             : [...data.teams, teamId];
-        setData('teams', updatedTeams);
+        const updates = { ...data, teams: updatedTeams };
+        // No permitir gestionar equipos a los que no pertenece.
+        if (data.teams.includes(teamId)) {
+            updates.managed_teams = (data.managed_teams || []).filter(id => id !== teamId);
+        }
+        setData(updates);
+    };
+
+    const handleManagedTeamChange = (teamId) => {
+        const current = data.managed_teams || [];
+        const updated = current.includes(teamId)
+            ? current.filter(id => id !== teamId)
+            : [...current, teamId];
+        setData('managed_teams', updated);
     };
 
     return (
@@ -234,6 +256,40 @@ export default function EditUser({ auth, user, roles, teams }) {
                                     </div>
                                     {errors.teams && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.teams}</p>}
                                 </div>
+
+                                {/* Equipos que gestiona como encargado */}
+                                {isEncargadoSelected && (
+                                    <div className="p-4 rounded-lg border border-amber-200 dark:border-amber-700 bg-amber-50 dark:bg-amber-900/20">
+                                        <label className="block text-sm font-medium text-amber-900 dark:text-amber-200 mb-1">
+                                            Equipos que gestiona como encargado
+                                        </label>
+                                        <p className="text-xs text-amber-700 dark:text-amber-300 mb-3">
+                                            Seleccioná en qué equipo(s) será encargado. Solo verá/gestionará colaboradores de esos equipos.
+                                        </p>
+                                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                                            {(teams || []).filter(team => data.teams.includes(team.id)).map((team) => (
+                                                <div key={team.id} className="flex items-center">
+                                                    <input
+                                                        type="checkbox"
+                                                        id={`managed-team-${team.id}`}
+                                                        checked={(data.managed_teams || []).includes(team.id)}
+                                                        onChange={() => handleManagedTeamChange(team.id)}
+                                                        className="h-4 w-4 text-amber-600 dark:text-amber-500 focus:ring-amber-500 dark:focus:ring-amber-600 border-gray-300 dark:border-zinc-500 bg-white dark:bg-zinc-600 rounded"
+                                                    />
+                                                    <label htmlFor={`managed-team-${team.id}`} className="ml-2 block text-sm text-gray-900 dark:text-zinc-100">
+                                                        {team.name}
+                                                    </label>
+                                                </div>
+                                            ))}
+                                            {(data.teams || []).length === 0 && (
+                                                <p className="text-sm text-amber-700 dark:text-amber-300 col-span-full">
+                                                    Primero seleccioná los equipos del usuario arriba.
+                                                </p>
+                                            )}
+                                        </div>
+                                        {errors.managed_teams && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.managed_teams}</p>}
+                                    </div>
+                                )}
 
                                 <div className="flex justify-end space-x-4">
                                     <Link

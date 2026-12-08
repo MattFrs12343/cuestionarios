@@ -17,6 +17,10 @@ class TeamSwitchController extends Controller
     {
         $user = $request->user();
 
+        if ($user->isCollaborator()) {
+            abort(403, 'Colaboradores não podem trocar de equipe.');
+        }
+
         if (! $user->isSuperAdmin() && ! $user->teams->contains('id', $team->id)) {
             abort(403, 'Você não tem permissão para trocar para esta equipe.');
         }

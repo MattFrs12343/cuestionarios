@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\CollaboratorSetupController;
+use App\Http\Controllers\CollaboratorController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -25,6 +27,18 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/colaborador/completar-perfil', [CollaboratorSetupController::class, 'show'])->name('collaborator.setup');
+    Route::post('/colaborador/completar-perfil', [CollaboratorSetupController::class, 'store'])->name('collaborator.setup.store');
+
+    Route::middleware('collaborators.manage')->prefix('colaboradores')->name('collaborators.')->group(function () {
+        Route::get('/', [CollaboratorController::class, 'index'])->name('index');
+        Route::post('/', [CollaboratorController::class, 'store'])->name('store');
+        Route::put('/{collaborator}', [CollaboratorController::class, 'update'])->name('update');
+        Route::patch('/{collaborator}/toggle-status', [CollaboratorController::class, 'toggleStatus'])->name('toggle-status');
+        Route::post('/{collaborator}/reset-password', [CollaboratorController::class, 'resetPassword'])->name('reset-password');
+        Route::delete('/{collaborator}', [CollaboratorController::class, 'destroy'])->name('destroy');
+    });
     
     // Rutas de cuestionarios
     Route::get('questionnaires', function (\Illuminate\Http\Request $request) {
