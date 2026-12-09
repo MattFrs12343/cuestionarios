@@ -140,18 +140,18 @@ export default function Create({ auth }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.mini_exame_mental.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.mini_exame_mental.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                             </svg>
                         </div>
-                        <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                        <div className="min-w-0">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                                 Novo Questionário
                             </h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                                 Mini Exame do Estado Mental (MEEM)
                             </p>
                         </div>
@@ -170,8 +170,8 @@ export default function Create({ auth }) {
         >
             <Head title="Novo Questionário - Mini Exame do Estado Mental" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         <div className={QT.mini_exame_mental.header + " px-6 py-4"}>
                             <div className="flex items-center">
@@ -179,19 +179,19 @@ export default function Create({ auth }) {
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                 </svg>
                                 <div>
-                                    <h3 className="text-xl font-bold text-white">Protocolo de Rastreio Cognitivo Breve</h3>
+                                    <h3 className="text-lg sm:text-xl font-bold text-white">Protocolo de Rastreio Cognitivo Breve</h3>
                                     <p className={QT.mini_exame_mental.caption + " text-sm"}>MEEM - Folha de Pontuação</p>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             <form onSubmit={handleSubmit} encType="multipart/form-data">
                                 {/* Dados básicos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.mini_exame_mental.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
@@ -246,10 +246,10 @@ export default function Create({ auth }) {
                                 </div>
 
                                 {/* Instruções de Aplicação */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.mini_exame_mental.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Instruções de Aplicação em Tempo Real</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Instruções de Aplicação em Tempo Real</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                         {APPLICATION_INSTRUCTIONS.map((item) => (
@@ -259,10 +259,10 @@ export default function Create({ auth }) {
                                 </div>
 
                                 {/* Folha de Pontuação */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-6">
                                         <div className={QT.mini_exame_mental.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Folha de Pontuação</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Folha de Pontuação</h3>
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
@@ -279,7 +279,7 @@ export default function Create({ auth }) {
                                     <div className="mt-6 pt-6 border-t border-gray-200 dark:border-zinc-500">
                                         <h4 className="text-lg text-gray-900 dark:text-zinc-100 mb-4 font-semibold">Resultado da Avaliação</h4>
 
-                                        <div className="flex flex-col sm:flex-row sm:items-center gap-6 bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800 rounded-xl p-6 mb-6">
+                                        <div className="flex flex-col sm:flex-row sm:items-center gap-6 bg-sky-50 dark:bg-sky-900/20 border border-sky-200 dark:border-sky-800 rounded-xl p-4 sm:p-6 mb-6">
                                             <div className="text-center sm:text-left">
                                                 <p className="text-sm font-semibold text-sky-700 dark:text-sky-300 uppercase tracking-wide mb-1">Pontuação Total</p>
                                                 <p className="text-4xl font-bold text-sky-700 dark:text-sky-300">
@@ -312,10 +312,10 @@ export default function Create({ auth }) {
                                 </div>
 
                                 {/* Arquivos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.mini_exame_mental.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>

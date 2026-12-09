@@ -116,26 +116,27 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-cyan-500 to-blue-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">Colaboradores</h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">Códigos de acesso para equipes rotativas</p>
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Colaboradores</h2>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Códigos de acesso para equipes rotativas</p>
                     </div>
                 </div>
             }
         >
             <Head title="Colaboradores" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl transition-colors duration-200">
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
                                 <div>
                                     <h3 className="text-2xl font-bold text-gray-900 dark:text-zinc-100 flex items-center">
@@ -150,7 +151,7 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
                                 </button>
                             </div>
 
-                            <div className="mb-6 p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
+                            <div className="mb-6 p-4 sm:p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
                                 <div className="flex items-center mb-4">
                                     <svg className="w-5 h-5 text-gray-600 dark:text-zinc-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
                                     <h4 className="text-sm font-semibold text-gray-700 dark:text-zinc-300 uppercase tracking-wide">Filtros de Busca</h4>
@@ -175,7 +176,39 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
                                 </form>
                             </div>
 
-                            <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-zinc-600">
+                            <div className="space-y-3 md:hidden">
+                                {collaborators.data.length === 0 && <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6 text-center text-gray-500 dark:border-zinc-600 dark:bg-zinc-700 dark:text-zinc-400">Nenhum colaborador encontrado.</div>}
+                                {collaborators.data.map((c) => {
+                                    const pending = !!c.must_complete_profile;
+                                    const scope = c.collaborator_permission?.questionnaire_scope || 'all';
+                                    const actions = c.collaborator_permission?.allowed_actions || [];
+                                    return <div key={c.id} className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-zinc-600 dark:bg-zinc-700">
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div className="min-w-0">
+                                                <p className="break-all font-mono text-sm font-semibold text-gray-900 dark:text-zinc-100">{c.access_code}</p>
+                                                <p className="mt-1 truncate text-sm font-medium text-gray-900 dark:text-zinc-100">{c.name || 'Pendente'}</p>
+                                                {pending && <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">Aguardando primeiro acesso</p>}
+                                            </div>
+                                            {c.is_active ? <Badge tone="green">Ativo</Badge> : <Badge tone="red">Desativado</Badge>}
+                                        </div>
+                                        <p className="mt-3 text-sm text-gray-700 dark:text-zinc-300">
+                                            <span className="text-gray-500 dark:text-zinc-400">Equipe:</span> {c.collaborator_team?.name || '-'}
+                                        </p>
+                                        <div className="mt-3 flex flex-wrap gap-1">
+                                            <Badge tone="blue">{scope === 'all' ? 'Todos' : 'Selecionados'}</Badge>
+                                            {actions.map(a => <Badge key={a}>{ACTIONS.find(x => x.key === a)?.label || a}</Badge>)}
+                                        </div>
+                                        <div className="mt-4 grid grid-cols-2 gap-2 border-t border-gray-200 pt-3 dark:border-zinc-600">
+                                            <button type="button" onClick={() => openEdit(c)} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-semibold text-cyan-700 transition-colors hover:bg-cyan-100 dark:border-cyan-800 dark:bg-cyan-900/30 dark:text-cyan-300 dark:hover:bg-cyan-900/50">Editar</button>
+                                            <button type="button" onClick={() => resetPassword(c)} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-900/30 dark:text-amber-300 dark:hover:bg-amber-900/50">Redefinir senha</button>
+                                            <button type="button" onClick={() => toggleStatus(c)} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-zinc-500 dark:bg-zinc-800 dark:text-zinc-200 dark:hover:bg-zinc-600">{c.is_active ? 'Desativar' : 'Ativar'}</button>
+                                            <button type="button" onClick={() => remove(c)} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-700 transition-colors hover:bg-red-100 dark:border-red-800 dark:bg-red-900/30 dark:text-red-300 dark:hover:bg-red-900/50">Excluir</button>
+                                        </div>
+                                    </div>;
+                                })}
+                            </div>
+
+                            <div className="hidden overflow-x-auto rounded-lg border border-gray-200 dark:border-zinc-600 md:block">
                                 <table className="min-w-full divide-y divide-gray-200 dark:divide-zinc-600">
                                     <thead className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-zinc-800 dark:to-zinc-700">
                                         <tr>
@@ -223,7 +256,7 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
             </div>
 
             <Modal show={showCreate} onClose={() => setShowCreate(false)} maxWidth="2xl">
-                <form onSubmit={submitCreate} className="p-6 space-y-5 bg-white dark:bg-zinc-800">
+                <form onSubmit={submitCreate} className="p-4 sm:p-6 space-y-5 bg-white dark:bg-zinc-800">
                     <div>
                         <h2 className="text-lg font-semibold text-gray-900 dark:text-zinc-100">Gerar acesso de colaborador</h2>
                         <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">Será gerado um código e a senha padrão <span className="font-mono font-semibold">12345678</span>. O colaborador deverá completar o perfil no primeiro acesso.</p>
@@ -252,7 +285,7 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
             </Modal>
 
             <Modal show={!!editing} onClose={() => setEditing(null)} maxWidth="2xl">
-                <form onSubmit={submitEdit} className="p-6 space-y-5 bg-white dark:bg-zinc-800">
+                <form onSubmit={submitEdit} className="p-4 sm:p-6 space-y-5 bg-white dark:bg-zinc-800">
                     <div>
                         <h2 className="text-lg font-semibold text-gray-900 dark:text-zinc-100">Editar colaborador</h2>
                         {editing && <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">Código: <span className="font-mono font-semibold">{editing.access_code}</span> — Equipe: {editing.collaborator_team?.name || '-'}</p>}
@@ -282,7 +315,7 @@ export default function Index({ auth, collaborators, teams, modulesByTeam, filte
             </Modal>
 
             <Modal show={showGenerated && !!generatedData} onClose={() => setShowGenerated(false)} maxWidth="lg">
-                <div className="p-6 space-y-4 bg-white dark:bg-zinc-800">
+                <div className="p-4 sm:p-6 space-y-4 bg-white dark:bg-zinc-800">
                     <div>
                         <h2 className="text-lg font-semibold text-gray-900 dark:text-zinc-100">{generatedData?.reset ? 'Senha redefinida' : 'Acesso gerado'}</h2>
                         <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">Copie estas credenciais e envie ao colaborador. A senha não será exibida novamente desta forma.</p>

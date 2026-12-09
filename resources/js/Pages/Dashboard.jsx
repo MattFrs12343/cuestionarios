@@ -67,18 +67,18 @@ export default function Dashboard({ auth }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z" />
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5a2 2 0 012-2h2a2 2 0 012 2v0H8v0z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                             {t('navigation.dashboard')}
                         </h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                             Sistema de Questionários Médicos
                         </p>
                     </div>
@@ -87,8 +87,8 @@ export default function Dashboard({ auth }) {
         >
             <Head title={t('navigation.dashboard')} />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
                     {/* Banner de bienvenida 
                     <div className="bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-600 dark:to-indigo-700 rounded-xl shadow-xl overflow-hidden">
                         <div className="p-4 sm:p-6 lg:p-8">

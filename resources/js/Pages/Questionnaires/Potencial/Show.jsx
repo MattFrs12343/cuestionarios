@@ -21,7 +21,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
 
     const InfoSection = ({ title, children }) => (
         <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg mb-6">
-            <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+            <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                 {title}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -31,7 +31,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
     );
 
     const InfoItem = ({ label, value, fullWidth = false }) => (
-        <div className={fullWidth ? "col-span-2" : ""}>
+        <div className={fullWidth ? "md:col-span-2" : ""}>
             <dt className="text-sm font-medium text-gray-500 dark:text-zinc-400">
                 {label}
             </dt>
@@ -45,11 +45,11 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                         {t('Questionário de Potencial Evocado')} - {questionnaire.nome}
                     </h2>
-                    <div className="flex space-x-2">
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
                         {can.edit && (
                             <Link href={route('questionnaires.potencial.edit', questionnaire.id)}>
                                 <PrimaryButton>
@@ -68,10 +68,10 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         >
             <Head title={`Questionário - ${questionnaire.nome}`} />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm sm:rounded-lg">
-                        <div className="p-6 space-y-6">
+                        <div className="p-4 sm:p-6 space-y-6">
                             {/* Dados Básicos */}
                             <InfoSection title={t('Dados Básicos')}>
                                 <InfoItem label={t('Nome')} value={questionnaire.nome} />
@@ -220,7 +220,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
 
                             {/* Assinatura e Documentos */}
                             <InfoSection title={t('Assinatura e Documentos')}>
-                                <div className="col-span-2 space-y-4">
+                                <div className="md:col-span-2 space-y-4">
                                     {assinaturaPacienteUrl && (
                                         <div>
                                             <dt className="text-sm font-medium text-gray-500 dark:text-zinc-400 mb-2">
@@ -296,7 +296,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                 imageSrc={questionnaire.pedido_medico ? pedidoMedicoUrl : ''}
                 imageAlt={t('Pedido Médico')}
             />
-        <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-6">
+        <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-4 sm:p-6">
                         <AnexosUploader type="potencial" id={questionnaire.id} existing={questionnaire.attachments || []} readOnly={true} />
                     </div>
                 </AuthenticatedLayout>

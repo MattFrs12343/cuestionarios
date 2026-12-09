@@ -17,7 +17,7 @@ function Field({ name, label, errors, children }) {
     return <div><label htmlFor={name} className="mb-2 block text-sm font-medium">{label}</label>{children}{errors[name] && <p id={`${name}-error`} role="alert" className="mt-1 text-sm text-red-700 dark:text-red-300">{errors[name]}</p>}</div>;
 }
 function Section({ id, title, children }) {
-    return <section id={id} className="border-b border-gray-200 py-6 last:border-0 dark:border-zinc-600"><h3 className="mb-5 text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>{children}</section>;
+    return <section id={id} className="border-b border-gray-200 py-6 last:border-0 dark:border-zinc-600"><h3 className="mb-5 text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>{children}</section>;
 }
 
 export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, sections = [] }) {
@@ -57,9 +57,9 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, sect
         }} className="text-blue-700 focus:ring-blue-600" />{caption}</label>)}
     </div>{errors[name] && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{errors[name]}</p>}</fieldset>;
     const sides = name => <fieldset className="mt-3"><legend className="text-sm">Lado observado (marque ambos se bilateral)</legend><div className="flex flex-wrap gap-5">{['Direita', 'Esquerda'].map(side => <label key={side} className="inline-flex min-h-11 items-center gap-2"><input type="checkbox" checked={data[name].includes(side)} onChange={e => setData(name, e.target.checked ? [...data[name], side] : data[name].filter(v => v !== side))} className="rounded text-blue-700 focus:ring-blue-600" />{side}</label>)}</div>{Object.entries(errors).filter(([key]) => key === name || key.startsWith(`${name}.`)).map(([key, message]) => <p key={key} role="alert" className="text-sm text-red-700 dark:text-red-300">{message}</p>)}</fieldset>;
-    return <AuthenticatedLayout user={auth.user} header={<h2 className="text-gray-800 dark:text-zinc-200 text-xl font-semibold">{editing ? 'Editar' : 'Novo questionário'} — Manobra de Epley</h2>}>
+    return <AuthenticatedLayout user={auth.user} header={<h2 className="text-gray-800 dark:text-zinc-200 text-lg sm:text-xl font-semibold break-words px-4 py-3 sm:px-6">{editing ? 'Editar' : 'Novo questionário'} — Manobra de Epley</h2>}>
         <Head title={`${editing ? 'Editar' : 'Novo'} — Manobra de Epley`} />
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-4xl py-4 sm:px-6 sm:py-8">
             <Link href={route('questionnaires.epley.index')} className={QA.neutral + ' mb-5'}>Voltar aos questionários</Link>
             <nav aria-label="Seções do questionário" className="mb-5 flex flex-wrap gap-2">{sections.map(section => <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 text-sm text-gray-800 hover:bg-gray-100 dark:text-zinc-100 dark:hover:bg-zinc-700">{section.label}</a>)}</nav>
             <DraftRestoreBanner draft={draft} onRestore={restored => setData(previous => ({ ...previous, ...restored, pedido_medico: null, anexos: [] }))} />

@@ -12,7 +12,7 @@ export default function Edit({ mustVerifyEmail, status }) {
     return (
         <AuthenticatedLayout
             header={
-                <h2 className="text-xl font-semibold leading-tight text-gray-800 dark:text-zinc-200">
+                <h2 className="text-lg sm:text-xl font-semibold leading-tight text-gray-800 dark:text-zinc-200 break-words px-4 py-3 sm:px-6">
                     Profile
                 </h2>
             }

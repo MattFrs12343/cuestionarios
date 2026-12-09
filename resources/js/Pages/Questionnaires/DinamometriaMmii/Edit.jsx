@@ -286,14 +286,14 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.dinamometria_mmii.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.dinamometria_mmii.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                         </div>
-                        <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Editar Questionário</h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">Dinamometria de Membros Inferiores</p>
+                        <div className="min-w-0">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Editar Questionário</h2>
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Dinamometria de Membros Inferiores</p>
                         </div>
                     </div>
                     <Link
@@ -310,8 +310,8 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
         >
             <Head title="Editar Questionário - Dinamometria MMII" />
 
-            <div className="py-8">
-                <div className="max-w-[1900px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-[1900px] mx-auto sm:px-6 lg:px-8">
                     <div className="lg:flex lg:gap-8">
                         <QuestionnaireSectionNav sections={SECTIONS} color="cyan" />
 
@@ -322,13 +322,13 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                     <p className={QT.dinamometria_mmii.caption + " text-base mt-1"}>Dinamometria de Membros Inferiores</p>
                                 </div>
 
-                                <div className="p-6 text-gray-900 dark:text-zinc-100">
+                                <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                                     <form onSubmit={handleSubmit} encType="multipart/form-data">
                                         {/* 1. Identificação */}
-                                        <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">1. Identificação do Paciente</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">1. Identificação do Paciente</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div>
@@ -388,10 +388,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 2. Anamnese */}
-                                        <div id="sec-anamnese" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-anamnese" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">2. Anamnese Neurológica e Musculoesquelética</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">2. Anamnese Neurológica e Musculoesquelética</h3>
                                             </div>
 
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
@@ -495,10 +495,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 3. Antecedentes Clínicos */}
-                                        <div id="sec-antecedentes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-antecedentes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">3. Antecedentes Clínicos</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">3. Antecedentes Clínicos</h3>
                                             </div>
                                             <CheckboxGroup options={ANTECEDENTES} selected={data.antecedentes_clinicos} onToggle={(v) => toggleInArray('antecedentes_clinicos', v)} cols="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" />
                                             <div className="mt-5">
@@ -508,10 +508,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 4. Segurança do Teste */}
-                                        <div id="sec-seguranca" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-seguranca" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">4. Segurança para Realização do Teste</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">4. Segurança para Realização do Teste</h3>
                                             </div>
                                             <CheckboxGroup options={SEGURANCA} selected={data.seguranca_teste} onToggle={(v) => toggleInArray('seguranca_teste', v)} cols="grid-cols-1 sm:grid-cols-2" />
                                             <div className="mt-5">
@@ -521,10 +521,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 5. Exame Motor Pré-Dinamometria */}
-                                        <div id="sec-exame-motor" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-exame-motor" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">5. Exame Motor Pré-Dinamometria</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">5. Exame Motor Pré-Dinamometria</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                                                 <div>
@@ -575,10 +575,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 6. Registro da Dinamometria */}
-                                        <div id="sec-dinamometria" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-dinamometria" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">6. Registro da Dinamometria</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">6. Registro da Dinamometria</h3>
                                             </div>
                                             <p className="text-sm text-gray-500 dark:text-zinc-400 italic mb-5">Método: dinamometria digital com sistema de ancoragem e contração isométrica. Melhor valor e média são calculados automaticamente a partir das 3 medidas.</p>
 
@@ -679,10 +679,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* 7. Impressão Funcional */}
-                                        <div id="sec-interpretacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-interpretacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">7. Impressão Funcional</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">7. Impressão Funcional</h3>
                                             </div>
 
                                             <div className="mb-5">
@@ -694,7 +694,7 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                                 <textarea spellCheck={false} value={data.observacoes_correlacao} onChange={(e) => setData('observacoes_correlacao', e.target.value.toUpperCase())} rows={3} className={inputClass} />
                                             </div>
 
-                                            <div className="bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-200 dark:border-cyan-800 rounded-xl p-5 mb-6">
+                                            <div className="bg-cyan-50 dark:bg-cyan-900/20 border border-cyan-200 dark:border-cyan-800 rounded-xl p-4 sm:p-5 mb-6">
                                                 <h4 className="text-base font-bold text-cyan-700 dark:text-cyan-300 uppercase mb-4">Modelo de Conclusão</h4>
                                                 <div className="space-y-2 mb-4">
                                                     {MODELO_CONCLUSAO.map((opt) => (
@@ -751,10 +751,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                         </div>
 
                                         {/* Arquivos */}
-                                        <div id="sec-arquivos" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-arquivos" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometria_mmii.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">Arquivos e Assinatura</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Arquivos e Assinatura</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div>

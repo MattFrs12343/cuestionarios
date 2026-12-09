@@ -23,14 +23,15 @@ export default function UsersIndex({ auth, users, roles = [], teams = [], filter
     return (
         <AuthenticatedLayout
             user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 dark:text-zinc-200 leading-tight">Gestión de Usuarios</h2>}
+            headerClassName="lg:hidden"
+            header={<h2 className="px-4 py-3 text-lg font-semibold text-gray-800 dark:text-zinc-200 leading-tight sm:px-6 sm:text-xl">Gestión de Usuarios</h2>}
         >
             <Head title="Gestión de Usuarios" />
 
             <div className="py-12">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm dark:shadow-zinc-900/50 sm:rounded-lg transition-colors duration-200">
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             {/* Header con botón crear */}
                             <div className="flex justify-between items-center mb-6">
                                 <h3 className="text-lg font-medium text-gray-900 dark:text-zinc-100">Lista de Usuarios</h3>

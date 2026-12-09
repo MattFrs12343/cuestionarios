@@ -9,18 +9,19 @@ export default function ShowUser({ auth, user }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                             {t('admin.users.view')}
                         </h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                             Gerenciamento de Usuários
                         </p>
                     </div>
@@ -29,7 +30,7 @@ export default function ShowUser({ auth, user }) {
         >
             <Head title={`${t('admin.users.view')}: ${user.name}`} />
 
-            <div className="py-8">
+            <div className="py-4 sm:py-8">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         {/* Header do Usuário */}
@@ -69,7 +70,7 @@ export default function ShowUser({ auth, user }) {
                             </div>
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {/* Información Personal */}

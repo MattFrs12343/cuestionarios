@@ -85,7 +85,7 @@ function SidebarContent({ modules, user, currentTeam, isAdmin, canManageRoles, c
     </div>;
 }
 
-export default function AuthenticatedLayout({ header, children }) {
+export default function AuthenticatedLayout({ header, headerClassName = '', children }) {
     const page = usePage();
     const { auth, currentTeam, switchableTeams = [], needsTeamSelection = false, showTeamWelcome = false, accessibleModules = [] } = page.props;
     const user = auth.user;
@@ -113,7 +113,7 @@ export default function AuthenticatedLayout({ header, children }) {
                     <Dropdown><Dropdown.Trigger><button type="button" className="flex min-h-10 items-center gap-2 rounded px-1 text-sm text-gray-600 hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-zinc-200 dark:hover:bg-zinc-700"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-100 font-semibold text-blue-700 dark:bg-blue-900 dark:text-blue-200">{user.name?.charAt(0).toUpperCase()}</span><span className="hidden max-w-36 truncate sm:inline">{user.name}</span><ShellIcon name="down" className="h-3 w-3" /></button></Dropdown.Trigger><Dropdown.Content><Dropdown.Link href={route('profile.edit')}>Meu perfil</Dropdown.Link>{switchableTeams.length > 1 && <button type="button" onClick={() => setShowTeamSwitcher(true)} className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 dark:text-zinc-200 dark:hover:bg-zinc-700">Trocar equipe</button>}<Dropdown.Link href={route('logout')} method="post" as="button">Sair da plataforma</Dropdown.Link></Dropdown.Content></Dropdown>
                 </div>
             </header>
-            {header && <div className="border-b border-[#dee2e6] bg-white dark:border-zinc-700 dark:bg-zinc-800">{header}</div>}
+            {header && <div className={`border-b border-[#dee2e6] bg-white dark:border-zinc-700 dark:bg-zinc-800 ${headerClassName}`}>{header}</div>}
             <main id="platform-main" className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
         </div>
     </div>;

@@ -32,18 +32,19 @@ export default function EditRole({ auth, role, permissions }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                             {t('admin.roles.edit')}
                         </h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                             Gerenciamento de Funções
                         </p>
                     </div>
@@ -56,7 +57,7 @@ export default function EditRole({ auth, role, permissions }) {
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     {/* Banner */}
                     <div className="mb-6 bg-gradient-to-r from-blue-500 to-indigo-600 dark:from-blue-600 dark:to-indigo-700 rounded-xl shadow-lg overflow-hidden">
-                        <div className="px-6 py-8">
+                        <div className="px-6 py-4 sm:py-8">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-4">
                                     <div className="p-3 bg-white/20 backdrop-blur-sm rounded-lg">
@@ -83,7 +84,7 @@ export default function EditRole({ auth, role, permissions }) {
                     </div>
 
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm dark:shadow-zinc-900/50 sm:rounded-lg transition-colors duration-200">
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
 
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 {/* Nombre del rol */}
@@ -149,7 +150,7 @@ export default function EditRole({ auth, role, permissions }) {
                                     {errors.permissions && <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.permissions}</p>}
                                 </div>
 
-                                <div className="flex justify-end space-x-4 pt-4 border-t border-gray-200 dark:border-zinc-600">
+                                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end pt-4 border-t border-gray-200 dark:border-zinc-600">
                                     <Link
                                         href={route('admin.roles.index')}
                                         className="inline-flex items-center px-6 py-3 bg-gray-500 dark:bg-zinc-500 hover:bg-gray-600 dark:hover:bg-zinc-600 text-white font-semibold rounded-lg transition-all duration-200 shadow-sm hover:shadow"

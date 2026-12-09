@@ -124,8 +124,8 @@ export default function Create({ auth, retardoMentalGraus }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                         {t('Novo Questionário de Potencial Evocado')}
                     </h2>
                     <Link
@@ -142,13 +142,13 @@ export default function Create({ auth, retardoMentalGraus }) {
         >
             <Head title="Novo Questionário de Potencial Evocado" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm sm:rounded-lg">
-                        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+                        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
                             {/* Dados Básicos */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
-                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                                     {t('Dados Básicos')}
                                 </h3>
                                 
@@ -290,7 +290,7 @@ export default function Create({ auth, retardoMentalGraus }) {
 
                             {/* Potencial Evocado Auditivo */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
-                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                                     {t('Questionário de Potencial Evocado Auditivo')}
                                 </h3>
                                 
@@ -667,7 +667,7 @@ export default function Create({ auth, retardoMentalGraus }) {
 
                             {/* Potencial Evocado Visual */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
-                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                                     {t('Questionário de Potencial Evocado Visual')}
                                 </h3>
                                 
@@ -870,7 +870,7 @@ export default function Create({ auth, retardoMentalGraus }) {
 
                             {/* Observações */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
-                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                                     {t('Observações')}
                                 </h3>
                                 
@@ -889,7 +889,7 @@ export default function Create({ auth, retardoMentalGraus }) {
 
                             {/* Assinatura e Pedido Médico */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
-                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-xl">
+                                <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
                                     {t('Assinatura e Documentos')}
                                 </h3>
                                 

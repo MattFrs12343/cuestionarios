@@ -179,16 +179,16 @@ export default function Create({ auth }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.dinamometro.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.dinamometro.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 11.5V14m0-2.5a6 6 0 1112 0V14m-12-2.5V9a1.5 1.5 0 013 0v1.5m0 0V9a1.5 1.5 0 013 0v1.5m0 0V9a1.5 1.5 0 013 0v3.5M7 14v3a4 4 0 004 4h1a4 4 0 004-4v-3" />
                             </svg>
                         </div>
-                        <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Novo Questionário</h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">Dinamômetro - Força de Preensão Manual</p>
+                        <div className="min-w-0">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Novo Questionário</h2>
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Dinamômetro - Força de Preensão Manual</p>
                         </div>
                     </div>
                     <Link
@@ -205,8 +205,8 @@ export default function Create({ auth }) {
         >
             <Head title="Novo Questionário - Dinamômetro" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
                     <div className="lg:flex lg:gap-8">
                         <QuestionnaireSectionNav sections={SECTIONS} color="violet" />
 
@@ -217,13 +217,13 @@ export default function Create({ auth }) {
                                     <p className={QT.dinamometro.caption + " text-base mt-1"}>Questionário Unificado | Neurológico · Ortopédico · Geriátrico · Pediátrico</p>
                                 </div>
 
-                                <div className="p-6 text-gray-900 dark:text-zinc-100">
+                                <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                                     <form onSubmit={handleSubmit} encType="multipart/form-data">
                                         {/* Identificação */}
-                                        <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">1. Identificação do Paciente</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">1. Identificação do Paciente</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div>
@@ -292,10 +292,10 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Contexto clínico */}
-                                        <div id="sec-contexto" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-contexto" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">2. Contexto Clínico</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">2. Contexto Clínico</h3>
                                             </div>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                 {CONTEXTOS.map((c) => (
@@ -311,10 +311,10 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Histórico clínico */}
-                                        <div id="sec-historico" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-historico" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">3. Histórico Clínico</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">3. Histórico Clínico</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-5">
                                                 <div>
@@ -350,13 +350,13 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Seções por contexto */}
-                                        <div id="sec-secoes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-secoes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">4. Seção Específica por Contexto</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">4. Seção Específica por Contexto</h3>
                                             </div>
                                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                                <div className="border border-cyan-200 dark:border-cyan-800 rounded-lg p-5 bg-cyan-50/50 dark:bg-cyan-900/10">
+                                                <div className="border border-cyan-200 dark:border-cyan-800 rounded-lg p-4 sm:p-5 bg-cyan-50/50 dark:bg-cyan-900/10">
                                                     <h4 className="text-base font-bold text-cyan-700 dark:text-cyan-300 uppercase mb-4">Neurológico</h4>
                                                     <div className="mb-4">
                                                         <label className={subLabelClass}>Lado Afetado</label>
@@ -375,7 +375,7 @@ export default function Create({ auth }) {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-green-200 dark:border-green-800 rounded-lg p-5 bg-green-50/50 dark:bg-green-900/10">
+                                                <div className="border border-green-200 dark:border-green-800 rounded-lg p-4 sm:p-5 bg-green-50/50 dark:bg-green-900/10">
                                                     <h4 className="text-base font-bold text-green-700 dark:text-green-300 uppercase mb-4">Ortopédico</h4>
                                                     <div className="mb-4 grid grid-cols-2 gap-3">
                                                         <div>
@@ -398,7 +398,7 @@ export default function Create({ auth }) {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-orange-200 dark:border-orange-800 rounded-lg p-5 bg-orange-50/50 dark:bg-orange-900/10">
+                                                <div className="border border-orange-200 dark:border-orange-800 rounded-lg p-4 sm:p-5 bg-orange-50/50 dark:bg-orange-900/10">
                                                     <h4 className="text-base font-bold text-orange-700 dark:text-orange-300 uppercase mb-4">Geriátrico</h4>
                                                     <div className="mb-4 grid grid-cols-2 gap-3">
                                                         <div>
@@ -425,7 +425,7 @@ export default function Create({ auth }) {
                                                     </div>
                                                 </div>
 
-                                                <div className="border border-purple-200 dark:border-purple-800 rounded-lg p-5 bg-purple-50/50 dark:bg-purple-900/10">
+                                                <div className="border border-purple-200 dark:border-purple-800 rounded-lg p-4 sm:p-5 bg-purple-50/50 dark:bg-purple-900/10">
                                                     <h4 className="text-base font-bold text-purple-700 dark:text-purple-300 uppercase mb-4">Pediátrico</h4>
                                                     <div className="mb-4">
                                                         <label className={subLabelClass}>Idade Cronológica vs. Desenvolvimento</label>
@@ -442,10 +442,10 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Condições no dia do teste */}
-                                        <div id="sec-condicoes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-condicoes" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">5. Condições no Dia do Teste</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">5. Condições no Dia do Teste</h3>
                                             </div>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                                 <Toggle label="Dormiu bem?" checked={data.dormiu_bem} onChange={(v) => setData('dormiu_bem', v)} />
@@ -456,13 +456,13 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Padronização e resultados */}
-                                        <div id="sec-resultados" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-resultados" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">6. Padronização e Resultados</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">6. Padronização e Resultados</h3>
                                             </div>
                                             <p className="text-sm text-gray-500 dark:text-zinc-400 italic mb-5">Posição: sentado, cotovelo 90°, punho neutro</p>
-                                            <div className="grid grid-cols-2 gap-6 mb-6">
+                                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 mb-6">
                                                 <div>
                                                     <label className={labelClass}>Tentativas</label>
                                                     <input type="number" value={data.tentativas} onChange={(e) => setData('tentativas', e.target.value)} className={inputClass} />
@@ -473,7 +473,7 @@ export default function Create({ auth }) {
                                                 </div>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                                <div className="border border-gray-200 dark:border-zinc-500 rounded-lg p-5">
+                                                <div className="border border-gray-200 dark:border-zinc-500 rounded-lg p-4 sm:p-5">
                                                     <h4 className="text-base text-gray-800 dark:text-zinc-200 mb-3 font-semibold">Mão Dominante (kgf)</h4>
                                                     <div className="grid grid-cols-3 gap-2 mb-3">
                                                         <input type="number" step="0.01" placeholder="1ª" value={data.mao_dominante_t1} onChange={(e) => setData('mao_dominante_t1', e.target.value)} className={subInputClass} />
@@ -482,7 +482,7 @@ export default function Create({ auth }) {
                                                     </div>
                                                     <p className="text-base text-gray-700 dark:text-zinc-300">Média: <span className="font-bold text-lg text-violet-700 dark:text-violet-300">{data.mao_dominante_media || '-'}</span></p>
                                                 </div>
-                                                <div className="border border-gray-200 dark:border-zinc-500 rounded-lg p-5">
+                                                <div className="border border-gray-200 dark:border-zinc-500 rounded-lg p-4 sm:p-5">
                                                     <h4 className="text-base text-gray-800 dark:text-zinc-200 mb-3 font-semibold">Mão Não Dominante (kgf)</h4>
                                                     <div className="grid grid-cols-3 gap-2 mb-3">
                                                         <input type="number" step="0.01" placeholder="1ª" value={data.mao_nao_dominante_t1} onChange={(e) => setData('mao_nao_dominante_t1', e.target.value)} className={subInputClass} />
@@ -495,7 +495,7 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Valores de referência */}
-                                        <div id="sec-referencia" className="scroll-mt-24 mb-10 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800 rounded-xl p-6">
+                                        <div id="sec-referencia" className="scroll-mt-24 mb-10 bg-violet-50 dark:bg-violet-900/20 border border-violet-200 dark:border-violet-800 rounded-xl p-4 sm:p-6">
                                             <h4 className="text-base font-bold text-violet-700 dark:text-violet-300 uppercase mb-4">7. Valores de Referência (kgf) — Adultos</h4>
                                             <div className="overflow-x-auto">
                                                 <table className="min-w-full text-sm text-center border border-violet-200 dark:border-violet-700">
@@ -520,10 +520,10 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Interpretação e conduta */}
-                                        <div id="sec-interpretacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-interpretacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">8. Interpretação e Conduta</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">8. Interpretação e Conduta</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                                                 <div>
@@ -560,10 +560,10 @@ export default function Create({ auth }) {
                                         </div>
 
                                         {/* Arquivos */}
-                                        <div id="sec-arquivos" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                        <div id="sec-arquivos" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">
                                                 <div className={QT.dinamometro.accent + " w-1 h-9 rounded-full mr-3"}></div>
-                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">Arquivos e Assinatura</h3>
+                                                <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Arquivos e Assinatura</h3>
                                             </div>
                                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                                 <div>

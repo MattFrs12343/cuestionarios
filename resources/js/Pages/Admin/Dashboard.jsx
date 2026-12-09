@@ -71,19 +71,20 @@ export default function AdminDashboard({ auth, stats, isSuperAdmin }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-orange-500 to-red-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-orange-500 to-red-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                             {t('admin.dashboard')}
                         </h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                             Gerenciamento de Usuários, Funções e Equipes
                         </p>
                     </div>
@@ -92,8 +93,8 @@ export default function AdminDashboard({ auth, stats, isSuperAdmin }) {
         >
             <Head title={t('admin.dashboard')} />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
                     {/* Cards de Estadísticas */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                         {dashboardStats.map((stat) => (
@@ -117,11 +118,11 @@ export default function AdminDashboard({ auth, stats, isSuperAdmin }) {
 
                     {/* Secciones de Acciones Rápidas y Info */}
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 {/* Ações Rápidas */}
-                                <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600/50 dark:to-zinc-700/50 p-6 rounded-xl border-l-4 border-orange-500 dark:border-orange-400 transition-colors duration-200">
+                                <div className="bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600/50 dark:to-zinc-700/50 p-4 sm:p-6 rounded-xl border-l-4 border-orange-500 dark:border-orange-400 transition-colors duration-200">
                                     <h4 className="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-5 flex items-center">
                                         <svg className="w-6 h-6 mr-2 text-orange-500 dark:text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -164,7 +165,7 @@ export default function AdminDashboard({ auth, stats, isSuperAdmin }) {
                                 </div>
 
                                 {/* Informações do Sistema */}
-                                <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/10 dark:to-red-900/10 p-6 rounded-xl border-l-4 border-red-500 dark:border-red-400 transition-colors duration-200">
+                                <div className="bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-900/10 dark:to-red-900/10 p-4 sm:p-6 rounded-xl border-l-4 border-red-500 dark:border-red-400 transition-colors duration-200">
                                     <h4 className="text-xl font-bold text-gray-900 dark:text-zinc-100 mb-5 flex items-center">
                                         <svg className="w-6 h-6 mr-2 text-red-500 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

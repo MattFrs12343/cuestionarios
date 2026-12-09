@@ -40,10 +40,10 @@ const PARTE_2_PERGUNTAS = [
 ];
 
 const ScaleSection = ({ title, perguntas, respostas, onChange, colorFrom, colorTo }) => (
-    <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+    <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
         <div className="flex items-center mb-4">
             <div className={`w-1 h-8 bg-gradient-to-b ${colorFrom} ${colorTo} rounded-full mr-3`}></div>
-            <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>
+            <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>
         </div>
         <div className="space-y-4">
             {perguntas.map((pergunta, idx) => (
@@ -134,15 +134,15 @@ export default function Create({ auth }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex items-center space-x-3">
-                    <div className={QT.tdah_infantil.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className={QT.tdah_infantil.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.196-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Novo Questionário</h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">TDAH Infantil - SNAP-IV</p>
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Novo Questionário</h2>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">TDAH Infantil - SNAP-IV</p>
                     </div>
                     <Link
                         href={route('questionnaires.tdah-infantil.index')}
@@ -158,20 +158,20 @@ export default function Create({ auth }) {
         >
             <Head title="Novo Questionário - TDAH Infantil" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         <div className={QT.tdah_infantil.header + " px-6 py-4"}>
-                            <h3 className="text-xl font-bold text-white">Questionário SNAP-IV — Escala de Autoavaliação para TDAH em Crianças</h3>
+                            <h3 className="text-lg sm:text-xl font-bold text-white">Questionário SNAP-IV — Escala de Autoavaliação para TDAH em Crianças</h3>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             <form onSubmit={handleSubmit} encType="multipart/form-data">
                                 {/* Dados básicos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.tdah_infantil.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
@@ -225,7 +225,7 @@ export default function Create({ auth }) {
                                 <ScaleSection title="Parte I — Desatenção" perguntas={PARTE_1_PERGUNTAS} respostas={data.parte_1_respostas} onChange={updateResposta('parte_1_respostas')} colorFrom="from-pink-500" colorTo="to-fuchsia-600" />
                                 <ScaleSection title="Parte II — Hiperatividade/Impulsividade" perguntas={PARTE_2_PERGUNTAS} respostas={data.parte_2_respostas} onChange={updateResposta('parte_2_respostas')} colorFrom="from-fuchsia-500" colorTo="to-purple-600" />
 
-                                <div className="mb-8 bg-pink-50 dark:bg-pink-900/20 border border-pink-200 dark:border-pink-800 rounded-xl p-6 flex flex-col sm:flex-row gap-6">
+                                <div className="mb-8 bg-pink-50 dark:bg-pink-900/20 border border-pink-200 dark:border-pink-800 rounded-xl p-4 sm:p-6 flex flex-col sm:flex-row gap-6">
                                     <div>
                                         <p className="text-sm font-semibold text-pink-700 dark:text-pink-300 uppercase tracking-wide mb-1">Parte I — Total</p>
                                         <p className="text-3xl font-bold text-pink-700 dark:text-pink-300">{data.parte_1_total || 0} <span className="text-base font-medium text-pink-600 dark:text-pink-400">/ 36</span></p>
@@ -237,7 +237,7 @@ export default function Create({ auth }) {
                                 </div>
 
                                 {/* Complementares */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-1">CID</label>
@@ -251,10 +251,10 @@ export default function Create({ auth }) {
                                 </div>
 
                                 {/* Arquivos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.tdah_infantil.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>

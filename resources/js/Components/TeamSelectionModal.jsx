@@ -29,7 +29,7 @@ export default function TeamSelectionModal({ show, teams, closeable = false, onC
 
     return (
         <Modal show={show} closeable={closeable} onClose={onClose} maxWidth="md">
-            <div className="p-6">
+            <div className="p-4 sm:p-6">
                 <div className="mb-4 flex items-start gap-3">
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 shadow-lg shadow-purple-500/25">
                         <svg className="h-6 w-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

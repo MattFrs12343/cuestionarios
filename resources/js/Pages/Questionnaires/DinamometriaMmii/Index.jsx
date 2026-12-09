@@ -136,47 +136,34 @@ export default function DinamometriaMmiiIndex({
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.dinamometria_mmii.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.dinamometria_mmii.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 4h3l1 5-2 2 1 4-3 5H6l2-5-1-4 2-2-1-5z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 9h4m0 0l-2-2m2 2l-2 2" />
                             </svg>
                         </div>
                         <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Dinamometria de Membros Inferiores</h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">Avaliação Neurológica e Funcional</p>
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Dinamometria de Membros Inferiores</h2>
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Avaliação Neurológica e Funcional</p>
                         </div>
                     </div>
-                    <Link href={route('questionnaires.index')} className={QA.neutral}>
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-                        Voltar
-                    </Link>
                 </div>
             }
         >
             <Head title="Dinamometria de Membros Inferiores" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                    <div className="grid grid-cols-2 gap-4">
-                        <div className={QT.dinamometria_mmii.header + " rounded-xl shadow-lg p-5 hover:-translate-y-1 hover:shadow-xl transition-all duration-200"}>
-                            <p className={QT.dinamometria_mmii.caption + " text-xs font-medium uppercase tracking-wide"}>Total de Exames</p>
-                            <p className="text-3xl font-bold mt-2">{stats.total}</p>
-                        </div>
-                        <div className={QT.dinamometria_mmii.header + " rounded-xl shadow-lg p-5 hover:-translate-y-1 hover:shadow-xl transition-all duration-200"}>
-                            <p className={QT.dinamometria_mmii.caption + " text-xs font-medium uppercase tracking-wide"}>Este Mês</p>
-                            <p className="text-3xl font-bold mt-2">{stats.thisMonth}</p>
-                        </div>
-                    </div>
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl transition-colors duration-200">
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
                                 <div>
-                                    <h3 className="text-gray-900 dark:text-zinc-100 flex items-center font-semibold text-xl">
+                                    <h3 className="text-gray-900 dark:text-zinc-100 flex items-center font-semibold text-lg sm:text-xl">
                                         <span className="w-1 h-8 bg-gradient-to-b from-cyan-500 to-sky-600 rounded-full mr-3"></span>
                                         Questionários de Dinamometria MMII
                                     </h3>
@@ -189,7 +176,7 @@ export default function DinamometriaMmiiIndex({
                                 )}
                             </div>
 
-                            <div className="mb-6 p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
+                            <div className="mb-6 p-4 sm:p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
                                 <div className="flex items-center mb-4">
                                     <svg className="w-5 h-5 text-gray-600 dark:text-zinc-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
                                     <h4 className="text-sm font-semibold text-gray-700 dark:text-zinc-300 uppercase tracking-wide">Filtros de Busca</h4>
@@ -214,7 +201,7 @@ export default function DinamometriaMmiiIndex({
                                             <div className="p-4">
                                                 <div className="flex justify-between items-start mb-3">
                                                     <div className="flex-1">
-                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">{questionnaire.nome_completo}</h3>
+                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">{questionnaire.nome_completo}</h3>
                                                         <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">{questionnaire.sexo} - {questionnaire.data_nascimento ? formatDateShort(questionnaire.data_nascimento) : 'Não especificada'}</p>
                                                     </div>
                                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cyan-100 dark:bg-cyan-900 text-cyan-800 dark:text-cyan-200">
@@ -250,7 +237,7 @@ export default function DinamometriaMmiiIndex({
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="text-center py-8 text-gray-500 dark:text-zinc-400">Não há questionários registrados</div>
+                                    <div className="text-center py-4 sm:py-8 text-gray-500 dark:text-zinc-400">Não há questionários registrados</div>
                                 )}
                             </div>
 

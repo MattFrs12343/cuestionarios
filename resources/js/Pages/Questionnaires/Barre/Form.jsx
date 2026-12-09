@@ -17,7 +17,7 @@ function Field({ name, label, errors, children }) {
     return <div><label htmlFor={name} className="mb-2 block text-sm font-medium">{label}</label>{children}{errors[name] && <p id={`${name}-error`} role="alert" className="mt-1 text-sm text-red-700 dark:text-red-300">{errors[name]}</p>}</div>;
 }
 function Section({ id, title, children }) {
-    return <section id={id} className="scroll-mt-24 border-b border-gray-200 py-6 last:border-0 dark:border-zinc-600"><h3 className="mb-5 text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>{children}</section>;
+    return <section id={id} className="scroll-mt-24 border-b border-gray-200 py-6 last:border-0 dark:border-zinc-600"><h3 className="mb-5 text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">{title}</h3>{children}</section>;
 }
 
 export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assinaturaPacienteUrl, sections = [] }) {
@@ -69,9 +69,9 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
                 : previous.alteracoes.filter(option => option !== key),
         }));
     };
-    return <AuthenticatedLayout user={auth.user} header={<h2 className="text-gray-800 dark:text-zinc-200 text-xl font-semibold">{editing ? 'Editar' : 'Novo questionário'} — Teste de Barré</h2>}>
+    return <AuthenticatedLayout user={auth.user} header={<h2 className="text-gray-800 dark:text-zinc-200 text-lg sm:text-xl font-semibold break-words px-4 py-3 sm:px-6">{editing ? 'Editar' : 'Novo questionário'} — Teste de Barré</h2>}>
         <Head title={`${editing ? 'Editar' : 'Novo'} — Teste de Barré`} />
-        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-4xl py-4 sm:px-6 sm:py-8">
             <Link href={route('questionnaires.barre.index')} className={QA.neutral + ' mb-5'}>Voltar aos questionários</Link>
             <nav aria-label="Seções do questionário" className="mb-5 flex flex-wrap gap-2">{sections.map(section => <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 text-sm text-gray-800 hover:bg-gray-100 dark:text-zinc-100 dark:hover:bg-zinc-700">{section.label}</a>)}</nav>
             <DraftRestoreBanner draft={draft} onRestore={restored => setData(previous => ({ ...previous, ...restored, pedido_medico: null, anexos: [] }))} />

@@ -206,105 +206,38 @@ export default function ElectroencefalogramaIndex({
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.electroencefalograma.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.electroencefalograma.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                             </svg>
                         </div>
                         <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                                 Eletroencefalograma
                             </h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                                 Gestão de Exames Neurológicos
                             </p>
                         </div>
                     </div>
-                    <Link
-                        href={route('questionnaires.index')}
-                        className={QA.neutral}
-                    >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                        </svg>
-                        Voltar
-                    </Link>
                 </div>
             }
         >
             <Head title="Eletroencefalograma" />
 
-            <div className="py-8">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                    {/* Cards de Estatísticas */}
-                    {/* <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                        <div className="bg-gradient-to-br from-cyan-500 to-cyan-600 dark:from-cyan-600 dark:to-cyan-700 rounded-xl shadow-lg p-5 text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-cyan-100 text-xs font-medium uppercase tracking-wide">Total de Exames</p>
-                                    <p className="text-3xl font-bold mt-2">{stats.total}</p>
-                                </div>
-                                <div className="bg-white/20 rounded-lg p-3">
-                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="bg-gradient-to-br from-teal-500 to-teal-600 dark:from-teal-600 dark:to-teal-700 rounded-xl shadow-lg p-5 text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-teal-100 text-xs font-medium uppercase tracking-wide">Este Mês</p>
-                                    <p className="text-3xl font-bold mt-2">{stats.thisMonth}</p>
-                                </div>
-                                <div className="bg-white/20 rounded-lg p-3">
-                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="bg-gradient-to-br from-blue-500 to-blue-600 dark:from-blue-600 dark:to-blue-700 rounded-xl shadow-lg p-5 text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-blue-100 text-xs font-medium uppercase tracking-wide">Clínicas</p>
-                                    <p className="text-3xl font-bold mt-2">{stats.clinics}</p>
-                                </div>
-                                <div className="bg-white/20 rounded-lg p-3">
-                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 dark:from-indigo-600 dark:to-indigo-700 rounded-xl shadow-lg p-5 text-white hover:-translate-y-1 hover:shadow-xl transition-all duration-200">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-indigo-100 text-xs font-medium uppercase tracking-wide">Equipes</p>
-                                    <p className="text-3xl font-bold mt-2">{stats.teams}</p>
-                                </div>
-                                <div className="bg-white/20 rounded-lg p-3">
-                                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-                    </div> */}
-
+            <div className="py-4 sm:py-8">
+                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
                     {/* Contenedor Principal */}
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl transition-colors duration-200">
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             {/* Header com botão criar */}
                             <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
                                 <div>
-                                    <h3 className="text-gray-900 dark:text-zinc-100 flex items-center font-semibold text-xl">
+                                    <h3 className="text-gray-900 dark:text-zinc-100 flex items-center font-semibold text-lg sm:text-xl">
                                         <span className="w-1 h-8 bg-gradient-to-b from-cyan-500 to-blue-600 rounded-full mr-3"></span>
                                         Questionários de EEG
                                     </h3>
@@ -323,7 +256,7 @@ export default function ElectroencefalogramaIndex({
                             </div>
 
                             {/* Filtros */}
-                            <div className="mb-6 p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
+                            <div className="mb-6 p-4 sm:p-5 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-zinc-600 dark:to-zinc-700 border border-gray-200 dark:border-zinc-500 rounded-xl shadow-sm transition-colors duration-200">
                                 <div className="flex items-center mb-4">
                                     <svg className="w-5 h-5 text-gray-600 dark:text-zinc-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -410,7 +343,7 @@ export default function ElectroencefalogramaIndex({
                                                 {/* Header do Card */}
                                                 <div className="flex justify-between items-start mb-3">
                                                     <div className="flex-1">
-                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-xl">
+                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">
                                                             {questionnaire.nome_completo}
                                                         </h3>
                                                         <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">
@@ -483,7 +416,7 @@ export default function ElectroencefalogramaIndex({
                                         </div>
                                     ))
                                 ) : (
-                                    <div className="text-center py-8 text-gray-500 dark:text-zinc-400">
+                                    <div className="text-center py-4 sm:py-8 text-gray-500 dark:text-zinc-400">
                                         Não há questionários registrados
                                     </div>
                                 )}
@@ -656,11 +589,11 @@ export default function ElectroencefalogramaIndex({
                                                 // Construir URL con filtros preservados
                                                 const handlePaginationClick = (e) => {
                                                     e.preventDefault();
-                                                    
+
                                                     // Extraer la página de la URL del link
                                                     const url = new URL(link.url);
                                                     const page = url.searchParams.get('page');
-                                                    
+
                                                     // Construir parámetros con filtros actuales
                                                     const params = {};
                                                     if (page) params.page = page;

@@ -138,15 +138,15 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex items-center space-x-3">
-                    <div className={QT.estesiometria.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className={QT.estesiometria.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Editar Questionário</h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">Estesiometria - Avaliação Sensitiva</p>
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Editar Questionário</h2>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Estesiometria - Avaliação Sensitiva</p>
                     </div>
                     <Link
                         href={route('questionnaires.estesiometria.index')}
@@ -162,20 +162,20 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
         >
             <Head title="Editar Questionário - Estesiometria" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         <div className={QT.estesiometria.header + " px-6 py-4"}>
-                            <h3 className="text-xl font-bold text-white">Editar Estesiometria — Avaliação Sensitiva</h3>
+                            <h3 className="text-lg sm:text-xl font-bold text-white">Editar Estesiometria — Avaliação Sensitiva</h3>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             <form onSubmit={handleSubmit} encType="multipart/form-data">
                                 {/* Dados básicos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.estesiometria.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Dados Básicos</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
@@ -227,10 +227,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                 </div>
 
                                 {/* Questionário pré-exame */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.estesiometria.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Questionário Pré-Exame</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Questionário Pré-Exame</h3>
                                     </div>
                                     <div className="space-y-3">
                                         {PRE_EXAM_QUESTIONS.map((q) => (
@@ -248,20 +248,20 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                 </div>
 
                                 {/* Avaliação dos pés e mãos */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm space-y-8">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm space-y-8">
                                     <div className="flex items-center mb-2">
                                         <div className={QT.estesiometria.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Avaliação com Monofilamentos</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Avaliação com Monofilamentos</h3>
                                     </div>
                                     <PointsTable title="Avaliação dos Pés" points={data.pontos_pes} onChange={updatePoint('pontos_pes')} sideLabels={['Cor Pé Direito', 'Cor Pé Esquerdo']} sideFields={['cor_direito', 'cor_esquerdo']} />
                                     <PointsTable title="Avaliação das Mãos" points={data.pontos_maos} onChange={updatePoint('pontos_maos')} sideLabels={['Cor Mão Direita', 'Cor Mão Esquerda']} sideFields={['cor_direita', 'cor_esquerda']} />
                                 </div>
 
                                 {/* Resultado e classificação */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.estesiometria.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Resultado e Classificação</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Resultado e Classificação</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                         <div>
@@ -308,10 +308,10 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                 </div>
 
                                 {/* Arquivos e assinaturas */}
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.estesiometria.accent + " w-1 h-8 rounded-full mr-3"}></div>
-                                        <h3 className="text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos e Assinaturas</h3>
+                                        <h3 className="text-lg sm:text-xl text-gray-900 dark:text-zinc-100 font-semibold">Arquivos e Assinaturas</h3>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                                         <div>

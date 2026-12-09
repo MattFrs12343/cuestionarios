@@ -48,24 +48,24 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex items-center space-x-3">
-                    <div className={QT.estesiometria.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className={QT.estesiometria.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <circle cx="12" cy="12" r="9" strokeWidth={2} />
                             <circle cx="12" cy="12" r="3" strokeWidth={2} />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">Visualizar Questionário</h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">Estesiometria - Avaliação Sensitiva</p>
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">Visualizar Questionário</h2>
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">Estesiometria - Avaliação Sensitiva</p>
                     </div>
                 </div>
             }
         >
             <Head title="Visualizar Questionário - Estesiometria" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         <div className={QT.estesiometria.header + " px-6 py-6"}>
                             <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
@@ -88,8 +88,8 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                             </div>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100 space-y-8">
-                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100 space-y-8">
+                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <h4 className="text-xl text-gray-800 dark:text-zinc-200 mb-4 font-semibold">Dados Básicos</h4>
                                 <dl className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                                     <div><dt className="text-gray-500 dark:text-zinc-400">Data de Nascimento</dt><dd className="text-gray-900 dark:text-zinc-100">{formatDateShort(questionnaire.data_nascimento)}</dd></div>
@@ -103,7 +103,7 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                                 </dl>
                             </div>
 
-                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <h4 className="text-xl text-gray-800 dark:text-zinc-200 mb-4 font-semibold">Questionário Pré-Exame</h4>
                                 <ul className="space-y-1 text-sm">
                                     {PRE_EXAM_QUESTIONS.map((q) => (
@@ -115,12 +115,12 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                                 </ul>
                             </div>
 
-                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm space-y-6">
+                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm space-y-6">
                                 <PointsSummary title="Avaliação dos Pés" points={questionnaire.pontos_pes} sideLabels={['Cor Pé Direito', 'Cor Pé Esquerdo']} sideFields={['cor_direito', 'cor_esquerdo']} />
                                 <PointsSummary title="Avaliação das Mãos" points={questionnaire.pontos_maos} sideLabels={['Cor Mão Direita', 'Cor Mão Esquerda']} sideFields={['cor_direita', 'cor_esquerda']} />
                             </div>
 
-                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <h4 className="text-xl text-gray-800 dark:text-zinc-200 mb-4 font-semibold">Resultado e Classificação</h4>
                                 <dl className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                                     <div><dt className="text-gray-500 dark:text-zinc-400">Pés — % Acerto D / E</dt><dd className="text-gray-900 dark:text-zinc-100">{questionnaire.pes_percent_acerto_d ?? '-'} / {questionnaire.pes_percent_acerto_e ?? '-'}</dd></div>
@@ -136,7 +136,7 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                                 )}
                             </div>
 
-                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <h4 className="text-xl text-gray-800 dark:text-zinc-200 mb-4 font-semibold">Assinatura</h4>
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div>
@@ -145,7 +145,7 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                                             <div className="border-2 border-gray-300 dark:border-zinc-500 rounded-lg overflow-hidden bg-white cursor-pointer" onClick={() => setZoomPaciente(true)}>
                                                 <img src={assinaturaPacienteUrl} alt="Assinatura do Paciente" className="w-full h-auto p-4" />
                                             </div>
-                                        ) : (<div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-6 text-center text-sm text-gray-500 dark:text-zinc-400">Sem assinatura</div>)}
+                                        ) : (<div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-4 sm:p-6 text-center text-sm text-gray-500 dark:text-zinc-400">Sem assinatura</div>)}
                                     </div>
                                 </div>
                             </div>
@@ -164,7 +164,7 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
                         </div>
                     </div>
 
-                    <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-6">
+                    <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-4 sm:p-6">
                         <AnexosUploader type="estesiometria" id={questionnaire.id} existing={questionnaire.attachments || []} readOnly={true} />
                     </div>
                 </div>

@@ -286,18 +286,18 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center flex-wrap gap-4">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.electroneuromiografia.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.electroneuromiografia.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                             </svg>
                         </div>
-                        <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                        <div className="min-w-0">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                                 Novo Questionário
                             </h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                                 Electroneuromiografia
                             </p>
                         </div>
@@ -316,8 +316,8 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
         >
             <Head title="Novo Questionário - ENMG" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         {/* Header do Formulário */}
                         <div className={QT.electroneuromiografia.header + " px-6 py-4"}>
@@ -332,11 +332,11 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
                             </div>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             <form onSubmit={handleSubmit} encType="multipart/form-data">
                                 {/* Dados básicos */}
-                                <div className="mb-8 bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/10 dark:to-blue-900/10 rounded-xl p-6 border-l-4 border-cyan-500 dark:border-cyan-400">
-                                    <h3 className="text-xl mb-4 text-gray-900 dark:text-zinc-100 flex items-center font-semibold">
+                                <div className="mb-8 bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/10 dark:to-blue-900/10 rounded-xl p-4 sm:p-6 border-l-4 border-cyan-500 dark:border-cyan-400">
+                                    <h3 className="text-lg sm:text-xl mb-4 text-gray-900 dark:text-zinc-100 flex items-center font-semibold">
                                         <span className="w-8 h-8 bg-cyan-500 dark:bg-cyan-600 rounded-lg flex items-center justify-center mr-3">
                                             <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -500,7 +500,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Información adicional */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Informação Adicional</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Informação Adicional</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <BooleanField label="É primeira vez que vai fazer esse exame?" field="primeira_vez_exame" />
                                         <BooleanField label="Diabético(a)" field="diabetico" />
@@ -665,7 +665,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Membros Superiores */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Membros Superiores</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Membros Superiores</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <BooleanField label="Sente dor nos braços?" field="ms_dor_bracos" />
                                         <BooleanField label="A dor começa nos ombros?" field="ms_dor_comeca_ombros" />
@@ -774,7 +774,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Membros Inferiores */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Membros Inferiores</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Membros Inferiores</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <BooleanField label="Sente dor nas pernas?" field="mi_dor_pernas" />
                                         <BooleanField label="A dor começa na bacia?" field="mi_dor_comeca_bacia" />
@@ -843,7 +843,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Especialistas */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Especialistas</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Especialistas</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <BooleanField label="Consultou com REUMATOLOGISTA?" field="consultou_reumatologista" />
                                         
@@ -957,7 +957,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Observações */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Observações</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Observações</h3>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-1">
                                             Observações Gerais
@@ -975,7 +975,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
                                 {/* Arquivos */}
                                 <div className="mb-8">
-                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-xl">Arquivos</h3>
+                                    <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Arquivos</h3>
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         <div>
                                             <label className="block text-sm font-medium text-gray-700 dark:text-zinc-300 mb-1">

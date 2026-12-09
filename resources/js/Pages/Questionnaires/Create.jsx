@@ -162,14 +162,14 @@ export default function Create({ auth, teams, momentoExameOptions }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
-            header={<h2 className="font-semibold text-xl text-gray-800 dark:text-zinc-200 leading-tight">Novo Questionário</h2>}
+            header={<h2 className="font-semibold text-lg sm:text-xl text-gray-800 dark:text-zinc-200 leading-tight break-words px-4 py-3 sm:px-6">Novo Questionário</h2>}
         >
             <Head title="Novo Questionário" />
 
             <div className="py-12">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm dark:shadow-zinc-900/50 sm:rounded-lg transition-colors duration-200">
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             <form onSubmit={handleSubmit} encType="multipart/form-data">
                                 {/* Dados básicos */}
                                 <div className="mb-8">
@@ -456,7 +456,7 @@ export default function Create({ auth, teams, momentoExameOptions }) {
                                 </div>
 
                                 {/* Botões */}
-                                <div className="flex justify-end space-x-4">
+                                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                                     <button
                                         type="button"
                                         onClick={() => window.history.back()}

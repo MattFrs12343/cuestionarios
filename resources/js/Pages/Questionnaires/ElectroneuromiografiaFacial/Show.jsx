@@ -34,19 +34,19 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         <AuthenticatedLayout
             user={auth.user}
             header={
-                <div className="flex justify-between items-center">
-                    <div className="flex items-center space-x-3">
-                        <div className={QT.electroneuromiografia_facial.header + " p-2 rounded-lg shadow-lg"}>
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <div className={QT.electroneuromiografia_facial.header + " shrink-0 rounded-lg p-2 shadow-lg"}>
                             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                             </svg>
                         </div>
-                        <div>
-                            <h2 className="text-gray-800 dark:text-zinc-200 leading-tight text-xl font-semibold">
+                        <div className="min-w-0">
+                            <h2 className="min-w-0 break-words text-lg font-semibold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                                 Visualizar Questionário
                             </h2>
-                            <p className="text-xs text-gray-600 dark:text-zinc-400">
+                            <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                                 Electroneuromiografia Facial
                             </p>
                         </div>
@@ -56,8 +56,8 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         >
             <Head title="Visualizar Questionário - Electroneuromiografia Facial" />
 
-            <div className="py-8">
-                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8 px-4">
+            <div className="py-4 sm:py-8">
+                <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         {/* Header do Questionário */}
                         <div className={QT.electroneuromiografia_facial.header + " px-6 py-6"}>
@@ -98,9 +98,9 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                             </div>
                         </div>
 
-                        <div className="p-6 text-gray-900 dark:text-zinc-100">
+                        <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                             {/* Dados básicos */}
-                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <div className="flex items-center mb-4">
                                     <div className={QT.electroneuromiografia_facial.accent + " w-1 h-8 rounded-full mr-3"}></div>
                                     <h4 className="text-xl text-gray-800 dark:text-zinc-200 font-semibold">Dados Básicos</h4>
@@ -152,7 +152,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                             </div>
 
                             {/* Questionário Facial */}
-                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <div className="flex items-center mb-4">
                                     <div className={QT.electroneuromiografia_facial.accent + " w-1 h-8 rounded-full mr-3"}></div>
                                     <h4 className="text-xl text-gray-800 dark:text-zinc-200 font-semibold">Questionário de Electroneuromiografia Facial</h4>
@@ -181,7 +181,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                             </div>
                             {/* Observações */}
                             {questionnaire.observacoes && (
-                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                                <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">
                                         <div className={QT.electroneuromiografia_facial.accent + " w-1 h-8 rounded-full mr-3"}></div>
                                         <h4 className="text-xl text-gray-800 dark:text-zinc-200 font-semibold">Observações</h4>
@@ -190,7 +190,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                 </div>
                             )}
                             {/* Arquivos */}
-                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
+                            <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                 <div className="flex items-center mb-4">
                                     <div className={QT.electroneuromiografia_facial.accent + " w-1 h-8 rounded-full mr-3"}></div>
                                     <h4 className="text-xl text-gray-800 dark:text-zinc-200 font-semibold">Arquivos</h4>
@@ -214,7 +214,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                                 </div>
                                             </div>
                                         ) : (
-                                            <div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-8 text-center">
+                                            <div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-4 sm:p-8 text-center">
                                                 <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                                 </svg>
@@ -241,7 +241,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                                 </div>
                                             </div>
                                         ) : (
-                                            <div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-8 text-center bg-white">
+                                            <div className="border-2 border-dashed border-gray-300 dark:border-zinc-500 rounded-lg p-4 sm:p-8 text-center bg-white">
                                                 <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                                                 </svg>
@@ -290,7 +290,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                 imageSrc={pedidoMedicoUrl}
                 imageAlt="Pedido Médico"
             />
-        <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-6">
+        <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-4 sm:p-6">
                         <AnexosUploader type="electroneuromiografia-facial" id={questionnaire.id} existing={questionnaire.attachments || []} readOnly={true} />
                     </div>
                 </AuthenticatedLayout>

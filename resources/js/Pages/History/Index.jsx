@@ -37,9 +37,9 @@ export default function Index({ timeline, counts, total, range, dateFrom, dateTo
     return (
         <AuthenticatedLayout
             header={
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 className="text-2xl font-bold text-gray-800 dark:text-zinc-100">
+                <div className="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <div className="min-w-0">
+                        <h2 className="text-xl font-bold text-gray-800 dark:text-zinc-100 sm:text-2xl">
                             {t('history.title')}
                         </h2>
                         <p className="mt-1 text-sm text-gray-500 dark:text-zinc-400">
@@ -48,7 +48,7 @@ export default function Index({ timeline, counts, total, range, dateFrom, dateTo
                                 : t('history.subtitle_self')}
                         </p>
                     </div>
-                    <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 px-5 py-3 text-white shadow-lg">
+                    <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 px-5 py-3 text-white shadow-lg">
                         <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a1 1 0 00-1 1v7a1 1 0 001 1h3a1 1 0 001-1zm1 1h3a1 1 0 001-1v-4a2 2 0 00-2-2h-1a1 1 0 00-1 1v5zm8 0h2a1 1 0 001-1v-8a1 1 0 00-1-1h-1a2 2 0 00-2 2v7a1 1 0 001 1z" />
                         </svg>
@@ -64,8 +64,8 @@ export default function Index({ timeline, counts, total, range, dateFrom, dateTo
         >
             <Head title={t('history.title')} />
 
-            <div className="py-8">
-                <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
+            <div className="py-4 sm:py-8">
+                <div className="mx-auto max-w-7xl space-y-6 sm:px-6 lg:px-8">
                     {/* Selector de rango */}
                     <div className="rounded-2xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5 dark:bg-zinc-700 dark:ring-zinc-600/50">
                         <div className="flex flex-wrap gap-2">

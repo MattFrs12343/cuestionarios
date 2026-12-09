@@ -65,7 +65,7 @@ export default function DeleteUserForm({ className = '' }) {
             </DangerButton>
 
             <Modal show={confirmingUserDeletion} onClose={closeModal}>
-                <form onSubmit={deleteUser} className="p-6">
+                <form onSubmit={deleteUser} className="p-4 sm:p-6">
                     <h2 className="text-lg font-medium text-gray-900 dark:text-zinc-100">
                         {t('profile.confirm_delete_account')}
                     </h2>

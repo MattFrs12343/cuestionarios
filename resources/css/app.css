@@ -131,3 +131,13 @@
         }
     }
 }
+
+/* Mobile: evita el zoom automático de iOS al enfocar campos y mejora
+   la legibilidad de los formularios en pantallas pequeñas. */
+@media (max-width: 640px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='color']),
+    select,
+    textarea {
+        font-size: 16px;
+    }
+}

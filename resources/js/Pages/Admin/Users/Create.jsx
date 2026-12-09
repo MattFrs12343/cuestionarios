@@ -58,18 +58,19 @@ export default function CreateUser({ auth, roles, teams }) {
     return (
         <AuthenticatedLayout
             user={auth.user}
+            headerClassName="lg:hidden"
             header={
-                <div className="flex items-center space-x-3">
-                    <div className="p-2 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg shadow-lg">
+                <div className="flex min-w-0 items-center gap-3 px-4 py-3 sm:px-6">
+                    <div className="shrink-0 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 p-2 shadow-lg">
                         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                         </svg>
                     </div>
-                    <div>
-                        <h2 className="font-bold text-xl text-gray-800 dark:text-zinc-200 leading-tight">
+                    <div className="min-w-0">
+                        <h2 className="min-w-0 break-words text-lg font-bold leading-tight text-gray-800 dark:text-zinc-200 sm:text-xl">
                             {t('admin.users.create')}
                         </h2>
-                        <p className="text-xs text-gray-600 dark:text-zinc-400">
+                        <p className="mt-0.5 line-clamp-2 text-xs text-gray-600 dark:text-zinc-400">
                             Gerenciamento de Usuários
                         </p>
                     </div>
@@ -78,7 +79,7 @@ export default function CreateUser({ auth, roles, teams }) {
         >
             <Head title={t('admin.users.create')} />
 
-            <div className="py-8">
+            <div className="py-4 sm:py-8">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-xl dark:shadow-zinc-900/50 rounded-xl border border-gray-200 dark:border-zinc-600 transition-colors duration-200">
                         {/* Header do Formulário */}
@@ -105,7 +106,7 @@ export default function CreateUser({ auth, roles, teams }) {
                             </div>
                         </div>
 
-                        <div className="p-6">
+                        <div className="p-4 sm:p-6">
                             <form onSubmit={handleSubmit} className="space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     {/* Información básica */}
@@ -290,7 +291,7 @@ export default function CreateUser({ auth, roles, teams }) {
                                     </div>
                                 )}
 
-                                <div className="flex justify-end space-x-4">
+                                <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                                     <Link
                                         href={route('admin.users.index')}
                                         className="bg-gray-500 dark:bg-zinc-500 hover:bg-gray-700 dark:hover:bg-zinc-600 text-white font-bold py-2 px-4 rounded transition-colors duration-200"
