@@ -21,8 +21,14 @@ class PedidoMedicoController extends Controller
 
         $user = auth()->user();
 
-        if (! $user->isSuperAdmin() && ! $user->teams->contains('id', $model->team_id ?? null)) {
-            abort(403, 'Você não tem permissão para acessar este pedido médico.');
+        if (! $user->isSuperAdmin()) {
+            $hasTeamAccess = $user->isCollaborator()
+                ? ((int) $user->collaborator_team_id === (int) ($model->team_id ?? 0))
+                : $user->teams->contains('id', $model->team_id ?? null);
+
+            if (! $hasTeamAccess) {
+                abort(403, 'Você não tem permissão para acessar este pedido médico.');
+            }
         }
 
         abort_unless(Storage::disk('private')->exists($model->pedido_medico), 404);

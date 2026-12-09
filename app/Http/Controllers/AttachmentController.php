@@ -120,8 +120,14 @@ class AttachmentController extends Controller
         $user = auth()->user();
         $teamId = $owner->team_id ?? null;
 
-        if (! $user->isSuperAdmin() && ! $user->teams->contains('id', $teamId)) {
-            abort(403, 'Você não tem permissão para gerenciar os anexos deste questionário.');
+        if (! $user->isSuperAdmin()) {
+            $hasTeamAccess = $user->isCollaborator()
+                ? ((int) $user->collaborator_team_id === (int) ($teamId ?? 0))
+                : $user->teams->contains('id', $teamId);
+
+            if (! $hasTeamAccess) {
+                abort(403, 'Você não tem permissão para gerenciar os anexos deste questionário.');
+            }
         }
     }
 }

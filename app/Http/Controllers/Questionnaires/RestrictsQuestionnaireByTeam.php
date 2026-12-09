@@ -56,6 +56,15 @@ trait RestrictsQuestionnaireByTeam
 
         $user = auth()->user();
 
+        // Los colaboradores no pertenecen al pivot teams; su equipo es collaborator_team_id.
+        if ($user->isCollaborator()) {
+            if ((int) $user->collaborator_team_id !== (int) $model->team_id) {
+                abort(403, 'Você não tem permissão para acessar este questionário.');
+            }
+
+            return;
+        }
+
         if (! $user->teams->contains('id', $model->team_id)) {
             abort(403, 'Você não tem permissão para acessar este questionário.');
         }

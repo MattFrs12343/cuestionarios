@@ -37,8 +37,14 @@ class QuestionnaireSignatureController extends Controller
 
         $user = auth()->user();
 
-        if (! $user->isSuperAdmin() && ! $user->teams->contains('id', $model->team_id ?? null)) {
-            abort(403, 'Você não tem permissão para acessar este arquivo.');
+        if (! $user->isSuperAdmin()) {
+            $hasTeamAccess = $user->isCollaborator()
+                ? ((int) $user->collaborator_team_id === (int) ($model->team_id ?? 0))
+                : $user->teams->contains('id', $model->team_id ?? null);
+
+            if (! $hasTeamAccess) {
+                abort(403, 'Você não tem permissão para acessar este arquivo.');
+            }
         }
 
         if (str_starts_with($value, 'data:')) {
