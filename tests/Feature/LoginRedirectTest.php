@@ -69,7 +69,7 @@ class LoginRedirectTest extends TestCase
         $this->from(route('login'))
             ->post(route('login'), ['email' => $this->user->email, 'password' => 'incorrect'])
             ->assertRedirect(route('login'))
-            ->assertSessionHasErrors('email');
+            ->assertSessionHasErrors('login');
         $this->assertGuest();
     }
 }

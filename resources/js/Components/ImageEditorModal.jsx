@@ -3,57 +3,67 @@ import { Dialog, Transition } from '@headlessui/react';
 import Cropper from 'react-easy-crop';
 import { XMarkIcon, ArrowPathIcon } from '@heroicons/react/24/outline';
 
+function rotateSize(width, height, rotation) {
+    const rotRad = (rotation * Math.PI) / 180;
+    return {
+        width: Math.abs(Math.cos(rotRad) * width) + Math.abs(Math.sin(rotRad) * height),
+        height: Math.abs(Math.sin(rotRad) * width) + Math.abs(Math.cos(rotRad) * height),
+    };
+}
+
 function getCroppedImg(imageSrc, pixelCrop, rotation = 0) {
     return new Promise((resolve, reject) => {
         const image = new Image();
         image.crossOrigin = 'anonymous';
-        image.src = imageSrc;
         image.onload = () => {
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            if (!ctx) {
-                reject(new Error('No se pudo obtener el contexto del canvas'));
-                return;
+            try {
+                if (
+                    !pixelCrop ||
+                    !Number.isFinite(pixelCrop.x) ||
+                    !Number.isFinite(pixelCrop.y) ||
+                    !Number.isFinite(pixelCrop.width) ||
+                    !Number.isFinite(pixelCrop.height)
+                ) {
+                    throw new Error('Área de recorte inválida');
+                }
+
+                const cropWidth = Math.max(1, Math.round(pixelCrop.width));
+                const cropHeight = Math.max(1, Math.round(pixelCrop.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = cropWidth;
+                canvas.height = cropHeight;
+
+                const ctx = canvas.getContext('2d');
+                if (!ctx) {
+                    throw new Error('No se pudo obtener el contexto del canvas');
+                }
+
+                const rotRad = (rotation * Math.PI) / 180;
+                const boundingBox = rotateSize(image.width, image.height, rotation);
+
+                ctx.translate(-pixelCrop.x, -pixelCrop.y);
+                ctx.translate(boundingBox.width / 2, boundingBox.height / 2);
+                ctx.rotate(rotRad);
+                ctx.translate(-image.width / 2, -image.height / 2);
+                ctx.drawImage(image, 0, 0);
+
+                canvas.toBlob(
+                    (blob) => {
+                        if (!blob) {
+                            reject(new Error('Error al generar la imagen recortada'));
+                            return;
+                        }
+                        resolve(blob);
+                    },
+                    'image/jpeg',
+                    0.9
+                );
+            } catch (error) {
+                reject(error);
             }
-
-            const maxSize = Math.max(image.width, image.height);
-            const safeArea = 2 * ((maxSize / 2) * Math.sqrt(2));
-            canvas.width = safeArea;
-            canvas.height = safeArea;
-
-            ctx.translate(safeArea / 2, safeArea / 2);
-            ctx.rotate((rotation * Math.PI) / 180);
-            ctx.translate(-safeArea / 2, -safeArea / 2);
-
-            ctx.drawImage(
-                image,
-                safeArea / 2 - image.width / 2,
-                safeArea / 2 - image.height / 2
-            );
-
-            const data = ctx.getImageData(0, 0, safeArea, safeArea);
-            canvas.width = pixelCrop.width;
-            canvas.height = pixelCrop.height;
-
-            ctx.putImageData(
-                data,
-                Math.round(0 - safeArea / 2 + image.width / 2 - pixelCrop.x),
-                Math.round(0 - safeArea / 2 + image.height / 2 - pixelCrop.y)
-            );
-
-            canvas.toBlob(
-                (blob) => {
-                    if (!blob) {
-                        reject(new Error('Error al generar la imagen recortada'));
-                        return;
-                    }
-                    resolve(blob);
-                },
-                'image/jpeg',
-                0.9
-            );
         };
         image.onerror = (err) => reject(err);
+        image.src = imageSrc;
     });
 }
 
@@ -70,6 +80,7 @@ export default function ImageEditorModal({
     const [rotation, setRotation] = useState(0);
     const [croppedAreaPixels, setCroppedAreaPixels] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [mediaAspect, setMediaAspect] = useState(null);
     const closeBtnRef = useRef(null);
 
     useEffect(() => {
@@ -81,6 +92,35 @@ export default function ImageEditorModal({
             setLoading(false);
         }
     }, [isOpen]);
+
+    // Usa la proporción real de la imagen para que el área de recorte no
+    // deforme ni descarte partes del anexo. react-easy-crop no admite
+    // aspect=null: eso producía coordenadas NaN y bloqueaba el recorte.
+    useEffect(() => {
+        if (!imageSrc) {
+            setMediaAspect(null);
+            return;
+        }
+
+        let cancelled = false;
+        const image = new Image();
+        image.onload = () => {
+            if (!cancelled && image.naturalWidth > 0 && image.naturalHeight > 0) {
+                setMediaAspect(image.naturalWidth / image.naturalHeight);
+            }
+        };
+        image.src = imageSrc;
+
+        return () => {
+            cancelled = true;
+        };
+    }, [imageSrc]);
+
+    const effectiveAspect = aspect ?? (
+        mediaAspect
+            ? (rotation % 180 === 0 ? mediaAspect : 1 / mediaAspect)
+            : 4 / 3
+    );
 
     const onCropComplete = useCallback((_, croppedPixels) => {
         setCroppedAreaPixels(croppedPixels);
@@ -181,7 +221,7 @@ export default function ImageEditorModal({
                                             crop={crop}
                                             zoom={zoom}
                                             rotation={rotation}
-                                            aspect={aspect}
+                                            aspect={effectiveAspect}
                                             onCropChange={setCrop}
                                             onZoomChange={setZoom}
                                             onRotationChange={setRotation}
