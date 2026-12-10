@@ -4,6 +4,7 @@ import { Head, useForm, Link } from '@inertiajs/react';
 import { useState, useEffect, useCallback } from 'react';
 import SignaturePad from '@/Components/SignaturePad';
 import AnexosUploader from '@/Components/AnexosUploader';
+import ImageZoomModal from '@/Components/ImageZoomModal';
 import BirthDateSelectInput from '@/Components/BirthDateSelectInput';
 import { compressImage, formatFileSize, getCompressionRatio } from '@/Utils/imageCompression';
 import { upperAll } from '@/Utils/uppercase';
@@ -135,6 +136,7 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
     const [pedidoMedicoPreview, setPedidoMedicoPreview] = useState(null);
     const [imageCompressionInfo, setImageCompressionInfo] = useState(null);
     const [isCompressing, setIsCompressing] = useState(false);
+    const [zoomImage, setZoomImage] = useState(null);
 
     useEffect(() => {
         // Detectar solo dispositivos móviles (no tablets) para la cámara
@@ -984,17 +986,21 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                                 <div className="mb-2">
                                                     <p className="text-sm font-medium text-gray-700 dark:text-zinc-300 mb-2">Arquivo atual:</p>
                                                     <div className="relative">
-                                                        <img 
-                                                            src={pedidoMedicoUrl}
-                                                            alt="Pedido Médico Atual"
-                                                            className="max-w-full h-auto max-h-64 border border-gray-300 dark:border-zinc-500 rounded-lg shadow-sm dark:shadow-zinc-900/50"
-                                                        />
                                                         <button
                                                             type="button"
-                                                            onClick={() => {
-                                                                // Aqui você pode implementar um modal para visualizar a imagem em tamanho completo
-                                                                window.open(pedidoMedicoUrl, '_blank');
-                                                            }}
+                                                            onClick={() => setZoomImage({ src: pedidoMedicoUrl, alt: 'Pedido Médico Atual' })}
+                                                            className="block w-full cursor-zoom-in"
+                                                            title="Visualizar em tamanho completo"
+                                                        >
+                                                            <img 
+                                                                src={pedidoMedicoUrl}
+                                                                alt="Pedido Médico Atual"
+                                                                className="max-w-full h-auto max-h-64 w-full border border-gray-300 dark:border-zinc-500 rounded-lg shadow-sm dark:shadow-zinc-900/50"
+                                                            />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setZoomImage({ src: pedidoMedicoUrl, alt: 'Pedido Médico Atual' })}
                                                             className="absolute top-2 right-2 bg-blue-500 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-700 text-white rounded-full w-8 h-8 flex items-center justify-center text-xs font-bold transition-colors duration-200"
                                                             title="Visualizar em tamanho completo"
                                                         >
@@ -1093,6 +1099,13 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                     </div>
                 </div>
             </div>
+
+            <ImageZoomModal
+                isOpen={!!zoomImage}
+                onClose={() => setZoomImage(null)}
+                imageSrc={zoomImage?.src}
+                imageAlt={zoomImage?.alt}
+            />
         </AuthenticatedLayout>
     );
 }

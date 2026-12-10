@@ -1,10 +1,13 @@
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import AnexosUploader from '@/Components/AnexosUploader';
+import ImageZoomModal from '@/Components/ImageZoomModal';
 import { Head, Link } from '@inertiajs/react';
 import { formatDateShort } from '@/Utils/dateFormatter';
+import { useState } from 'react';
 
 export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaPacienteUrl, can }) {
+    const [zoomImage, setZoomImage] = useState(null);
     const BooleanDisplay = ({ label, value, conditionalValue = null }) => (
         <div className="mb-4">
             <dt className="text-sm font-medium text-gray-500 dark:text-zinc-400">{label}</dt>
@@ -315,12 +318,18 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                         <dt className="text-sm font-medium text-gray-500 dark:text-zinc-400 mb-2">Pedido Médico</dt>
                                         {questionnaire.pedido_medico ? (
                                             <div>
-                                                <img
-                                                    src={pedidoMedicoUrl}
-                                                    alt="Pedido médico"
-                                                    className="max-w-full h-48 object-cover rounded border cursor-pointer"
-                                                    onClick={() => window.open(pedidoMedicoUrl, '_blank')}
-                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setZoomImage({ src: pedidoMedicoUrl, alt: 'Pedido médico' })}
+                                                    className="block w-full cursor-zoom-in"
+                                                    title="Ampliar imagem"
+                                                >
+                                                    <img
+                                                        src={pedidoMedicoUrl}
+                                                        alt="Pedido médico"
+                                                        className="max-w-full h-48 w-full object-cover rounded border"
+                                                    />
+                                                </button>
                                                 <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1">Clique para ampliar</p>
                                             </div>
                                         ) : (
@@ -331,11 +340,19 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                                         <dt className="text-sm font-medium text-gray-500 dark:text-zinc-400 mb-2">Assinatura do Paciente ou Acompanhante</dt>
                                         {assinaturaPacienteUrl ? (
                                             <div>
-                                                <img
-                                                    src={assinaturaPacienteUrl}
-                                                    alt="Assinatura do paciente"
-                                                    className="max-w-full h-32 object-contain border rounded bg-white"
-                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setZoomImage({ src: assinaturaPacienteUrl, alt: 'Assinatura do paciente' })}
+                                                    className="block cursor-zoom-in"
+                                                    title="Ampliar imagem"
+                                                >
+                                                    <img
+                                                        src={assinaturaPacienteUrl}
+                                                        alt="Assinatura do paciente"
+                                                        className="max-w-full h-32 object-contain border rounded bg-white"
+                                                    />
+                                                </button>
+                                                <p className="text-xs text-gray-500 dark:text-zinc-400 mt-1">Clique para ampliar</p>
                                             </div>
                                         ) : (
                                             <p className="text-sm text-gray-500 dark:text-zinc-400">Nenhuma assinatura registrada</p>
@@ -364,6 +381,13 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         <div className="mt-6 bg-white dark:bg-zinc-700 shadow-sm sm:rounded-lg p-4 sm:p-6">
                         <AnexosUploader type="electroneuromiografia" id={questionnaire.id} existing={questionnaire.attachments || []} readOnly={true} />
                     </div>
+
+            <ImageZoomModal
+                isOpen={!!zoomImage}
+                onClose={() => setZoomImage(null)}
+                imageSrc={zoomImage?.src}
+                imageAlt={zoomImage?.alt}
+            />
                 </AuthenticatedLayout>
     );
 }
