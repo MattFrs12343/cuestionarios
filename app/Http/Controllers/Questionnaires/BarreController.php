@@ -33,7 +33,7 @@ class BarreController extends Controller
 
         return Inertia::render('Questionnaires/Barre/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -83,18 +83,18 @@ class BarreController extends Controller
 
     private function normalizeAnswers(array $validated): array
     {
-        $validated['queda_lados'] = $validated['queda_progressiva'] ? ($validated['queda_lados'] ?? []) : [];
-        $validated['tremor_lados'] = $validated['tremor_oscilacao'] ? ($validated['tremor_lados'] ?? []) : [];
-        $validated['assimetria_lado'] = $validated['assimetria'] ? ($validated['assimetria_lado'] ?? null) : null;
-        $validated['interrupcao_lados'] = $validated['interrupcao'] ? ($validated['interrupcao_lados'] ?? []) : [];
-        $validated['tempo_direito_segundos'] = $validated['interrupcao'] ? ($validated['tempo_direito_segundos'] ?? null) : null;
-        $validated['tempo_esquerdo_segundos'] = $validated['interrupcao'] ? ($validated['tempo_esquerdo_segundos'] ?? null) : null;
-        $validated['alteracoes'] = $validated['alteracoes'] ?? [];
+        $validated['queda_lados'] = ($validated['queda_progressiva'] ?? null) ? (($validated['queda_lados'] ?? null) ?? []) : [];
+        $validated['tremor_lados'] = ($validated['tremor_oscilacao'] ?? null) ? (($validated['tremor_lados'] ?? null) ?? []) : [];
+        $validated['assimetria_lado'] = ($validated['assimetria'] ?? null) ? (($validated['assimetria_lado'] ?? null) ?? null) : null;
+        $validated['interrupcao_lados'] = ($validated['interrupcao'] ?? null) ? (($validated['interrupcao_lados'] ?? null) ?? []) : [];
+        $validated['tempo_direito_segundos'] = ($validated['interrupcao'] ?? null) ? (($validated['tempo_direito_segundos'] ?? null) ?? null) : null;
+        $validated['tempo_esquerdo_segundos'] = ($validated['interrupcao'] ?? null) ? (($validated['tempo_esquerdo_segundos'] ?? null) ?? null) : null;
+        $validated['alteracoes'] = ($validated['alteracoes'] ?? null) ?? [];
 
         if (in_array('sem_alteracoes', $validated['alteracoes'], true)
             && (count($validated['alteracoes']) > 1 || $validated['queda_progressiva']
-                || $validated['tremor_oscilacao'] || $validated['assimetria']
-                || $validated['interrupcao'] || ! $validated['sustenta_60_segundos'])) {
+                || ($validated['tremor_oscilacao'] ?? null) || $validated['assimetria']
+                || ($validated['interrupcao'] ?? null) || ! $validated['sustenta_60_segundos'])) {
             throw ValidationException::withMessages([
                 'alteracoes' => 'A opção sem alterações não pode ser combinada com alterações ou interrupção da manobra.',
             ]);
@@ -107,9 +107,11 @@ class BarreController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
         $validated = $this->normalizeAnswers($validated);
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
@@ -120,7 +122,7 @@ class BarreController extends Controller
 
         $this->applySignatureFields(null, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $model = Barre::create($validated);
+        $model = Barre::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -162,11 +164,13 @@ class BarreController extends Controller
 
     public function update(Request $request, Barre $barre)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($barre);
 
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
         $validated = $this->normalizeAnswers($validated);
         $validated['updated_by'] = auth()->id();
 
@@ -181,7 +185,7 @@ class BarreController extends Controller
 
         $this->applySignatureFields($barre, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $barre->update($validated);
+        $barre->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($barre, $request);
 

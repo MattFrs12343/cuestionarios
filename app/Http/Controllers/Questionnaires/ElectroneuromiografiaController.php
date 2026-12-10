@@ -40,7 +40,7 @@ class ElectroneuromiografiaController extends Controller
 
         return Inertia::render('Questionnaires/Electroneuromiografia/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -66,6 +66,8 @@ class ElectroneuromiografiaController extends Controller
 
     public function store(StoreElectroneuromiografiaRequest $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $data = $request->validated();
         $data['team_id'] = $this->currentTeam($request)->id;
         $data['created_by'] = auth()->id();
@@ -80,7 +82,7 @@ class ElectroneuromiografiaController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $questionnaire = Electroneuromiografia::create($data);
+        $questionnaire = Electroneuromiografia::create($this->withPriority($request, $data));
 
         $this->storeAttachments($questionnaire, $request);
 
@@ -131,6 +133,8 @@ class ElectroneuromiografiaController extends Controller
 
     public function update(UpdateElectroneuromiografiaRequest $request, Electroneuromiografia $electroneuromiografia)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($electroneuromiografia);
 
         $data = $request->validated();
@@ -153,7 +157,7 @@ class ElectroneuromiografiaController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $electroneuromiografia->update($data);
+        $electroneuromiografia->update($this->withPriority($request, $data));
 
         $this->storeAttachments($electroneuromiografia, $request);
 

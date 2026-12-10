@@ -24,6 +24,8 @@ class Barre extends Model
     protected $table = 'barres';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -53,6 +55,8 @@ class Barre extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'sustenta_60_segundos' => 'boolean',

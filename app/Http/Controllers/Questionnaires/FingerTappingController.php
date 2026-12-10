@@ -32,7 +32,7 @@ class FingerTappingController extends Controller
 
         return Inertia::render('Questionnaires/FingerTapping/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -84,13 +84,13 @@ class FingerTappingController extends Controller
 
     private function normalizeAnswers(array $validated): array
     {
-        $validated['bradicinesia_lados'] = $validated['bradicinesia'] ? ($validated['bradicinesia_lados'] ?? []) : [];
-        $validated['reducao_lados'] = $validated['reducao_progressiva'] ? ($validated['reducao_lados'] ?? []) : [];
-        $validated['irregularidade_lados'] = $validated['irregularidade_ritmo'] ? ($validated['irregularidade_lados'] ?? []) : [];
-        $validated['interrupcao_lados'] = $validated['interrupcao'] ? ($validated['interrupcao_lados'] ?? []) : [];
-        $validated['tempo_direito_segundos'] = $validated['interrupcao'] ? ($validated['tempo_direito_segundos'] ?? null) : null;
-        $validated['tempo_esquerdo_segundos'] = $validated['interrupcao'] ? ($validated['tempo_esquerdo_segundos'] ?? null) : null;
-        $validated['alteracoes'] = $validated['alteracoes'] ?? [];
+        $validated['bradicinesia_lados'] = ($validated['bradicinesia'] ?? null) ? (($validated['bradicinesia_lados'] ?? null) ?? []) : [];
+        $validated['reducao_lados'] = ($validated['reducao_progressiva'] ?? null) ? (($validated['reducao_lados'] ?? null) ?? []) : [];
+        $validated['irregularidade_lados'] = ($validated['irregularidade_ritmo'] ?? null) ? (($validated['irregularidade_lados'] ?? null) ?? []) : [];
+        $validated['interrupcao_lados'] = ($validated['interrupcao'] ?? null) ? (($validated['interrupcao_lados'] ?? null) ?? []) : [];
+        $validated['tempo_direito_segundos'] = ($validated['interrupcao'] ?? null) ? (($validated['tempo_direito_segundos'] ?? null) ?? null) : null;
+        $validated['tempo_esquerdo_segundos'] = ($validated['interrupcao'] ?? null) ? (($validated['tempo_esquerdo_segundos'] ?? null) ?? null) : null;
+        $validated['alteracoes'] = ($validated['alteracoes'] ?? null) ?? [];
         unset($validated['anexos']);
 
         return $validated;
@@ -98,9 +98,11 @@ class FingerTappingController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
         $validated = $this->normalizeAnswers($validated);
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
@@ -111,7 +113,7 @@ class FingerTappingController extends Controller
 
         $this->applySignatureFields(null, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $model = FingerTapping::create($validated);
+        $model = FingerTapping::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -153,11 +155,13 @@ class FingerTappingController extends Controller
 
     public function update(Request $request, FingerTapping $fingerTapping)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($fingerTapping);
 
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
         $validated = $this->normalizeAnswers($validated);
         $validated['updated_by'] = auth()->id();
 
@@ -172,7 +176,7 @@ class FingerTappingController extends Controller
 
         $this->applySignatureFields($fingerTapping, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $fingerTapping->update($validated);
+        $fingerTapping->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($fingerTapping, $request);
 

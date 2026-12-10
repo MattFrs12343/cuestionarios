@@ -33,7 +33,7 @@ class TdahInfantilController extends Controller
 
         return Inertia::render('Questionnaires/TdahInfantil/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -78,9 +78,11 @@ class TdahInfantilController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
 
@@ -92,7 +94,7 @@ class TdahInfantilController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $model = TdahInfantil::create($validated);
+        $model = TdahInfantil::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -130,11 +132,13 @@ class TdahInfantilController extends Controller
 
     public function update(Request $request, TdahInfantil $tdahInfantil)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($tdahInfantil);
 
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['updated_by'] = auth()->id();
 
         if ($request->hasFile('pedido_medico')) {
@@ -150,7 +154,7 @@ class TdahInfantilController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $tdahInfantil->update($validated);
+        $tdahInfantil->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($tdahInfantil, $request);
 

@@ -1,3 +1,4 @@
+import { QuestionnairePriorityIndicator } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import AnexosUploader from '@/Components/AnexosUploader';
@@ -45,6 +46,7 @@ export default function Show({ auth, questionnaire, assinaturaPacienteUrl, can }
             }
         >
             <Head title="Visualizar Questionário - Dinamometria MMII" />
+        <QuestionnairePriorityIndicator />
 
             <div className="py-4 sm:py-8">
                 <div className="max-w-5xl mx-auto sm:px-6 lg:px-8">

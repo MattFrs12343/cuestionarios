@@ -20,7 +20,10 @@ class EnsureCollaboratorActionAllowed
             return $next($request);
         }
 
-        $action = $this->requiredAction($routeName);
+        // Discarding an owned draft is separate from deleting a questionnaire.
+        $action = str_starts_with($routeName, 'questionnaires.drafts.')
+            ? 'edit'
+            : $this->requiredAction($routeName);
         if ($action && ! $user->collaboratorAllowsAction($action)) {
             abort(403, 'Você não tem permissão para realizar esta ação.');
         }

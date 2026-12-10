@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Dropdown from '@/Components/Dropdown';
 import FlashMessage from '@/Components/FlashMessage';
 import QuestionnaireTypeIcon from '@/Components/QuestionnaireTypeIcon';
+import PendingDraftBadge from '@/Components/PendingDraftBadge';
 import SaveConfirmation from '@/Components/SaveConfirmation';
 import TeamSelectionModal from '@/Components/TeamSelectionModal';
 import TeamWelcomeToast from '@/Components/TeamWelcomeToast';
@@ -114,6 +115,7 @@ export default function AuthenticatedLayout({ header, headerClassName = '', chil
                 </div>
             </header>
             {header && <div className={`border-b border-[#dee2e6] bg-white dark:border-zinc-700 dark:bg-zinc-800 ${headerClassName}`}>{header}</div>}
+            <PendingDraftBadge />
             <main id="platform-main" className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
         </div>
     </div>;

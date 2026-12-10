@@ -17,6 +17,8 @@ class AvaliacaoEquilibrio extends Model
     protected $table = 'avaliacao_equilibrios';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -50,6 +52,8 @@ class AvaliacaoEquilibrio extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'tug_tempo_segundos' => 'decimal:2',

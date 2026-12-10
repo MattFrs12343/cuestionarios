@@ -206,6 +206,28 @@ return [
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Borradores de progreso
+    |--------------------------------------------------------------------------
+    |
+    | Guardan el estado parcial de cada formulario por usuario y equipo para
+    | que nadie pierda lo que llevaba escrito si recarga, cierra la pestaña o
+    | el móvil descarta la página. No se guardan fotos: solo texto/booleanos.
+    |
+    | - enabled: permite apagar la sincronización con el servidor sin tocar
+    |   código (el respaldo local en localStorage sigue funcionando).
+    | - retention_days: los borradores sin actividad se borran con
+    |   `php artisan drafts:prune` (programado a diario).
+    | - max_payload_kb: tope del JSON del formulario para evitar abusos.
+    |
+    */
+    'drafts' => [
+        'enabled' => (bool) env('QUESTIONNAIRE_DRAFTS_ENABLED', true),
+        'retention_days' => (int) env('QUESTIONNAIRE_DRAFTS_RETENTION_DAYS', 30),
+        'max_payload_kb' => (int) env('QUESTIONNAIRE_DRAFTS_MAX_PAYLOAD_KB', 1024),
+    ],
+
     /**
      * Slugs retirados -> clave actual de "types".
      *

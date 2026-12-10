@@ -86,7 +86,7 @@ class DinamometriaMmiiController extends Controller
 
         return Inertia::render('Questionnaires/DinamometriaMmii/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -197,9 +197,11 @@ class DinamometriaMmiiController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
 
@@ -211,7 +213,7 @@ class DinamometriaMmiiController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $model = DinamometriaMmii::create($validated);
+        $model = DinamometriaMmii::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -255,11 +257,13 @@ class DinamometriaMmiiController extends Controller
 
     public function update(Request $request, DinamometriaMmii $dinamometriaMmii)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($dinamometriaMmii);
 
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['updated_by'] = auth()->id();
 
         if ($request->hasFile('pedido_medico')) {
@@ -275,7 +279,7 @@ class DinamometriaMmiiController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $dinamometriaMmii->update($validated);
+        $dinamometriaMmii->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($dinamometriaMmii, $request);
 

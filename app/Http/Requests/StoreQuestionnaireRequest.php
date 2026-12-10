@@ -24,7 +24,7 @@ class StoreQuestionnaireRequest extends FormRequest
 
     public function rules(): array
     {
-        return [
+        return \App\Support\PriorityCompletion::rules($this, [
             'clinica' => ['required', 'string', 'max:255'],
             'data_exame' => ['required', 'date'],
             'nome_completo' => ['required', 'string', 'max:255'],
@@ -81,7 +81,7 @@ class StoreQuestionnaireRequest extends FormRequest
             'assinatura_paciente' => ['nullable', 'file', 'image', 'max:5120'],
             'assinatura_paciente_remove' => ['nullable', 'boolean'],
             'pedido_medico' => ['nullable', 'image', 'mimes:png,jpg,jpeg,webp', 'max:5120'],
-        ];
+        ]);
     }
 
     public function messages(): array

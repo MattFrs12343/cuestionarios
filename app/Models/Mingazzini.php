@@ -17,6 +17,8 @@ class Mingazzini extends Model
     protected $table = 'mingazzinis';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -58,6 +60,8 @@ class Mingazzini extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'mmii_sustenta_posicao' => 'boolean',

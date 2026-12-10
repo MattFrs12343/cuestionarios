@@ -1,3 +1,4 @@
+import IncompleteExport from '@/Components/Questionnaires/IncompleteExport';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import html2canvas from 'html2canvas';
@@ -15,7 +16,7 @@ export async function exportQuestionnaireToJPG(questionnaire, type, fileNamePref
 
     try {
         flushSync(() => root.render(
-            <QuestionnaireExportView questionnaire={questionnaire} type={type} hiddenFields={hiddenFields} assinaturaPacienteUrl={assinaturaPacienteUrl} />
+            questionnaire.incomplete ? <IncompleteExport questionnaire={questionnaire} /> : <QuestionnaireExportView questionnaire={questionnaire} type={type} hiddenFields={hiddenFields} assinaturaPacienteUrl={assinaturaPacienteUrl} />
         ));
         const page = tempContainer.firstElementChild;
         const ignoreElement = (element) =>

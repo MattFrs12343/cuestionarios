@@ -17,6 +17,8 @@ class Potencial extends Model
     protected $table = 'potenciais';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         // Datos básicos
         'nome',
         'data_nascimento',
@@ -98,6 +100,8 @@ class Potencial extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_exame' => 'date:Y-m-d',
         'data_nascimento' => 'date:Y-m-d',
         'hiperativo' => 'boolean',

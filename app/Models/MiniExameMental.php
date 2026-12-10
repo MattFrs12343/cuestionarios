@@ -17,6 +17,8 @@ class MiniExameMental extends Model
     protected $table = 'mini_exames_mentais';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -44,6 +46,8 @@ class MiniExameMental extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
     ];

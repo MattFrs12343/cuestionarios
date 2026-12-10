@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -83,7 +84,11 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         return today.toISOString().split('T')[0];
     };
 
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: questionnaire?.incomplete ? true : null,
+        priority_complete: Boolean(questionnaire?.priority && !questionnaire?.incomplete),
         // Laravel no puede parsear multipart/form-data en PUT: al enviar
         // fotos se hace un POST real con este campo para que el método
         // efectivo siga siendo PUT (ver handleSubmit).
@@ -136,6 +141,7 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
     const draft = useDraftAutosave({
         key: { type: 'electroneuromiografia-facial', mode: 'edit', id: questionnaire?.id },
         data,
+        setData,
         enabled: !processing,
     });
 
@@ -286,8 +292,9 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
                         </div>
 
                         <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
-                            <DraftRestoreBanner draft={draft} onRestore={(r)=>{ Object.keys(r).forEach(k=>{ const dv=r[k]; if(dv===undefined) return; const dvEmpty=dv===''||dv===null||(Array.isArray(dv)&&dv.length===0); const cur=data[k]; const curEmpty=cur===''||cur===null||cur===undefined||(Array.isArray(cur)&&cur.length===0); if(dvEmpty&&!curEmpty) return; setData(k,dv); }); }} />
-                <form onSubmit={handleSubmit} encType="multipart/form-data">
+                            <DraftRestoreBanner draft={draft} />
+                <form noValidate={Boolean(data.priority ?? questionnaire?.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                    <PriorityField checked={data.priority ?? questionnaire?.priority} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData(previous => ({ ...previous, priority: true, priority_complete: value }))} error={errors.expected_team_id || errors.priority} />
                                 {/* Dados básicos */}
                                 <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">

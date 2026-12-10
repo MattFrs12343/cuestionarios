@@ -239,6 +239,12 @@ class User extends Authenticatable
             return $this->teamPlanGrants($moduleName, $team);
         }
 
+        // Individual assignments are global. They cannot enable a module
+        // outside the active team's plan for a user with multiple teams.
+        if ($this->teams->count() > 1 && ! $this->teamPlanGrants($moduleName, $team)) {
+            return false;
+        }
+
         // Un técnico puede tener fila individual para este módulo: entonces
         // manda su fila. Sin fila, decide el plan de su equipo.
         if ($this->hasRole('tecnico')) {
@@ -399,6 +405,10 @@ class User extends Authenticatable
         }
 
         $catalog = array_keys(config('questionnaires.types'));
+        $multipleTeams = $this->teams->count() > 1;
+        if ($multipleTeams) {
+            $catalog = array_intersect($catalog, $this->teamPlanModules($team));
+        }
 
         if ($this->hasRole('tecnico')) {
             $team ??= $this->teams->first();
@@ -425,7 +435,7 @@ class User extends Authenticatable
                 ->all();
         }
 
-        return $this->assignedModuleNames();
+        return array_values(array_intersect($catalog, $this->assignedModuleNames()));
     }
 
     /**

@@ -33,7 +33,7 @@ class MingazziniController extends Controller
 
         return Inertia::render('Questionnaires/Mingazzini/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -127,8 +127,7 @@ class MingazziniController extends Controller
     private function normalizeAnswers(array $validated): array
     {
         foreach (['mmii', 'mmss'] as $group) {
-            $anchor = $group.'_sustenta_posicao';
-            if (($validated[$anchor] ?? null) !== null) {
+            if (array_filter($validated, fn ($value, $field) => str_starts_with($field, $group.'_') && $value !== null && $value !== [], ARRAY_FILTER_USE_BOTH) !== []) {
                 continue;
             }
             foreach (array_keys($this->rules()) as $field) {
@@ -138,20 +137,20 @@ class MingazziniController extends Controller
             }
         }
 
-        $validated['mmii_queda_lados'] = $validated['mmii_queda'] ? ($validated['mmii_queda_lados'] ?? []) : [];
-        $validated['mmii_tremor_lados'] = $validated['mmii_tremor'] ? ($validated['mmii_tremor_lados'] ?? []) : [];
-        $validated['mmii_assimetria_lado'] = $validated['mmii_assimetria'] ? ($validated['mmii_assimetria_lado'] ?? null) : null;
-        $validated['mmii_interrupcao_lados'] = $validated['mmii_interrupcao'] ? ($validated['mmii_interrupcao_lados'] ?? []) : [];
-        $validated['mmii_tempo_direito_segundos'] = $validated['mmii_interrupcao'] ? ($validated['mmii_tempo_direito_segundos'] ?? null) : null;
-        $validated['mmii_tempo_esquerdo_segundos'] = $validated['mmii_interrupcao'] ? ($validated['mmii_tempo_esquerdo_segundos'] ?? null) : null;
-        $validated['mmii_alteracoes'] = $validated['mmii_alteracoes'] ?? [];
-        if (in_array('sem_alteracoes', $validated['mmii_alteracoes'], true) && (count($validated['mmii_alteracoes']) > 1 || ! $validated['mmii_sustenta_posicao'] || $validated['mmii_queda'] || $validated['mmii_tremor'] || $validated['mmii_assimetria'] || $validated['mmii_interrupcao'])) {
+        $validated['mmii_queda_lados'] = ($validated['mmii_queda'] ?? null) ? ($validated['mmii_queda_lados'] ?? []) : [];
+        $validated['mmii_tremor_lados'] = ($validated['mmii_tremor'] ?? null) ? ($validated['mmii_tremor_lados'] ?? []) : [];
+        $validated['mmii_assimetria_lado'] = ($validated['mmii_assimetria'] ?? null) ? ($validated['mmii_assimetria_lado'] ?? null) : null;
+        $validated['mmii_interrupcao_lados'] = ($validated['mmii_interrupcao'] ?? null) ? ($validated['mmii_interrupcao_lados'] ?? []) : [];
+        $validated['mmii_tempo_direito_segundos'] = ($validated['mmii_interrupcao'] ?? null) ? ($validated['mmii_tempo_direito_segundos'] ?? null) : null;
+        $validated['mmii_tempo_esquerdo_segundos'] = ($validated['mmii_interrupcao'] ?? null) ? ($validated['mmii_tempo_esquerdo_segundos'] ?? null) : null;
+        $validated['mmii_alteracoes'] = ($validated['mmii_alteracoes'] ?? null) ?? [];
+        if (in_array('sem_alteracoes', $validated['mmii_alteracoes'], true) && (count($validated['mmii_alteracoes']) > 1 || ! ($validated['mmii_sustenta_posicao'] ?? null) || ($validated['mmii_queda'] ?? null) || ($validated['mmii_tremor'] ?? null) || ($validated['mmii_assimetria'] ?? null) || $validated['mmii_interrupcao'])) {
             throw ValidationException::withMessages(['mmii_alteracoes' => 'A opção sem alterações não pode ser combinada com outras alterações.']);
         }
-        $validated['mmss_queda_lados'] = $validated['mmss_queda_pronacao'] ? ($validated['mmss_queda_lados'] ?? []) : [];
-        $validated['mmss_tremor_lados'] = $validated['mmss_tremor'] ? ($validated['mmss_tremor_lados'] ?? []) : [];
-        $validated['mmss_assimetria_lado'] = $validated['mmss_assimetria'] ? ($validated['mmss_assimetria_lado'] ?? null) : null;
-        $validated['observacoes'] = $validated['mmss_desconforto'] ? ($validated['observacoes'] ?? null) : null;
+        $validated['mmss_queda_lados'] = ($validated['mmss_queda_pronacao'] ?? null) ? ($validated['mmss_queda_lados'] ?? []) : [];
+        $validated['mmss_tremor_lados'] = ($validated['mmss_tremor'] ?? null) ? ($validated['mmss_tremor_lados'] ?? []) : [];
+        $validated['mmss_assimetria_lado'] = ($validated['mmss_assimetria'] ?? null) ? ($validated['mmss_assimetria_lado'] ?? null) : null;
+        $validated['observacoes'] = ($validated['mmss_desconforto'] ?? null) ? ($validated['observacoes'] ?? null) : null;
         unset($validated['anexos']);
 
         return $validated;
@@ -159,10 +158,20 @@ class MingazziniController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
-        $this->assertGroupCompleteness($validated);
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
+        if ($request->boolean('priority') && ! $request->boolean('priority_complete')) {
+            try {
+                $this->assertGroupCompleteness($validated);
+            } catch (ValidationException) {
+                $request->attributes->set('questionnaire_incomplete', true);
+            }
+        } else {
+            $this->assertGroupCompleteness($validated);
+        }
         $validated = $this->normalizeAnswers($validated);
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
@@ -173,7 +182,7 @@ class MingazziniController extends Controller
 
         $this->applySignatureFields(null, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $model = Mingazzini::create($validated);
+        $model = Mingazzini::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -215,12 +224,22 @@ class MingazziniController extends Controller
 
     public function update(Request $request, Mingazzini $mingazzini)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($mingazzini);
 
         BoolCoerce::apply($request);
 
-        $validated = $request->validate(array_merge($this->rules(), $this->attachmentRules()));
-        $this->assertGroupCompleteness($validated);
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, array_merge($this->rules(), $this->attachmentRules())));
+        if ($request->boolean('priority') && ! $request->boolean('priority_complete')) {
+            try {
+                $this->assertGroupCompleteness($validated);
+            } catch (ValidationException) {
+                $request->attributes->set('questionnaire_incomplete', true);
+            }
+        } else {
+            $this->assertGroupCompleteness($validated);
+        }
         $validated = $this->normalizeAnswers($validated);
         $validated['updated_by'] = auth()->id();
 
@@ -235,7 +254,7 @@ class MingazziniController extends Controller
 
         $this->applySignatureFields($mingazzini, $request, self::SIGNATURE_FIELDS, $validated);
 
-        $mingazzini->update($validated);
+        $mingazzini->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($mingazzini, $request);
 

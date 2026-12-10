@@ -17,6 +17,8 @@ class Estesiometria extends Model
     protected $table = 'estesiometrias';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'clinica',
         'data_exame',
         'nome_completo',
@@ -48,6 +50,8 @@ class Estesiometria extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'dormencia_formigamento' => 'boolean',

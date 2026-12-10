@@ -17,6 +17,8 @@ class FingerTapping extends Model
     protected $table = 'finger_tappings';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -47,6 +49,8 @@ class FingerTapping extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'movimentos_rapidos' => 'boolean',

@@ -33,7 +33,7 @@ class AvaliacaoEquilibrioController extends Controller
 
         return Inertia::render('Questionnaires/AvaliacaoEquilibrio/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -85,7 +85,9 @@ class AvaliacaoEquilibrioController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate($this->rules());
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
 
@@ -97,7 +99,7 @@ class AvaliacaoEquilibrioController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $model = AvaliacaoEquilibrio::create($validated);
+        $model = AvaliacaoEquilibrio::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -138,9 +140,11 @@ class AvaliacaoEquilibrioController extends Controller
 
     public function update(Request $request, AvaliacaoEquilibrio $equilibrio)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($equilibrio);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['updated_by'] = auth()->id();
 
         if ($request->hasFile('pedido_medico')) {
@@ -156,7 +160,7 @@ class AvaliacaoEquilibrioController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $equilibrio->update($validated);
+        $equilibrio->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($equilibrio, $request);
 

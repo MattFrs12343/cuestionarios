@@ -1,3 +1,4 @@
+import { QuestionnairePriorityIndicator } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import AnexosUploader from '@/Components/AnexosUploader';
@@ -39,6 +40,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
             }
         >
             <Head title="Visualizar Questionário - Mini Exame do Estado Mental" />
+        <QuestionnairePriorityIndicator />
 
             <div className="py-4 sm:py-8">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">

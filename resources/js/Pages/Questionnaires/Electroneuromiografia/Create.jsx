@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -8,6 +9,8 @@ import BirthDateSelectInput from '@/Components/BirthDateSelectInput';
 import { compressImage, formatFileSize, getCompressionRatio } from '@/Utils/imageCompression';
 import { upperAll } from '@/Utils/uppercase';
 
+import useDraftAutosave from '@/Hooks/useDraftAutosave';
+import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 export default function Create({ auth, tiposExameOptions, areasColuna, momentoExameOptions }) {
     // Obter data atual no formato YYYY-MM-DD
     const getCurrentDate = () => {
@@ -15,7 +18,11 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
         return today.toISOString().split('T')[0];
     };
 
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: null,
+        priority_complete: false,
         // Datos básicos
         nome: '',
         data_nascimento: '',
@@ -122,6 +129,13 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
         anexos: [],
     });
 
+    const draft = useDraftAutosave({
+        key: { type: 'electroneuromiografia', mode: 'create' },
+        data,
+        setData,
+        enabled: !processing,
+    });
+
     transform(upperAll);
 
     const [idade, setIdade] = useState(null);
@@ -166,7 +180,7 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        post(route('questionnaires.electroneuromiografia.store'));
+        post(route('questionnaires.electroneuromiografia.store'), { onSuccess: () => draft.clear() });
     };
 
     const handleBooleanChange = useCallback((field, value) => {
@@ -333,7 +347,9 @@ export default function Create({ auth, tiposExameOptions, areasColuna, momentoEx
                         </div>
 
                         <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
-                            <form onSubmit={handleSubmit} encType="multipart/form-data">
+                            <DraftRestoreBanner draft={draft} />
+                            <form noValidate={Boolean(data.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                                <PriorityField checked={data.priority ?? false} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData('priority_complete', value)} error={errors.expected_team_id || errors.priority} />
                                 {/* Dados básicos */}
                                 <div className="mb-8 bg-gradient-to-r from-cyan-50 to-blue-50 dark:from-cyan-900/10 dark:to-blue-900/10 rounded-xl p-4 sm:p-6 border-l-4 border-cyan-500 dark:border-cyan-400">
                                     <h3 className="text-lg sm:text-xl mb-4 text-gray-900 dark:text-zinc-100 flex items-center font-semibold">

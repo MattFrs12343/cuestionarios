@@ -15,6 +15,8 @@ class Questionnaire extends Model
     use HasFactory, HasAttachments, UppercasesTextAttributes;
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'clinica',
         'data_exame',
         'nome_completo',
@@ -57,6 +59,8 @@ class Questionnaire extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_exame' => 'date',
         'data_nascimento' => 'date',
         'teve_covid' => 'boolean',

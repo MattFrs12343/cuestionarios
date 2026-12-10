@@ -17,6 +17,8 @@ class Dinamometro extends Model
     protected $table = 'dinamometros';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'clinica',
         'data_exame',
         'nome_completo',
@@ -87,6 +89,8 @@ class Dinamometro extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'contextos_clinicos' => 'array',

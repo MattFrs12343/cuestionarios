@@ -40,7 +40,7 @@ class PotencialController extends Controller
         return Inertia::render('Questionnaires/Potencial/Index', [
             'questionnaires' => $questionnaires,
             'fieldVisibility' => QuestionnaireFields::forInertia($team, self::SLUG),
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -63,6 +63,8 @@ class PotencialController extends Controller
 
     public function store(StorePotencialRequest $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $team = $this->currentTeam($request);
 
         // Descarta los campos que este equipo no debe ver, antes de guardar.
@@ -80,7 +82,7 @@ class PotencialController extends Controller
         
         $request->validate($this->attachmentRules());
 
-        $questionnaire = Potencial::create($data);
+        $questionnaire = Potencial::create($this->withPriority($request, $data));
 
         $this->storeAttachments($questionnaire, $request);
 
@@ -127,6 +129,8 @@ class PotencialController extends Controller
 
     public function update(UpdatePotencialRequest $request, Potencial $potencial)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($potencial);
 
         // Se filtra contra el equipo del registro, no el actual: es el que
@@ -151,7 +155,7 @@ class PotencialController extends Controller
         
         $request->validate($this->attachmentRules());
 
-        $potencial->update($data);
+        $potencial->update($this->withPriority($request, $data));
 
         $this->storeAttachments($potencial, $request);
 

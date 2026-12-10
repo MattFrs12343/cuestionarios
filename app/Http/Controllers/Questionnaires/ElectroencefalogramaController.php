@@ -70,7 +70,7 @@ class ElectroencefalogramaController extends Controller
 
         return Inertia::render('Questionnaires/Electroencefalograma/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -95,6 +95,8 @@ class ElectroencefalogramaController extends Controller
 
     public function store(StoreQuestionnaireRequest $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $data = $request->validated();
         $data['team_id'] = $this->currentTeam($request)->id;
         $data['created_by'] = auth()->id();
@@ -111,7 +113,7 @@ class ElectroencefalogramaController extends Controller
 
         try {
             $questionnaire = DB::transaction(function () use ($data, $request) {
-                $questionnaire = Questionnaire::create($data);
+                $questionnaire = Questionnaire::create($this->withPriority($request, $data));
                 $this->storeAttachments($questionnaire, $request);
 
                 return $questionnaire;
@@ -174,6 +176,8 @@ class ElectroencefalogramaController extends Controller
 
     public function update(UpdateQuestionnaireRequest $request, Questionnaire $questionnaire)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($questionnaire);
 
         $data = $request->validated();
@@ -198,7 +202,7 @@ class ElectroencefalogramaController extends Controller
 
         try {
             DB::transaction(function () use ($data, $questionnaire, $request) {
-                $questionnaire->update($data);
+                $questionnaire->update($this->withPriority($request, $data));
                 $this->storeAttachments($questionnaire, $request);
             });
         } catch (Throwable $e) {

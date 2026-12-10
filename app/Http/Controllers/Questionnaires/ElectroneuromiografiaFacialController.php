@@ -38,7 +38,7 @@ class ElectroneuromiografiaFacialController extends Controller
         return Inertia::render('Questionnaires/ElectroneuromiografiaFacial/Index', [
             'questionnaires' => $questionnaires,
             'fieldVisibility' => QuestionnaireFields::forInertia($team, self::SLUG),
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -60,11 +60,13 @@ class ElectroneuromiografiaFacialController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $team = $this->currentTeam($request);
 
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate([
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, [
             'nome' => 'required|string|max:255',
             'data_nascimento' => 'required|date',
             'idade' => 'nullable|integer',
@@ -103,7 +105,7 @@ class ElectroneuromiografiaFacialController extends Controller
             'medicamentos' => 'nullable|string',
             'observacoes' => 'nullable|string',
             'pedido_medico' => 'nullable|file|image|max:10240',
-        ] + $this->signatureRules(self::SIGNATURE_FIELDS));
+        ] + $this->signatureRules(self::SIGNATURE_FIELDS)));
 
         // Descarta los campos que este equipo no debe ver, antes de guardar.
         $validated = QuestionnaireFields::onlyVisible($team, self::SLUG, $validated);
@@ -135,7 +137,7 @@ class ElectroneuromiografiaFacialController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $model = ElectroneuromiografiaFacial::create($validated);
+        $model = ElectroneuromiografiaFacial::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -182,11 +184,13 @@ class ElectroneuromiografiaFacialController extends Controller
 
     public function update(Request $request, ElectroneuromiografiaFacial $electroneuromiografiaFacial)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($electroneuromiografiaFacial);
 
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate([
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, [
             'nome' => 'required|string|max:255',
             'data_nascimento' => 'required|date',
             'idade' => 'nullable|integer',
@@ -225,7 +229,7 @@ class ElectroneuromiografiaFacialController extends Controller
             'medicamentos' => 'nullable|string',
             'observacoes' => 'nullable|string',
             'pedido_medico' => 'nullable|file|image|max:10240',
-        ] + $this->signatureRules(self::SIGNATURE_FIELDS));
+        ] + $this->signatureRules(self::SIGNATURE_FIELDS)));
 
         // Se filtra contra el equipo del registro, no el actual: es el que
         // determina qué campos puede tener guardados este cuestionario.
@@ -266,7 +270,7 @@ class ElectroneuromiografiaFacialController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $electroneuromiografiaFacial->update($validated);
+        $electroneuromiografiaFacial->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($electroneuromiografiaFacial, $request);
 

@@ -35,17 +35,7 @@ class QuestionnaireSignatureController extends Controller
         $value = $model->{$field};
         abort_unless($value, 404);
 
-        $user = auth()->user();
-
-        if (! $user->isSuperAdmin()) {
-            $hasTeamAccess = $user->isCollaborator()
-                ? ((int) $user->collaborator_team_id === (int) ($model->team_id ?? 0))
-                : $user->teams->contains('id', $model->team_id ?? null);
-
-            if (! $hasTeamAccess) {
-                abort(403, 'Você não tem permissão para acessar este arquivo.');
-            }
-        }
+        \App\Support\QuestionnaireTeamScope::authorize(request(), $model->team_id);
 
         if (str_starts_with($value, 'data:')) {
             $prefix = 'data:image/png;base64,';
@@ -55,14 +45,14 @@ class QuestionnaireSignatureController extends Controller
 
             return response($image, 200, [
                 'Content-Type' => 'image/png',
-                'Cache-Control' => 'private, max-age=3600',
+                'Cache-Control' => 'private, no-store',
             ]);
         }
 
         abort_unless(Storage::disk('private')->exists($value), 404);
 
         return Storage::disk('private')->response($value, null, [
-            'Cache-Control' => 'private, max-age=3600',
+            'Cache-Control' => 'private, no-store',
         ]);
     }
 }

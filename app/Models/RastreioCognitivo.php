@@ -17,6 +17,8 @@ class RastreioCognitivo extends Model
     protected $table = 'rastreio_cognitivos';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome_completo',
         'rg_ou_cpf',
         'data_nascimento',
@@ -47,6 +49,8 @@ class RastreioCognitivo extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'ajuste_escolaridade' => 'boolean',

@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, useForm, Link } from '@inertiajs/react';
@@ -9,6 +10,8 @@ import BirthDateSelectInput from '@/Components/BirthDateSelectInput';
 import { compressImage, formatFileSize, getCompressionRatio } from '@/Utils/imageCompression';
 import { upperAll } from '@/Utils/uppercase';
 
+import useDraftAutosave from '@/Hooks/useDraftAutosave';
+import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaPacienteUrl, tiposExameOptions, areasColuna, momentoExameOptions }) {
     // Función para formatar datas no formato YYYY-MM-DD
     const formatDateForInput = (date) => {
@@ -17,7 +20,11 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         return d.toISOString().split('T')[0];
     };
 
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: questionnaire?.incomplete ? true : null,
+        priority_complete: Boolean(questionnaire?.priority && !questionnaire?.incomplete),
         // Laravel no puede parsear multipart/form-data en PUT: al enviar
         // fotos se hace un POST real con este campo para que el método
         // efectivo siga siendo PUT (ver handleSubmit).
@@ -129,6 +136,14 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         anexos: [],
     });
 
+    const draft = useDraftAutosave({
+        key: { type: 'electroneuromiografia', mode: 'edit', id: questionnaire.id },
+        data,
+        setData,
+        version: questionnaire.updated_at || null,
+        enabled: !processing,
+    });
+
     transform(upperAll);
 
     const [idade, setIdade] = useState(null);
@@ -177,6 +192,7 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
         
         // Use POST with method spoofing so PHP parses files and all form fields.
         post(route('questionnaires.electroneuromiografia.update', questionnaire.id), {
+            onSuccess: () => draft.clear(),
             forceFormData: true,
             preserveScroll: true,
         });
@@ -361,7 +377,10 @@ export default function Edit({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
 
                         <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
 
-                            <form onSubmit={handleSubmit} encType="multipart/form-data">
+                            <DraftRestoreBanner draft={draft} />
+
+                            <form noValidate={Boolean(data.priority ?? questionnaire?.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                                <PriorityField checked={data.priority ?? questionnaire?.priority} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData(previous => ({ ...previous, priority: true, priority_complete: value }))} error={errors.expected_team_id || errors.priority} />
                                 {/* Dados básicos */}
                                 <div className="mb-8">
                                     <h3 className="mb-4 text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">Dados Básicos</h3>

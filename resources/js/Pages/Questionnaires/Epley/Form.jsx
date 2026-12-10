@@ -37,7 +37,7 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, sect
     });
     const draft = useDraftAutosave({
         key: { type: 'epley', mode: editing ? 'edit' : 'create', id: q.id },
-        data, version: q.updated_at || null, enabled: !processing,
+        data, setData, version: q.updated_at || null, enabled: !processing,
     });
     const submit = e => {
         e.preventDefault();
@@ -62,7 +62,7 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, sect
         <div className="mx-auto max-w-4xl py-4 sm:px-6 sm:py-8">
             <Link href={route('questionnaires.epley.index')} className={QA.neutral + ' mb-5'}>Voltar aos questionários</Link>
             <nav aria-label="Seções do questionário" className="mb-5 flex flex-wrap gap-2">{sections.map(section => <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 text-sm text-gray-800 hover:bg-gray-100 dark:text-zinc-100 dark:hover:bg-zinc-700">{section.label}</a>)}</nav>
-            <DraftRestoreBanner draft={draft} onRestore={restored => setData(previous => ({ ...previous, ...restored, pedido_medico: null, anexos: [] }))} />
+            <DraftRestoreBanner draft={draft} />
             <form onSubmit={submit} encType="multipart/form-data" className="rounded-xl bg-white px-5 pb-6 text-gray-900 shadow-sm sm:px-8 dark:bg-zinc-700 dark:text-zinc-100">
                 <div className={QT.epley.header + " -mx-5 rounded-t-xl px-5 py-5 sm:-mx-8 sm:px-8"}><h1 className="text-2xl font-bold">Manobra de Epley</h1><p className="mt-2 text-sm">Avaliação vestibular e registro da resposta à manobra. Campos com * são obrigatórios.</p></div>
                 {Object.keys(errors).length > 0 && <div role="alert" className="mt-5 rounded-md border border-red-300 p-4 text-red-800 dark:text-red-200">Revise os campos indicados antes de salvar.<ul className="mt-2 list-disc pl-5">{[...new Set(Object.values(errors))].map(message => <li key={message}>{message}</li>)}</ul></div>}

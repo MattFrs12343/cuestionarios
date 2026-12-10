@@ -17,6 +17,8 @@ class ElectroneuromiografiaFacial extends Model
     protected $table = 'electroneuromiografia_facial';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'nome',
         'data_nascimento',
         'idade',
@@ -62,6 +64,8 @@ class ElectroneuromiografiaFacial extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'peso' => 'decimal:2',

@@ -35,7 +35,7 @@ class DinamometroController extends Controller
 
         return Inertia::render('Questionnaires/Dinamometro/Index', [
             'questionnaires' => $questionnaires,
-            'filters' => array_filter($request->only(['search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
+            'filters' => array_filter($request->only(['priority', 'search', 'date_from', 'date_to', 'clinica', 'sort', 'direction']), function ($value) {
                 return $value !== null && $value !== '';
             }),
             'can' => [
@@ -133,9 +133,11 @@ class DinamometroController extends Controller
 
     public function store(Request $request)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['team_id'] = $this->currentTeam($request)->id;
         $validated['created_by'] = auth()->id();
 
@@ -147,7 +149,7 @@ class DinamometroController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $model = Dinamometro::create($validated);
+        $model = Dinamometro::create($this->withPriority($request, $validated));
 
         $this->storeAttachments($model, $request);
 
@@ -185,11 +187,13 @@ class DinamometroController extends Controller
 
     public function update(Request $request, Dinamometro $dinamometro)
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        $request->validate(['priority' => ['nullable', 'boolean']]);
         $this->authorizeTeamAccess($dinamometro);
 
         \App\Support\BoolCoerce::apply($request);
 
-        $validated = $request->validate($this->rules());
+        $validated = $request->validate(\App\Support\PriorityCompletion::rules($request, $this->rules()));
         $validated['updated_by'] = auth()->id();
 
         if ($request->hasFile('pedido_medico')) {
@@ -205,7 +209,7 @@ class DinamometroController extends Controller
 
         $request->validate($this->attachmentRules());
 
-        $dinamometro->update($validated);
+        $dinamometro->update($this->withPriority($request, $validated));
 
         $this->storeAttachments($dinamometro, $request);
 

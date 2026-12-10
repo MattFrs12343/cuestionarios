@@ -15,6 +15,42 @@ if (typeof window !== 'undefined') {
     document.documentElement.classList.add(theme);
 }
 
+function protectTeamHistory(element, props) {
+    const userId = props.auth?.user?.id;
+    const teamId = props.currentTeam?.id;
+    if (!userId || !teamId) return;
+
+    // Inertia stores page props in history, independently of HTTP cache headers.
+    const storageKey = `questionnaire-team:${userId}`;
+    const activeTeam = String(teamId);
+    const clinicalPath = () => /^\/(questionnaires|historial|search)(?:\/|$)/.test(window.location.pathname);
+    const refresh = () => {
+        if (!clinicalPath()) return;
+        window.history.scrollRestoration = 'manual';
+        window.location.reload();
+    };
+
+    window.addEventListener('popstate', (event) => {
+        if (!clinicalPath()) return;
+        event.stopImmediatePropagation();
+        refresh();
+    }, true);
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) refresh();
+    });
+    window.addEventListener('storage', (event) => {
+        if (event.key === storageKey && event.newValue && event.newValue !== activeTeam && clinicalPath()) {
+            element.hidden = true;
+            refresh();
+        }
+    });
+    try {
+        window.localStorage.setItem(storageKey, activeTeam);
+    } catch {
+        // History revalidation still applies when browser storage is unavailable.
+    }
+}
+
 createInertiaApp({
     title: (title) => title,
     resolve: (name) =>
@@ -23,6 +59,7 @@ createInertiaApp({
             import.meta.glob('./Pages/**/*.jsx'),
         ),
     setup({ el, App, props }) {
+        protectTeamHistory(el, props.initialPage.props);
         const root = createRoot(el);
 
         root.render(<App {...props} />);

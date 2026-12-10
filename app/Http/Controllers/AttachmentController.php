@@ -117,17 +117,6 @@ class AttachmentController extends Controller
      */
     private function authorizeAccess($owner): void
     {
-        $user = auth()->user();
-        $teamId = $owner->team_id ?? null;
-
-        if (! $user->isSuperAdmin()) {
-            $hasTeamAccess = $user->isCollaborator()
-                ? ((int) $user->collaborator_team_id === (int) ($teamId ?? 0))
-                : $user->teams->contains('id', $teamId);
-
-            if (! $hasTeamAccess) {
-                abort(403, 'Você não tem permissão para gerenciar os anexos deste questionário.');
-            }
-        }
+        \App\Support\QuestionnaireTeamScope::authorize(request(), $owner->team_id);
     }
 }

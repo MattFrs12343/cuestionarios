@@ -17,6 +17,8 @@ class TdahAdulto extends Model
     protected $table = 'tdah_adultos';
 
     protected $fillable = [
+        'priority',
+        'incomplete',
         'clinica',
         'data_exame',
         'nome_completo',
@@ -40,6 +42,8 @@ class TdahAdulto extends Model
     ];
 
     protected $casts = [
+        'priority' => 'boolean',
+        'incomplete' => 'boolean',
         'data_nascimento' => 'date',
         'data_exame' => 'date',
         'parte_a_respostas' => 'array',

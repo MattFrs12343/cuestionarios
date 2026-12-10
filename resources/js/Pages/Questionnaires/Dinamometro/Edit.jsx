@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -34,8 +35,14 @@ const Toggle = ({ label, checked, onChange }) => (
     </label>
 );
 
+import useDraftAutosave from '@/Hooks/useDraftAutosave';
+import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: questionnaire?.incomplete ? true : null,
+        priority_complete: Boolean(questionnaire?.priority && !questionnaire?.incomplete),
         // Laravel no puede parsear multipart/form-data en PUT: al enviar
         // fotos se hace un POST real con este campo para que el método
         // efectivo siga siendo PUT (ver handleSubmit).
@@ -117,6 +124,14 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
         anexos: [],
     });
 
+    const draft = useDraftAutosave({
+        key: { type: 'dinamometro', mode: 'edit', id: questionnaire.id },
+        data,
+        setData,
+        version: questionnaire.updated_at || null,
+        enabled: !processing,
+    });
+
     transform(upperAll);
 
     const [idadeCalculada, setIdadeCalculada] = useState(null);
@@ -169,6 +184,7 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         post(route('questionnaires.dinamometro.update', questionnaire.id), {
+            onSuccess: () => draft.clear(),
             forceFormData: true,
             preserveScroll: true,
         });
@@ -220,7 +236,9 @@ export default function Edit({ auth, questionnaire, assinaturaPacienteUrl }) {
                                 </div>
 
                                 <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
-                                    <form onSubmit={handleSubmit} encType="multipart/form-data">
+                                    <DraftRestoreBanner draft={draft} />
+                                    <form noValidate={Boolean(data.priority ?? questionnaire?.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                                        <PriorityField checked={data.priority ?? questionnaire?.priority} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData(previous => ({ ...previous, priority: true, priority_complete: value }))} error={errors.expected_team_id || errors.priority} />
                                         {/* Identificação */}
                                         <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                             <div className="flex items-center mb-5">

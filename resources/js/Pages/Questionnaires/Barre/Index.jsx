@@ -1,3 +1,4 @@
+import { PriorityBadge, PriorityFilter } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
@@ -81,7 +82,7 @@ export default function BarreIndex({
     const [sortDirection, setSortDirection] = useState(() => (filters && typeof filters.direction === 'string') ? filters.direction : 'desc');
 
     const buildParams = () => {
-        const params = {};
+        const params = filters?.priority ? { priority: 1 } : {};
         if (search.trim()) params.search = search.trim();
         if (dateFrom) params.date_from = dateFrom;
         if (dateTo) params.date_to = dateTo;
@@ -172,6 +173,7 @@ export default function BarreIndex({
             }
         >
             <Head title="Manobra de Barré" />
+            <PriorityFilter />
 
             <div className="py-4 sm:py-8">
                 <div className="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
@@ -226,7 +228,7 @@ export default function BarreIndex({
                                             <div className="p-4">
                                                 <div className="flex justify-between items-start mb-3">
                                                     <div className="flex-1">
-                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">{questionnaire.nome_completo}</h3>
+                                                        <h3 className="text-gray-900 dark:text-zinc-100 font-semibold text-lg sm:text-xl">{questionnaire.nome_completo} <PriorityBadge priority={questionnaire.priority} incomplete={questionnaire.incomplete} /></h3>
                                                         <p className="text-sm text-gray-600 dark:text-zinc-400 mt-1">{questionnaire.sexo} - {questionnaire.data_nascimento ? formatDateShort(questionnaire.data_nascimento) : 'Não especificada'}</p>
                                                     </div>
                                                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-100 dark:bg-sky-900 text-sky-800 dark:text-sky-200">
@@ -309,7 +311,7 @@ export default function BarreIndex({
                                                                 </svg>
                                                             </div>
                                                             <div>
-                                                                <div className="text-sm font-semibold text-gray-900 dark:text-zinc-100">{questionnaire.nome_completo}</div>
+                                                                <div className="text-sm font-semibold text-gray-900 dark:text-zinc-100">{questionnaire.nome_completo} <PriorityBadge priority={questionnaire.priority} incomplete={questionnaire.incomplete} /></div>
                                                                 <div className="text-xs text-gray-500 dark:text-zinc-400">{questionnaire.sexo} • {questionnaire.data_nascimento ? formatDateShort(questionnaire.data_nascimento) : 'Não especificada'}</div>
                                                             </div>
                                                         </div>

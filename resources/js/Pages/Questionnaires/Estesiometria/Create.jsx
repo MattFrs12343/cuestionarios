@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -66,10 +67,16 @@ const PRE_EXAM_QUESTIONS = [
     { field: 'medicamentos_sistema_nervoso', label: 'Usa medicamentos que afetam o sistema nervoso? (quimio, anticonvulsivantes, etc.)' },
 ];
 
+import useDraftAutosave from '@/Hooks/useDraftAutosave';
+import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 export default function Create({ auth }) {
     const getCurrentDate = () => new Date().toISOString().split('T')[0];
 
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: null,
+        priority_complete: false,
         clinica: '',
         data_exame: getCurrentDate(),
         nome_completo: '',
@@ -96,6 +103,13 @@ export default function Create({ auth }) {
         assinatura_paciente: null,
         pedido_medico: null,
         anexos: [],
+    });
+
+    const draft = useDraftAutosave({
+        key: { type: 'estesiometria', mode: 'create' },
+        data,
+        setData,
+        enabled: !processing,
     });
 
     transform(upperAll);
@@ -125,7 +139,7 @@ export default function Create({ auth }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        post(route('questionnaires.estesiometria.store'));
+        post(route('questionnaires.estesiometria.store'), { onSuccess: () => draft.clear() });
     };
 
     return (
@@ -165,7 +179,9 @@ export default function Create({ auth }) {
                         </div>
 
                         <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
-                            <form onSubmit={handleSubmit} encType="multipart/form-data">
+                            <DraftRestoreBanner draft={draft} />
+                            <form noValidate={Boolean(data.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                                <PriorityField checked={data.priority ?? false} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData('priority_complete', value)} error={errors.expected_team_id || errors.priority} />
                                 {/* Dados básicos */}
                                 <div className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
                                     <div className="flex items-center mb-4">

@@ -6,6 +6,7 @@ export const dateOnly = value => clean(value).slice(0, 10);
 export function clinicalRecord(row, module) {
     return {
         key: `${module.key}:${row.id}`, id: row.id, moduleKey: module.key,
+        priority: Boolean(row.priority), incomplete: Boolean(row.incomplete),
         slug: module.slug, type: module.label, color: module.color,
         name: clean(row.nome_completo || row.nome) || 'Nome não informado',
         document: clean(row.rg_ou_cpf || row.rg), birthDate: dateOnly(row.data_nascimento),

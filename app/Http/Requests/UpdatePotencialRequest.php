@@ -21,7 +21,7 @@ class UpdatePotencialRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
+        return \App\Support\PriorityCompletion::rules($this, [
             // Datos básicos
             'nome' => 'required|string|max:255',
             'data_nascimento' => 'required|date|before:today',
@@ -96,7 +96,7 @@ class UpdatePotencialRequest extends FormRequest
             'assinatura_paciente' => 'nullable|file|image|max:5120',
             'assinatura_paciente_remove' => 'nullable|boolean',
             'pedido_medico' => 'nullable|file|mimes:jpeg,png,jpg,gif,pdf|max:10240',
-        ];
+        ]);
     }
 
     /**

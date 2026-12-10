@@ -25,13 +25,15 @@ export default function usePatientDirectory() {
                     let currentPage = 1;
                     while (!controller.signal.aborted) {
                         const response = await axios.get(route(`questionnaires.${module.slug}.index`), {
-                            params: { directory: true, page: currentPage, sort: 'created_at', direction: 'desc' },
+                            params: { directory: true, expected_team_id: currentTeam.id, page: currentPage, sort: 'created_at', direction: 'desc' },
                             headers: { 'X-Inertia': 'true', 'X-Inertia-Partial-Component': module.component, 'X-Inertia-Partial-Data': 'questionnaires', ...(page.version ? { 'X-Inertia-Version': page.version } : {}), Accept: 'application/json' },
                             signal: controller.signal,
                         });
                         const pagination = response.data?.props?.questionnaires;
                         if (!Array.isArray(pagination?.data)) throw new Error('Resposta indisponível');
-                        const records = pagination.data.map(row => clinicalRecord(row, module));
+                        const records = pagination.data
+                            .filter(row => String(row.team_id) === String(currentTeam.id))
+                            .map(row => clinicalRecord(row, module));
                         update(previous => ({ ...previous, records: [...previous.records, ...records] }));
                         if (currentPage >= (pagination.last_page || 1)) break;
                         currentPage += 1;

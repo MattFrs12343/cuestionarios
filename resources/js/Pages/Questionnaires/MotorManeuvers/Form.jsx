@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -25,7 +26,11 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
     const fields = definition.groups.flatMap(group => flattenFields(group.fields)).filter(field => field.type !== 'interruption-times');
     const optionalGroups = definition.groups.filter(group => group.optional);
     const q = questionnaire || {};
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: questionnaire?.incomplete ? true : null,
+        priority_complete: Boolean(questionnaire?.priority && !questionnaire?.incomplete),
         nome_completo: q.nome_completo || '', rg_ou_cpf: q.rg_ou_cpf || '',
         data_nascimento: dateValue(q.data_nascimento), sexo: q.sexo || '',
         clinica: q.clinica || '', data_exame: dateValue(q.data_exame) || localToday(),
@@ -36,8 +41,8 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
         assinatura_paciente: null, assinatura_paciente_remove: false, pedido_medico: null, anexos: [],
     });
     const draft = useDraftAutosave({
-        key: { type: definition.key, mode: editing ? 'edit' : 'create', id: q.id },
-        data, version: q.updated_at || null, enabled: !processing,
+        key: { type: definition.slug, legacyType: definition.key, mode: editing ? 'edit' : 'create', id: q.id },
+        data, setData, version: q.updated_at || null, enabled: !processing,
     });
     const submit = e => {
         e.preventDefault();
@@ -60,8 +65,9 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
         <div className="mx-auto max-w-4xl py-4 sm:px-6 sm:py-8">
             <Link href={route(`questionnaires.${definition.slug}.index`)} className={QA.neutral + ' mb-5'}>Voltar aos questionários</Link>
             <nav aria-label="Seções do questionário" className="mb-5 flex flex-wrap gap-2">{sections.map(section => <a key={section.id} href={`#${section.id}`} className="inline-flex min-h-11 items-center rounded-md border border-gray-300 px-3 text-sm text-gray-800 hover:bg-gray-100 dark:text-zinc-100 dark:hover:bg-zinc-700">{section.label}</a>)}</nav>
-            <DraftRestoreBanner draft={draft} onRestore={restored => setData(previous => ({ ...previous, ...restored, pedido_medico: null, anexos: [] }))} />
-            <form onSubmit={submit} encType="multipart/form-data" className="rounded-xl bg-white px-5 pb-6 text-gray-900 shadow-sm sm:px-8 dark:bg-zinc-700 dark:text-zinc-100">
+            <DraftRestoreBanner draft={draft} />
+            <form noValidate={Boolean(data.priority ?? questionnaire?.priority) && !data.priority_complete} onSubmit={submit} encType="multipart/form-data" className="rounded-xl bg-white px-5 pb-6 text-gray-900 shadow-sm sm:px-8 dark:bg-zinc-700 dark:text-zinc-100">
+                <PriorityField checked={data.priority ?? questionnaire?.priority} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData(previous => ({ ...previous, priority: true, priority_complete: value }))} error={errors.expected_team_id || errors.priority} />
                 <div className={QT[definition.key].header + " -mx-5 rounded-t-xl px-5 py-5 sm:-mx-8 sm:px-8"}><h1 className="text-2xl font-bold">{definition.title}</h1><p className="mt-2 text-sm">{definition.description}. Campos com * são obrigatórios.</p></div>
                 {Object.keys(errors).length > 0 && <div role="alert" className="mt-5 rounded-md border border-red-300 p-4 text-red-800 dark:text-red-200">Revise os campos indicados antes de salvar.<ul className="mt-2 list-disc pl-5">{[...new Set(Object.values(errors))].map(message => <li key={message}>{message}</li>)}</ul></div>}
                 <Section id="dados" title="Dados Básicos"><div className="grid gap-5 sm:grid-cols-2">

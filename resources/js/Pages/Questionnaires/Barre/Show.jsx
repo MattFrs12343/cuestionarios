@@ -1,3 +1,4 @@
+import { QuestionnairePriorityIndicator } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link } from '@inertiajs/react';
@@ -20,6 +21,7 @@ export default function Show({ auth, questionnaire: q, pedidoMedicoUrl, assinatu
     };
     return <AuthenticatedLayout user={auth.user} header={<h2 className="text-gray-800 dark:text-zinc-200 text-lg sm:text-xl font-semibold break-words px-4 py-3 sm:px-6">Manobra de Barré</h2>}>
         <Head title={`Manobra de Barré — ${q.nome_completo}`} />
+        <QuestionnairePriorityIndicator />
         <div className="mx-auto max-w-4xl py-4 sm:px-6 sm:py-8">
             <div className="mb-5 flex flex-wrap items-center gap-3">
                 <Link href={route('questionnaires.barre.index')} className={QA.neutral}>Voltar</Link>

@@ -1,3 +1,4 @@
+import IncompleteExport from '@/Components/Questionnaires/IncompleteExport';
 ﻿import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import html2canvas from 'html2canvas';
@@ -14,7 +15,7 @@ export async function exportQuestionnaireToJPG(questionnaire, type, fileNamePref
     document.body.appendChild(container);
     const root = createRoot(container);
     try {
-        flushSync(() => root.render(<Export questionnaire={questionnaire} definition={definition} assinaturaPacienteUrl={assinaturaPacienteUrl} />));
+        flushSync(() => root.render(questionnaire.incomplete ? <IncompleteExport questionnaire={questionnaire} /> : <Export questionnaire={questionnaire} definition={definition} assinaturaPacienteUrl={assinaturaPacienteUrl} />));
         await document.fonts.ready;
         await Promise.all(Array.from(container.querySelectorAll('img')).map(img => img.decode().catch(() => {})));
         const canvas = await html2canvas(container.firstChild, { scale: 2, useCORS: false, allowTaint: false, logging: false, backgroundColor: '#fff', windowWidth: 794 });

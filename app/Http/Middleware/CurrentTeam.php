@@ -32,13 +32,14 @@ class CurrentTeam
             }
             $request->attributes->set('currentTeam', $team);
 
-            return $next($request);
+            return $this->withoutClinicalCache($request, $next($request));
         }
 
         $teamId = $request->session()->get('current_team_id');
         $team = $teamId ? $this->resolveTeam($user, (int) $teamId) : null;
 
         if (! $team) {
+            $request->session()->forget('team_selection_confirmed');
             $team = $user->isSuperAdmin() ? Team::first() : $user->teams->first();
 
             if ($team) {
@@ -48,7 +49,16 @@ class CurrentTeam
 
         $request->attributes->set('currentTeam', $team);
 
-        return $next($request);
+        return $this->withoutClinicalCache($request, $next($request));
+    }
+
+    private function withoutClinicalCache(Request $request, Response $response): Response
+    {
+        if ($request->routeIs('questionnaires.*', 'attachments.*', 'pedidos-medicos.*', 'signatures.*', 'history.*', 'search')) {
+            $response->headers->set('Cache-Control', 'private, no-store');
+        }
+
+        return $response;
     }
 
     private function resolveTeam(User $user, int $teamId): ?Team

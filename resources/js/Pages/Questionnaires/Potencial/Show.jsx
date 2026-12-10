@@ -1,3 +1,4 @@
+import { QuestionnairePriorityIndicator } from '@/Components/Questionnaires/Priority';
 import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -67,6 +68,7 @@ export default function Show({ auth, questionnaire, pedidoMedicoUrl, assinaturaP
             }
         >
             <Head title={`Questionário - ${questionnaire.nome}`} />
+        <QuestionnairePriorityIndicator />
 
             <div className="py-4 sm:py-8">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">

@@ -65,6 +65,18 @@ Route::middleware('auth')->group(function () {
         ]);
     })->name('questionnaires.index');
     
+    // Borradores de progreso (por usuario y equipo). No guardan archivos.
+    Route::middleware(\App\Http\Middleware\EnsureQuestionnaireDraftsAvailable::class)->group(function () {
+        Route::get('questionnaires/drafts', [\App\Http\Controllers\QuestionnaireDraftController::class, 'index'])
+            ->name('questionnaires.drafts.index');
+        Route::post('questionnaires/drafts', [\App\Http\Controllers\QuestionnaireDraftController::class, 'store'])
+            ->name('questionnaires.drafts.store');
+        Route::get('questionnaires/drafts/{draft}', [\App\Http\Controllers\QuestionnaireDraftController::class, 'show'])
+            ->name('questionnaires.drafts.show');
+        Route::delete('questionnaires/drafts/{draft}', [\App\Http\Controllers\QuestionnaireDraftController::class, 'destroy'])
+            ->name('questionnaires.drafts.destroy');
+    });
+
     Route::prefix('questionnaires/barre')->name('questionnaires.barre.')
         ->middleware('module.access:barre')->group(function () {
         Route::get('/', [App\Http\Controllers\Questionnaires\BarreController::class, 'index'])->name('index');

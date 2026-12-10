@@ -2,9 +2,13 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\QuestionnaireDraft;
 use App\Models\Team;
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Route;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -57,6 +61,7 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
         $currentTeam = $request->attributes->get('currentTeam');
+        $draftsEnabled = $user && $currentTeam && QuestionnaireDraft::available();
 
         // Un usuario no-admin con más de un equipo debe elegir con cuál
         // trabajar antes de seguir navegando; se pregunta una sola vez por
@@ -102,11 +107,91 @@ class HandleInertiaRequests extends Middleware
                 : [],
             'needsTeamSelection' => $needsTeamSelection,
             'showTeamWelcome' => $showTeamWelcome,
+            'questionnaireDraftsEnabled' => $draftsEnabled,
+            'pendingDrafts' => fn () => $draftsEnabled ? $this->pendingDrafts($user, $currentTeam) : [],
             'flash' => [
                 'success' => fn () => $request->session()->get('success'),
                 'error' => fn () => $request->session()->get('error'),
                 'generated_collaborator' => fn () => $request->session()->get('generated_collaborator'),
             ],
         ];
+    }
+
+    /**
+     * Resumen de los borradores del usuario en el equipo activo, para el panel
+     * principal y el aviso dentro de cada módulo. Se envían solo los datos
+     * livianos: el formulario completo se pide al abrir el cuestionario.
+     *
+     * Va protegido con try/catch a propósito: si el código se despliega antes
+     * de correr la migración, la plataforma entera no debe caerse por una
+     * tabla que todavía no existe.
+     */
+    private function pendingDrafts(?User $user, ?Team $currentTeam): array
+    {
+        try {
+            $types = config('questionnaires.types');
+            $accessible = $user->getAccessibleModules($currentTeam);
+
+            $modules = collect($types)->only($accessible)->map(fn ($type) => $type['slug'])->all();
+
+            return QuestionnaireDraft::query()
+                ->whereIn('module', $modules)
+                ->whereNull('discarded_at')
+                ->select(['id', 'module', 'mode', 'questionnaire_id', 'patient_name', 'progress', 'step', 'step_label', 'updated_at', 'revision'])
+                ->where('user_id', $user->id)
+                ->where('team_id', $currentTeam->id)
+                ->orderByDesc('updated_at')
+                ->limit(20)
+                ->get()
+                ->map(function (QuestionnaireDraft $draft) use ($types, $accessible) {
+                    $type = null;
+                    $typeKey = null;
+
+                    foreach ($types as $candidateKey => $candidate) {
+                        if (($candidate['slug'] ?? $candidateKey) === $draft->module) {
+                            $type = $candidate;
+                            $typeKey = $candidateKey;
+                            break;
+                        }
+                    }
+
+                    if (! $type || ! in_array($typeKey, $accessible, true)) {
+                        return null;
+                    }
+
+                    $editRoute = "questionnaires.{$draft->module}.edit";
+                    $createRoute = "questionnaires.{$draft->module}.create";
+                    $resumeUrl = route('questionnaires.index');
+
+                    if ($draft->mode === 'edit' && Route::has($editRoute)) {
+                        $resumeUrl = route($editRoute, $draft->questionnaire_id);
+                    } elseif (Route::has($createRoute)) {
+                        $resumeUrl = route($createRoute);
+                    }
+
+                    return [
+                        'id' => $draft->id,
+                        'revision' => $draft->revision,
+                        'key' => $typeKey,
+                        'module' => $draft->module,
+                        'label' => $type['label'] ?? $draft->module,
+                        'mode' => $draft->mode,
+                        'questionnaire_id' => $draft->questionnaire_id,
+                        'patient_name' => $draft->patient_name,
+                        'progress' => $draft->progress,
+                        'step' => $draft->step,
+                        'step_label' => $draft->step_label,
+                        'updated_at' => $draft->updated_at?->toIso8601String(),
+                        'resume_url' => $resumeUrl,
+                    ];
+                })
+                ->filter()
+                ->values()
+                ->all();
+        } catch (\Throwable $e) {
+            Log::warning('No se pudieron cargar los borradores de cuestionarios: '.$e->getMessage());
+
+            return [];
+        }
     }
 }

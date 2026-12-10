@@ -50,24 +50,18 @@ trait RestrictsQuestionnaireByTeam
      */
     private function authorizeTeamAccess($model): void
     {
-        if ($this->bypassesTeamRestriction()) {
-            return;
+        \App\Support\QuestionnaireTeamScope::authorize(request(), $model->team_id);
+    }
+
+    private function withPriority(\Illuminate\Http\Request $request, array $data): array
+    {
+        if ($request->filled('priority')) {
+            $data['priority'] = $request->boolean('priority');
         }
 
-        $user = auth()->user();
+        $data['incomplete'] = $request->attributes->get('questionnaire_incomplete', false);
 
-        // Los colaboradores no pertenecen al pivot teams; su equipo es collaborator_team_id.
-        if ($user->isCollaborator()) {
-            if ((int) $user->collaborator_team_id !== (int) $model->team_id) {
-                abort(403, 'Você não tem permissão para acessar este questionário.');
-            }
-
-            return;
-        }
-
-        if (! $user->teams->contains('id', $model->team_id)) {
-            abort(403, 'Você não tem permissão para acessar este questionário.');
-        }
+        return $data;
     }
 
     /**
@@ -83,12 +77,17 @@ trait RestrictsQuestionnaireByTeam
      */
     private function applyIndexFilters($query, \Illuminate\Http\Request $request, array $searchFields, array $allowedSortFields, string $defaultSort = 'created_at'): void
     {
+        \App\Support\QuestionnaireTeamScope::validateExpectedTeam($request);
+        if ($request->boolean('priority') && in_array($query->getModel()::class, array_column(config('questionnaires.types'), 'model'), true)) {
+            $query->where('priority', true);
+        }
+
         // The patient directory needs identity metadata, never questionnaire answers or images.
         // Keep the same team/module authorization and normal index behavior.
         if ($request->boolean('directory')) {
-            $fields = ['nome_completo', 'nome', 'rg_ou_cpf', 'rg', 'data_nascimento', 'sexo',
+            $fields = ['incomplete', 'priority', 'nome_completo', 'nome', 'rg_ou_cpf', 'rg', 'data_nascimento', 'sexo',
                 'clinica', 'data_exame', 'nome_avaliador', 'examinador', 'created_by'];
-            $query->select(array_merge(['id', 'created_at'], array_values(array_intersect(
+            $query->select(array_merge(['id', 'team_id', 'created_at'], array_values(array_intersect(
                 $query->getModel()->getFillable(), $fields
             ))));
             $query->setEagerLoads([]);

@@ -1,3 +1,4 @@
+import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA } from '@/Components/Questionnaires/presentation';
 import React from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
@@ -15,11 +16,17 @@ import BirthDateSelectInput from '@/Components/BirthDateSelectInput';
 import SignaturePad from '@/Components/SignaturePad';
 import { upperAll } from '@/Utils/uppercase';
 
+import useDraftAutosave from '@/Hooks/useDraftAutosave';
+import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 export default function Create({ auth, retardoMentalGraus }) {
     const { t } = useTranslation();
     const { sees } = useFieldVisibility();
 
+    const expectedTeam = useQuestionnaireTeam();
     const { data, setData, post, processing, errors, reset, transform } = useForm({
+        expected_team_id: expectedTeam,
+        priority: null,
+        priority_complete: false,
         // Datos básicos
         nome: '',
         data_nascimento: '',
@@ -96,6 +103,13 @@ export default function Create({ auth, retardoMentalGraus }) {
         anexos: [],
     });
 
+    const draft = useDraftAutosave({
+        key: { type: 'potencial', mode: 'create' },
+        data,
+        setData,
+        enabled: !processing,
+    });
+
     transform(upperAll);
 
     const handleSubmit = (e) => {
@@ -104,11 +118,12 @@ export default function Create({ auth, retardoMentalGraus }) {
         // Enviar con put/post según corresponda (post para create)
         if (data.pedido_medico || data.anexos.length > 0 || data.assinatura_paciente) {
             post(route('questionnaires.potencial.store'), {
+            onSuccess: () => draft.clear(),
                 forceFormData: true,
                 preserveScroll: true,
             });
         } else {
-            post(route('questionnaires.potencial.store'));
+            post(route('questionnaires.potencial.store'), { onSuccess: () => draft.clear() });
         }
     };
 
@@ -145,7 +160,9 @@ export default function Create({ auth, retardoMentalGraus }) {
             <div className="py-4 sm:py-8">
                 <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
                     <div className="bg-white dark:bg-zinc-700 overflow-hidden shadow-sm sm:rounded-lg">
-                        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
+                        <DraftRestoreBanner draft={draft} />
+                        <form noValidate={Boolean(data.priority) && !data.priority_complete} onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-6">
+                            <PriorityField checked={data.priority ?? false} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData('priority_complete', value)} error={errors.expected_team_id || errors.priority} />
                             {/* Dados Básicos */}
                             <div className="bg-gray-50 dark:bg-zinc-600 p-4 rounded-lg">
                                 <h3 className="text-gray-900 dark:text-zinc-100 mb-4 font-semibold text-lg sm:text-xl">
