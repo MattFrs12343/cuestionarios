@@ -9,6 +9,7 @@ import useDraftAutosave from '@/Hooks/useDraftAutosave';
 import DraftRestoreBanner from '@/Components/DraftRestoreBanner';
 import { upperAll } from '@/Utils/uppercase';
 import { ManeuverInstructions, ManeuverFields, flattenFields } from './Fields';
+import { hasManeuverGroupAnswers } from './definitions';
 
 const inputClass = "w-full rounded-md border-gray-300 bg-white text-gray-900 focus:border-blue-600 focus:ring-blue-600 dark:border-zinc-500 dark:bg-zinc-600 dark:text-zinc-100";
 const dateValue = value => value ? value.slice(0, 10) : '';
@@ -35,7 +36,7 @@ export default function Form({ auth, questionnaire = null, pedidoMedicoUrl, assi
         data_nascimento: dateValue(q.data_nascimento), sexo: q.sexo || '',
         clinica: q.clinica || '', data_exame: dateValue(q.data_exame) || localToday(),
         ...Object.fromEntries(fields.map(field => [field.key, q[field.key] ?? (['checks', 'hand-side'].includes(field.type) ? [] : '')])),
-        ...Object.fromEntries(optionalGroups.map(group => [`${group.key}_avaliado`, editing ? q[group.fields[0].key] != null : false])),
+        ...Object.fromEntries(optionalGroups.map(group => [`${group.key}_avaliado`, editing && hasManeuverGroupAnswers(group, q)])),
         nome_avaliador: q.nome_avaliador || '',
         cid: q.cid || '', comentario: q.comentario || '',
         assinatura_paciente: null, assinatura_paciente_remove: false, pedido_medico: null, anexos: [],

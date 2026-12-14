@@ -755,3 +755,14 @@ export const definitions = {
     ]
   }
 };
+
+export function hasManeuverAnswer(value) {
+    return Array.isArray(value) ? value.length > 0 : value != null && value !== '';
+}
+
+export function hasManeuverGroupAnswers(group, questionnaire) {
+    const hasAnswer = field => hasManeuverAnswer(questionnaire[field.key])
+        || field.children?.some(hasAnswer);
+
+    return group.fields.some(hasAnswer);
+}

@@ -54,10 +54,10 @@ const secondsAnswer = value => value === null || value === undefined || value ==
     ? <NeutralBadge>Não informado</NeutralBadge>
     : <span>{value} segundos</span>;
 
-export function Results({ questionnaire: q }) {
+export function Results({ questionnaire: q, accent }) {
     const selectedAlterations = ALTERACOES.filter(([key]) => q.alteracoes?.includes(key));
 
-    return <ResultCard title="Avaliação dos Membros Inferiores">
+    return <ResultCard title="Avaliação dos Membros Inferiores" accent={accent}>
         <ResultGrid>
             <ResultItem label={QUESTIONS.sustenta_60_segundos}>
                 <BooleanBadge value={q.sustenta_60_segundos} />
@@ -67,7 +67,7 @@ export function Results({ questionnaire: q }) {
                 <BooleanBadge value={q.queda_progressiva} />
                 <ResultChildren>
                     <ResultItem label="Lado observado (queda progressiva)">
-                        <DependentValue applies={q.queda_progressiva}>
+                        <DependentValue applies={q.queda_progressiva} value={q.queda_lados}>
                             <ResultText value={sidesAnswer(q.queda_lados)} />
                         </DependentValue>
                     </ResultItem>
@@ -78,7 +78,7 @@ export function Results({ questionnaire: q }) {
                 <BooleanBadge value={q.tremor_oscilacao} />
                 <ResultChildren>
                     <ResultItem label="Lado observado (tremor, oscilação ou dificuldade)">
-                        <DependentValue applies={q.tremor_oscilacao}>
+                        <DependentValue applies={q.tremor_oscilacao} value={q.tremor_lados}>
                             <ResultText value={sidesAnswer(q.tremor_lados)} />
                         </DependentValue>
                     </ResultItem>
@@ -89,7 +89,7 @@ export function Results({ questionnaire: q }) {
                 <BooleanBadge value={q.assimetria} />
                 <ResultChildren>
                     <ResultItem label="Maior comprometimento">
-                        <DependentValue applies={q.assimetria}>
+                        <DependentValue applies={q.assimetria} value={q.assimetria_lado}>
                             <ResultText value={sideText(q.assimetria_lado)} />
                         </DependentValue>
                     </ResultItem>
@@ -100,17 +100,17 @@ export function Results({ questionnaire: q }) {
                 <BooleanBadge value={q.interrupcao} />
                 <ResultChildren>
                     <ResultItem label="Membro inferior afetado">
-                        <DependentValue applies={q.interrupcao}>
+                        <DependentValue applies={q.interrupcao} value={q.interrupcao_lados}>
                             <ResultText value={sidesAnswer(q.interrupcao_lados)} />
                         </DependentValue>
                     </ResultItem>
                     <ResultItem label="Tempo até a queda ou interrupção — membro inferior direito">
-                        <DependentValue applies={q.interrupcao}>
+                        <DependentValue applies={q.interrupcao} value={q.tempo_direito_segundos}>
                             {secondsAnswer(q.tempo_direito_segundos)}
                         </DependentValue>
                     </ResultItem>
                     <ResultItem label="Tempo até a queda ou interrupção — membro inferior esquerdo">
-                        <DependentValue applies={q.interrupcao}>
+                        <DependentValue applies={q.interrupcao} value={q.tempo_esquerdo_segundos}>
                             {secondsAnswer(q.tempo_esquerdo_segundos)}
                         </DependentValue>
                     </ResultItem>

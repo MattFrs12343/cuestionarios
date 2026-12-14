@@ -7,6 +7,7 @@
 // table-based two-column layout because html2canvas does not support CSS Grid.
 
 import { Children, createContext, useContext } from 'react';
+import { hasManeuverAnswer, hasManeuverGroupAnswers } from '@/Pages/Questionnaires/MotorManeuvers/definitions';
 
 const ResultsPrintContext = createContext(false);
 
@@ -153,11 +154,8 @@ export function ResultText({ value }) {
     return <span className="whitespace-pre-wrap break-words">{value}</span>;
 }
 
-export function DependentValue({ applies, children }) {
-    // A negative parent answer makes the complementary field not applicable.
-    // A missing parent answer keeps the complementary value visible when it
-    // exists; otherwise the field renderer itself shows "Não informado".
-    if (applies === false || applies === 0) {
+export function DependentValue({ applies, value, children }) {
+    if ((applies === false || applies === 0) && !hasManeuverAnswer(value)) {
         return <NeutralBadge>Não se aplica</NeutralBadge>;
     }
 
@@ -221,7 +219,7 @@ export function ManeuverResultField({ field, questionnaire, parentValue }) {
     const children = (field.children || []).filter(child => child.type !== 'interruption-times');
     const isDependent = parentValue !== undefined;
     const displayedValue = isDependent
-        ? <DependentValue applies={parentValue}>{fieldDisplay(field, value)}</DependentValue>
+        ? <DependentValue applies={parentValue} value={value}>{fieldDisplay(field, value)}</DependentValue>
         : fieldDisplay(field, value);
 
     return (
@@ -243,16 +241,16 @@ export function ManeuverResultField({ field, questionnaire, parentValue }) {
     );
 }
 
-export function ManeuverResultsDisplay({ definition, questionnaire, print = false }) {
+export function ManeuverResultsDisplay({ definition, questionnaire, print = false, accent }) {
     return (
         <ResultsPrintContext.Provider value={print}>
-            <ResultCard title={definition.assessment}>
+            <ResultCard title={definition.assessment} accent={accent}>
                 <div className={print ? 'space-y-5' : 'space-y-8'}>
                     {definition.groups.map(group => {
-                        const evaluated = !group.optional || questionnaire[group.fields[0]?.key] != null;
+                        const evaluated = !group.optional || hasManeuverGroupAnswers(group, questionnaire);
 
                         return (
-                            <section key={group.title}>
+                            <section key={group.title} className={definition.groups.length > 1 && !print ? 'rounded-lg border border-gray-200 bg-white p-4 dark:border-zinc-500 dark:bg-zinc-700' : undefined}>
                                 {definition.groups.length > 1 ? (
                                     <div className={print ? 'mb-2' : 'mb-4'}>
                                         <h4 className={print ? 'text-sm font-bold text-gray-900' : 'text-base font-semibold text-gray-900 dark:text-zinc-100'}>
