@@ -1,3 +1,4 @@
+import SaveFeedback from './SaveFeedback';
 import { PriorityField, useQuestionnaireTeam } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -278,8 +279,11 @@ export default function Create({ auth }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data.dinamometria]);
 
+    const [invalidField, setInvalidField] = useState(false);
+
     const handleSubmit = (e) => {
         e.preventDefault();
+        setInvalidField(false);
         post(route('questionnaires.dinamometria-mmii.store'), { onSuccess: () => draft.clear() });
     };
 
@@ -339,7 +343,10 @@ export default function Create({ auth }) {
 
                                 <div className="p-4 sm:p-6 text-gray-900 dark:text-zinc-100">
                                     <DraftRestoreBanner draft={draft} />
-                                    <form noValidate={Boolean(data.priority) && !data.priority_complete} onSubmit={handleSubmit} encType="multipart/form-data">
+                                    <form noValidate={Boolean(data.priority) && !data.priority_complete}
+                                        onInvalid={() => setInvalidField(true)}
+                                        onChange={() => setInvalidField(false)}
+                                        onSubmit={handleSubmit} encType="multipart/form-data">
                                         <PriorityField checked={data.priority ?? false} onChange={value => setData('priority', value)} complete={data.priority_complete} onComplete={value => setData('priority_complete', value)} error={errors.expected_team_id || errors.priority} />
                                         {/* 1. Identificação */}
                                         <div id="sec-identificacao" className="scroll-mt-24 mb-10 bg-gradient-to-br from-gray-50 to-white dark:from-zinc-600 dark:to-zinc-700 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-zinc-500 shadow-sm">
@@ -787,6 +794,7 @@ export default function Create({ auth }) {
                                             </div>
                                         </div>
 
+                                        <SaveFeedback errors={errors} invalidField={invalidField} />
                                         <div className="flex justify-end flex-wrap items-center gap-3">
                                             <button type="button" onClick={() => window.history.back()} className={QA.neutral}>Cancelar</button>
                                             <button type="submit" disabled={processing} className={QA.primary}>{processing ? 'Salvando...' : 'Salvar Questionário'}</button>

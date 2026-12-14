@@ -61,6 +61,9 @@ class QuestionnairePersistenceWithDraftTest extends TestCase
                 'queda_progressiva' => 'false', 'tremor_oscilacao' => 'false',
                 'assimetria' => 'false', 'interrupcao' => 'false',
             ];
+            if ($slug === 'dinamometria-mmii') {
+                $data['modelo_conclusao'] = 'Pequena diferença interlateral, sem assimetria expressiva pelo critério adotado.';
+            }
             if (in_array($slug, ['finger-tapping', 'mingazzini'], true)) {
                 $case = (require __DIR__.'/../Fixtures/motor_maneuvers.php')[str_replace('-', '_', $slug)][0];
                 $data = array_replace($data, $case['payload']);
@@ -74,6 +77,9 @@ class QuestionnairePersistenceWithDraftTest extends TestCase
                 $record = $model::query()->where($name, 'TESTE ANTES')->sole();
                 $this->assertSame($team->id, (int) $record->team_id);
                 $this->assertTrue($record->priority);
+                if ($slug === 'dinamometria-mmii') {
+                    $this->assertSame($data['modelo_conclusao'], $record->modelo_conclusao);
+                }
                 $this->get(route("questionnaires.$slug.index", ['priority' => 1, 'directory' => 1]))
                     ->assertOk()->assertInertia(fn ($page) => $page->where('questionnaires.total', 1)
                         ->where('questionnaires.data.0.priority', true)->etc());

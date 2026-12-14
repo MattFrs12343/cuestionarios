@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\DinamometriaMmii;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -180,7 +181,7 @@ class DinamometriaMmiiController extends Controller
             'impressao_funcional' => 'nullable|array',
             'impressao_funcional.*' => 'in:' . implode(',', self::IMPRESSAO_FUNCIONAL),
             'observacoes_correlacao' => 'nullable|string',
-            'modelo_conclusao' => 'nullable|in:' . implode(',', self::MODELO_CONCLUSAO),
+            'modelo_conclusao' => ['nullable', Rule::in(self::MODELO_CONCLUSAO)],
             'maior_assimetria_pct' => 'nullable|numeric|min:0|max:999.99',
             'maior_assimetria_movimento' => 'nullable|string|max:255',
             'menor_forca_lado' => 'nullable|in:Direito,Esquerdo',
