@@ -2,18 +2,21 @@ import { useState, useRef, useEffect } from 'react';
 
 export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = 'Imagem' }) {
     const [zoom, setZoom] = useState(1);
+    const [rotation, setRotation] = useState(0);
+    const isSideways = rotation % 180 !== 0;
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [isDragging, setIsDragging] = useState(false);
     const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
     const containerRef = useRef(null);
 
-    // Reset zoom y posición cuando se abre el modal
+    // Restablecer el visor al abrir o cambiar de imagen
     useEffect(() => {
         if (isOpen) {
             setZoom(1);
+            setRotation(0);
             setPosition({ x: 0, y: 0 });
         }
-    }, [isOpen]);
+    }, [isOpen, imageSrc]);
 
     // Cerrar con ESC
     useEffect(() => {
@@ -46,8 +49,14 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
         });
     };
 
+    const handleRotate = (degrees) => {
+        setRotation(previous => (previous + degrees + 360) % 360);
+        setPosition({ x: 0, y: 0 });
+    };
+
     const handleReset = () => {
         setZoom(1);
+        setRotation(0);
         setPosition({ x: 0, y: 0 });
     };
 
@@ -111,9 +120,10 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
             onClick={onClose}
         >
             {/* Controles superiores */}
-            <div className="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
-                <div className="flex items-center gap-2 bg-black/50 rounded-lg p-2">
+            <div className="absolute top-4 left-4 right-4 flex justify-between items-start gap-2 z-10">
+                <div className="flex flex-wrap items-center gap-1 bg-black/50 rounded-lg p-1 sm:gap-2 sm:p-2">
                     <button
+                        type="button"
                         onClick={(e) => { e.stopPropagation(); handleZoomOut(); }}
                         className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
                         title="Diminuir zoom"
@@ -126,6 +136,7 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
                         {Math.round(zoom * 100)}%
                     </span>
                     <button
+                        type="button"
                         onClick={(e) => { e.stopPropagation(); handleZoomIn(); }}
                         className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
                         title="Aumentar zoom"
@@ -135,9 +146,33 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
                         </svg>
                     </button>
                     <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); handleRotate(-90); }}
+                        className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
+                        title="Girar à esquerda"
+                        aria-label="Girar à esquerda"
+                    >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
+                        onClick={(e) => { e.stopPropagation(); handleRotate(90); }}
+                        className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors"
+                        title="Girar à direita"
+                        aria-label="Girar à direita"
+                    >
+                        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6" />
+                        </svg>
+                    </button>
+                    <button
+                        type="button"
                         onClick={(e) => { e.stopPropagation(); handleReset(); }}
                         className="p-2 text-white hover:bg-white/20 rounded-lg transition-colors ml-2"
-                        title="Resetar zoom"
+                        title="Restaurar visualização"
+                        aria-label="Restaurar visualização"
                     >
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -146,8 +181,9 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
                 </div>
                 
                 <button
-                    onClick={onClose}
-                    className="p-2 text-white bg-black/50 hover:bg-white/20 rounded-lg transition-colors"
+                    type="button"
+                    onClick={(e) => { e.stopPropagation(); onClose(); }}
+                    className="p-2 shrink-0 text-white bg-black/50 hover:bg-white/20 rounded-lg transition-colors"
                     title="Fechar"
                 >
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -176,10 +212,10 @@ export default function ImageZoomModal({ isOpen, onClose, imageSrc, imageAlt = '
                     alt={imageAlt}
                     className="max-w-none select-none"
                     style={{
-                        transform: `translate(${position.x}px, ${position.y}px) scale(${zoom})`,
+                        transform: `translate(${position.x}px, ${position.y}px) scale(${zoom}) rotate(${rotation}deg)`,
                         transition: isDragging ? 'none' : 'transform 0.2s ease-out',
-                        maxHeight: zoom === 1 ? '90vh' : 'none',
-                        maxWidth: zoom === 1 ? '90vw' : 'none',
+                        maxHeight: zoom <= 1 ? (isSideways ? '90vw' : '90vh') : 'none',
+                        maxWidth: zoom <= 1 ? (isSideways ? '90vh' : '90vw') : 'none',
                     }}
                     draggable={false}
                 />
