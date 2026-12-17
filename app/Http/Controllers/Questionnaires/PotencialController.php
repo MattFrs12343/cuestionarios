@@ -169,7 +169,7 @@ class PotencialController extends Controller
     {
         $this->authorizeTeamAccess($potencial);
 
-        QuestionnaireTrash::delete($potencial, request()->user());
+        QuestionnaireTrash::delete($potencial, request());
 
         return redirect()->route('questionnaires.potencial.index')
             ->with('success', 'Questionário de Potencial excluído com sucesso!');

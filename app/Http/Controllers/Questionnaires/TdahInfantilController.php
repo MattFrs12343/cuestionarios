@@ -168,7 +168,7 @@ class TdahInfantilController extends Controller
     {
         $this->authorizeTeamAccess($tdahInfantil);
 
-        QuestionnaireTrash::delete($tdahInfantil, request()->user());
+        QuestionnaireTrash::delete($tdahInfantil, request());
 
         return redirect()->route('questionnaires.tdah-infantil.index')
             ->with('success', 'Questionário excluído com sucesso!');

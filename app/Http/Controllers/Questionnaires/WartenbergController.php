@@ -177,7 +177,7 @@ class WartenbergController extends Controller
     {
         $this->authorizeTeamAccess($wartenberg);
 
-        QuestionnaireTrash::delete($wartenberg, request()->user());
+        QuestionnaireTrash::delete($wartenberg, request());
 
         return redirect()->route('questionnaires.wartenberg.index')
             ->with('success', 'Questionário excluído com sucesso!');

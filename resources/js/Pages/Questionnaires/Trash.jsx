@@ -56,6 +56,7 @@ export default function Trash({ entries, restored, team }) {
                                 <th scope="col" className="p-3">Questionário</th>
                                 <th scope="col" className="p-3">Paciente</th>
                                 <th scope="col" className="p-3">Exclusão</th>
+                                <th scope="col" className="p-3">Motivo</th>
                                 <th scope="col" className="p-3">{restored ? 'Restauração' : 'Ação'}</th>
                             </tr>
                         </thead>
@@ -65,12 +66,13 @@ export default function Trash({ entries, restored, team }) {
                                     <td className="p-3">{entry.label} #{entry.questionnaire_id}</td>
                                     <td className="p-3">{entry.patient_name || '—'}</td>
                                     <td className="p-3">{entry.deleted_by_name}<span className="block text-xs">{entry.deleted_at}</span></td>
+                                    <td className="min-w-32 max-w-xs whitespace-pre-wrap break-words p-3">{entry.deletion_reason || '—'}</td>
                                     <td className="p-3">{restored
                                         ? <>{entry.restored_by_name}<span className="block text-xs">{entry.restored_at}</span></>
                                         : <RestoreButton entry={entry.id} teamId={team.id} />}</td>
                                 </tr>
                             ))}
-                            {entries.data.length === 0 && <tr><td colSpan={4} className="p-5">Nenhum questionário {restored ? 'restaurado' : 'na lixeira'}.</td></tr>}
+                            {entries.data.length === 0 && <tr><td colSpan={5} className="p-5">Nenhum questionário {restored ? 'restaurado' : 'na lixeira'}.</td></tr>}
                         </tbody>
                     </table>
                 </div>

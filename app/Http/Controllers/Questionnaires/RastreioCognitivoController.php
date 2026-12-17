@@ -177,7 +177,7 @@ class RastreioCognitivoController extends Controller
     {
         $this->authorizeTeamAccess($rastreioCognitivo);
 
-        QuestionnaireTrash::delete($rastreioCognitivo, request()->user());
+        QuestionnaireTrash::delete($rastreioCognitivo, request());
 
         return redirect()->route('questionnaires.rastreio-cognitivo.index')
             ->with('success', 'Questionário excluído com sucesso!');

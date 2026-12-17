@@ -294,7 +294,7 @@ class DinamometriaMmiiController extends Controller
     {
         $this->authorizeTeamAccess($dinamometriaMmii);
 
-        QuestionnaireTrash::delete($dinamometriaMmii, request()->user());
+        QuestionnaireTrash::delete($dinamometriaMmii, request());
 
         return redirect()->route('questionnaires.dinamometria-mmii.index')
             ->with('success', 'Questionário excluído com sucesso!');

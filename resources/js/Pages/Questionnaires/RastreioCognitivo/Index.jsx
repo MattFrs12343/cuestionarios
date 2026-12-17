@@ -1,3 +1,4 @@
+import useQuestionnaireDeletion from '@/Hooks/useQuestionnaireDeletion';
 import { PriorityBadge, PriorityFilter } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -127,11 +128,7 @@ export default function RastreioCognitivoIndex({
         });
     };
 
-    const deleteQuestionnaire = (questionnaire) => {
-        if (confirm('Tem certeza que deseja excluir este questionário?')) {
-            router.delete(route('questionnaires.rastreio-cognitivo.destroy', questionnaire.id));
-        }
-    };
+    const { deleteQuestionnaire, deletionDialog } = useQuestionnaireDeletion('questionnaires.rastreio-cognitivo.destroy');
 
     const [exportingId, setExportingId] = useState(null);
 
@@ -423,6 +420,7 @@ export default function RastreioCognitivoIndex({
                     </div>
                 </div>
             </div>
+            {deletionDialog}
         </AuthenticatedLayout>
     );
 }

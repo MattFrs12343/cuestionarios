@@ -1,3 +1,4 @@
+import useQuestionnaireDeletion from '@/Hooks/useQuestionnaireDeletion';
 import { PriorityBadge, PriorityFilter } from '@/Components/Questionnaires/Priority';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
@@ -104,11 +105,7 @@ export default function TdahAdultoIndex({
         router.get(route('questionnaires.tdah-adulto.index'), params, { preserveState: true, replace: true });
     };
 
-    const deleteQuestionnaire = (questionnaire) => {
-        if (confirm('Tem certeza que deseja excluir este questionário?')) {
-            router.delete(route('questionnaires.tdah-adulto.destroy', questionnaire.id));
-        }
-    };
+    const { deleteQuestionnaire, deletionDialog } = useQuestionnaireDeletion('questionnaires.tdah-adulto.destroy');
 
     const [exportingId, setExportingId] = useState(null);
 
@@ -325,6 +322,7 @@ export default function TdahAdultoIndex({
                     </div>
                 </div>
             </div>
+            {deletionDialog}
         </AuthenticatedLayout>
     );
 }

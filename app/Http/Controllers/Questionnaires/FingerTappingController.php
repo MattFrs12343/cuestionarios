@@ -190,7 +190,7 @@ class FingerTappingController extends Controller
     {
         $this->authorizeTeamAccess($fingerTapping);
 
-        QuestionnaireTrash::delete($fingerTapping, request()->user());
+        QuestionnaireTrash::delete($fingerTapping, request());
 
         return redirect()->route('questionnaires.finger-tapping.index')
             ->with('success', 'Questionário excluído com sucesso!');

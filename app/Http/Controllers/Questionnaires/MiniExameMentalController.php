@@ -172,7 +172,7 @@ class MiniExameMentalController extends Controller
     {
         $this->authorizeTeamAccess($miniExameMental);
 
-        QuestionnaireTrash::delete($miniExameMental, request()->user());
+        QuestionnaireTrash::delete($miniExameMental, request());
 
         return redirect()->route('questionnaires.mini-exame-mental.index')
             ->with('success', 'Questionário excluído com sucesso!');

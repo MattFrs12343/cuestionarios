@@ -171,7 +171,7 @@ class ElectroneuromiografiaController extends Controller
     {
         $this->authorizeTeamAccess($electroneuromiografia);
 
-        QuestionnaireTrash::delete($electroneuromiografia, request()->user());
+        QuestionnaireTrash::delete($electroneuromiografia, request());
 
         return redirect()->route('questionnaires.electroneuromiografia.index')
             ->with('success', 'Questionário excluído com sucesso!');

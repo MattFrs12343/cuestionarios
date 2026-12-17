@@ -268,7 +268,7 @@ class MingazziniController extends Controller
     {
         $this->authorizeTeamAccess($mingazzini);
 
-        QuestionnaireTrash::delete($mingazzini, request()->user());
+        QuestionnaireTrash::delete($mingazzini, request());
 
         return redirect()->route('questionnaires.mingazzini.index')
             ->with('success', 'Questionário excluído com sucesso!');

@@ -1,3 +1,4 @@
+import useQuestionnaireDeletion from '@/Hooks/useQuestionnaireDeletion';
 import { QUESTIONNAIRE_ACTIONS as QA, QUESTIONNAIRE_THEMES as QT } from '@/Components/Questionnaires/presentation';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router } from '@inertiajs/react';
@@ -126,11 +127,7 @@ export default function RaimisteIndex({
         });
     };
 
-    const deleteQuestionnaire = (questionnaire) => {
-        if (confirm('Tem certeza que deseja excluir este questionário?')) {
-            router.delete(route('questionnaires.raimiste.destroy', questionnaire.id));
-        }
-    };
+    const { deleteQuestionnaire, deletionDialog } = useQuestionnaireDeletion('questionnaires.raimiste.destroy');
 
     const [exportingId, setExportingId] = useState(null);
 
@@ -421,6 +418,7 @@ export default function RaimisteIndex({
                     </div>
                 </div>
             </div>
+            {deletionDialog}
         </AuthenticatedLayout>
     );
 }

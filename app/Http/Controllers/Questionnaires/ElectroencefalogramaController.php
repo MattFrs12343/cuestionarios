@@ -228,7 +228,7 @@ class ElectroencefalogramaController extends Controller
     {
         $this->authorizeTeamAccess($questionnaire);
 
-        QuestionnaireTrash::delete($questionnaire, request()->user());
+        QuestionnaireTrash::delete($questionnaire, request());
 
         return redirect()->route('questionnaires.electroencefalograma.index')
             ->with('success', __('questionnaires.deleted_successfully'));

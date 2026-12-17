@@ -106,7 +106,11 @@ class BarreTest extends TestCase
         $this->assertSame($signature, $q->assinatura_paciente);
         Storage::disk('private')->assertExists($signature);
         Storage::disk('private')->assertExists($pedido);
-        $this->delete(route('questionnaires.barre.destroy', $q))->assertRedirect();
+        $destroy = route('questionnaires.barre.destroy', $q);
+        $this->deleteJson($destroy, ['deletion_reason' => str_repeat('x', 256)])
+            ->assertUnprocessable()->assertJsonValidationErrors('deletion_reason');
+        $this->assertNotSoftDeleted($q);
+        $this->delete($destroy, ['deletion_reason' => '  Questionário duplicado.  '])->assertRedirect();
         $this->assertSoftDeleted($q);
         Storage::disk('private')->assertExists([$pedido, $signature, $attachment->path]);
         $this->get(route('questionnaires.barre.show', $q))->assertNotFound();
@@ -116,6 +120,7 @@ class BarreTest extends TestCase
         $this->get(route('questionnaires.trash.index'))->assertForbidden();
         $entry = DB::table(QuestionnaireTrash::ENTRIES)->sole();
         $this->assertSame($this->user->id, $entry->deleted_by);
+        $this->assertSame('Questionário duplicado.', $entry->deletion_reason);
         $restore = route('questionnaires.trash.restore', $entry->id);
         $this->post($restore)->assertForbidden();
 
@@ -139,7 +144,8 @@ class BarreTest extends TestCase
         $this->assertSame($attachment->id, $q->attachments()->sole()->id);
         $this->get(route('attachments.show', $attachment))->assertOk();
         $this->get(route('questionnaires.trash.index', ['restored' => 1]))->assertOk()->assertInertia(fn ($page) =>
-            $page->where('entries.data.0.restored_by', $admin->id)->etc());
+            $page->where('entries.data.0.restored_by', $admin->id)
+                ->where('entries.data.0.deletion_reason', 'Questionário duplicado.')->etc());
 
         $this->actingAs($this->user)->delete(route('questionnaires.barre.destroy', $q))->assertRedirect();
         $this->actingAs($admin)->post($restore)->assertRedirect();

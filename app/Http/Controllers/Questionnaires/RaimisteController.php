@@ -174,7 +174,7 @@ class RaimisteController extends Controller
     {
         $this->authorizeTeamAccess($raimiste);
 
-        QuestionnaireTrash::delete($raimiste, request()->user());
+        QuestionnaireTrash::delete($raimiste, request());
 
         return redirect()->route('questionnaires.raimiste.index')
             ->with('success', 'Questionário excluído com sucesso!');

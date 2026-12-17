@@ -223,7 +223,7 @@ class DinamometroController extends Controller
     {
         $this->authorizeTeamAccess($dinamometro);
 
-        QuestionnaireTrash::delete($dinamometro, request()->user());
+        QuestionnaireTrash::delete($dinamometro, request());
 
         return redirect()->route('questionnaires.dinamometro.index')
             ->with('success', 'Questionário excluído com sucesso!');

@@ -174,7 +174,7 @@ class AvaliacaoEquilibrioController extends Controller
     {
         $this->authorizeTeamAccess($equilibrio);
 
-        QuestionnaireTrash::delete($equilibrio, request()->user());
+        QuestionnaireTrash::delete($equilibrio, request());
 
         return redirect()->route('questionnaires.equilibrio.index')
             ->with('success', 'Questionário excluído com sucesso!');

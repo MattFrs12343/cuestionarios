@@ -166,7 +166,7 @@ class EpleyController extends Controller
     {
         $this->authorizeTeamAccess($epley);
 
-        QuestionnaireTrash::delete($epley, request()->user());
+        QuestionnaireTrash::delete($epley, request());
 
         return redirect()->route('questionnaires.epley.index')
             ->with('success', 'Questionário excluído com sucesso!');

@@ -199,7 +199,7 @@ class BarreController extends Controller
     {
         $this->authorizeTeamAccess($barre);
 
-        QuestionnaireTrash::delete($barre, request()->user());
+        QuestionnaireTrash::delete($barre, request());
 
         return redirect()->route('questionnaires.barre.index')
             ->with('success', 'Questionário excluído com sucesso!');

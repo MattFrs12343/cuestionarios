@@ -187,7 +187,7 @@ class EstesiometriaController extends Controller
     {
         $this->authorizeTeamAccess($estesiometria);
 
-        QuestionnaireTrash::delete($estesiometria, request()->user());
+        QuestionnaireTrash::delete($estesiometria, request());
 
         return redirect()->route('questionnaires.estesiometria.index')
             ->with('success', 'Questionário excluído com sucesso!');
