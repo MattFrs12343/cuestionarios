@@ -18,7 +18,15 @@ function RestoreButton({ entry, teamId }) {
 
 export default function Trash({ entries, restored, team }) {
     return (
-        <AuthenticatedLayout header={<h1 className="text-xl font-semibold">Lixeira de questionários</h1>}>
+        <AuthenticatedLayout
+            header={
+                <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+                    <h1 className="text-xl font-bold text-gray-800 dark:text-zinc-100 sm:text-2xl">
+                        Lixeira de questionários
+                    </h1>
+                </div>
+            }
+        >
             <Head title="Lixeira de questionários" />
             <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
                 <p className="text-sm text-gray-600 dark:text-zinc-300">{team.name}</p>
