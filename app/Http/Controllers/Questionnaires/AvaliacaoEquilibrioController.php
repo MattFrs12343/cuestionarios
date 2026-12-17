@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\AvaliacaoEquilibrio;
 use Illuminate\Http\Request;
@@ -172,15 +174,7 @@ class AvaliacaoEquilibrioController extends Controller
     {
         $this->authorizeTeamAccess($equilibrio);
 
-        if ($equilibrio->pedido_medico) {
-            Storage::disk('private')->delete($equilibrio->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($equilibrio->{$field});
-        }
-
-        $equilibrio->delete();
+        QuestionnaireTrash::delete($equilibrio, request()->user());
 
         return redirect()->route('questionnaires.equilibrio.index')
             ->with('success', 'Questionário excluído com sucesso!');

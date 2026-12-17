@@ -6,13 +6,14 @@ use App\Models\Concerns\HasAttachments;
 use App\Models\Concerns\UppercasesTextAttributes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Carbon\Carbon;
 
 class TdahAdulto extends Model
 {
-    use HasFactory, HasAttachments, UppercasesTextAttributes;
+    use HasFactory, HasAttachments, UppercasesTextAttributes, SoftDeletes;
 
     protected $table = 'tdah_adultos';
 

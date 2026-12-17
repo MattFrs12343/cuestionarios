@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Epley;
 use App\Support\BoolCoerce;
@@ -164,11 +166,7 @@ class EpleyController extends Controller
     {
         $this->authorizeTeamAccess($epley);
 
-        if ($epley->pedido_medico) {
-            Storage::disk('private')->delete($epley->pedido_medico);
-        }
-
-        $epley->delete();
+        QuestionnaireTrash::delete($epley, request()->user());
 
         return redirect()->route('questionnaires.epley.index')
             ->with('success', 'Questionário excluído com sucesso!');

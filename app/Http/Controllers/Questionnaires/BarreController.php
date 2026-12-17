@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Barre;
 use App\Support\BoolCoerce;
@@ -197,15 +199,7 @@ class BarreController extends Controller
     {
         $this->authorizeTeamAccess($barre);
 
-        if ($barre->pedido_medico) {
-            Storage::disk('private')->delete($barre->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($barre->{$field});
-        }
-
-        $barre->delete();
+        QuestionnaireTrash::delete($barre, request()->user());
 
         return redirect()->route('questionnaires.barre.index')
             ->with('success', 'Questionário excluído com sucesso!');

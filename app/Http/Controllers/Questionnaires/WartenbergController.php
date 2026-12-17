@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Wartenberg;
 use App\Support\BoolCoerce;
@@ -175,11 +177,7 @@ class WartenbergController extends Controller
     {
         $this->authorizeTeamAccess($wartenberg);
 
-        if ($wartenberg->pedido_medico) {
-            Storage::disk('private')->delete($wartenberg->pedido_medico);
-        }
-
-        $wartenberg->delete();
+        QuestionnaireTrash::delete($wartenberg, request()->user());
 
         return redirect()->route('questionnaires.wartenberg.index')
             ->with('success', 'Questionário excluído com sucesso!');

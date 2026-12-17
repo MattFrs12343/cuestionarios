@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreElectroneuromiografiaRequest;
 use App\Http\Requests\UpdateElectroneuromiografiaRequest;
@@ -169,15 +171,7 @@ class ElectroneuromiografiaController extends Controller
     {
         $this->authorizeTeamAccess($electroneuromiografia);
 
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($electroneuromiografia->{$field});
-        }
-
-        if ($electroneuromiografia->pedido_medico) {
-            Storage::disk('private')->delete($electroneuromiografia->pedido_medico);
-        }
-
-        $electroneuromiografia->delete();
+        QuestionnaireTrash::delete($electroneuromiografia, request()->user());
 
         return redirect()->route('questionnaires.electroneuromiografia.index')
             ->with('success', 'Questionário excluído com sucesso!');

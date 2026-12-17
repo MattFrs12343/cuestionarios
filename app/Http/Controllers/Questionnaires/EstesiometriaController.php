@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Estesiometria;
 use Illuminate\Http\Request;
@@ -185,15 +187,7 @@ class EstesiometriaController extends Controller
     {
         $this->authorizeTeamAccess($estesiometria);
 
-        if ($estesiometria->pedido_medico) {
-            Storage::disk('private')->delete($estesiometria->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($estesiometria->{$field});
-        }
-
-        $estesiometria->delete();
+        QuestionnaireTrash::delete($estesiometria, request()->user());
 
         return redirect()->route('questionnaires.estesiometria.index')
             ->with('success', 'Questionário excluído com sucesso!');

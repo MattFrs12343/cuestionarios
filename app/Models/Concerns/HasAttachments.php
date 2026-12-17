@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 /**
  * Da a un modelo la capacidad de tener anexos (imágenes) polimórficos.
- * Al eliminar el modelo, borra automáticamente sus anexos y archivos.
+ * Al eliminar físicamente el modelo, borra automáticamente sus anexos y archivos.
  */
 trait HasAttachments
 {
@@ -20,6 +20,10 @@ trait HasAttachments
     protected static function bootHasAttachments(): void
     {
         static::deleting(function ($model) {
+            if (method_exists($model, 'isForceDeleting') && ! $model->isForceDeleting()) {
+                return;
+            }
+
             foreach ($model->attachments as $attachment) {
                 Storage::disk('private')->delete($attachment->path);
                 $attachment->delete();

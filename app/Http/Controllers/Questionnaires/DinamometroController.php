@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Dinamometro;
 use Illuminate\Http\Request;
@@ -221,15 +223,7 @@ class DinamometroController extends Controller
     {
         $this->authorizeTeamAccess($dinamometro);
 
-        if ($dinamometro->pedido_medico) {
-            Storage::disk('private')->delete($dinamometro->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($dinamometro->{$field});
-        }
-
-        $dinamometro->delete();
+        QuestionnaireTrash::delete($dinamometro, request()->user());
 
         return redirect()->route('questionnaires.dinamometro.index')
             ->with('success', 'Questionário excluído com sucesso!');

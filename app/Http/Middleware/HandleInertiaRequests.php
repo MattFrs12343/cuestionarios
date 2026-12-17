@@ -93,6 +93,7 @@ class HandleInertiaRequests extends Middleware
             'currentTeam' => $currentTeam,
             'navigation' => [
                 'administration' => $user && ($user->isSuperAdmin() || $user->isAdmin()),
+                'questionnaireTrash' => $user && $currentTeam && $user->canManageCollaboratorsForTeam($currentTeam),
                 'manageRoles' => $user && $user->isSuperAdmin(),
                 'manageCollaborators' => $user && $user->canManageCollaborators(),
             ],
@@ -135,6 +136,7 @@ class HandleInertiaRequests extends Middleware
             $modules = collect($types)->only($accessible)->map(fn ($type) => $type['slug'])->all();
 
             return QuestionnaireDraft::query()
+                ->forActiveQuestionnaires()
                 ->whereIn('module', $modules)
                 ->whereNull('discarded_at')
                 ->select(['id', 'module', 'mode', 'questionnaire_id', 'patient_name', 'progress', 'step', 'step_label', 'updated_at', 'revision'])

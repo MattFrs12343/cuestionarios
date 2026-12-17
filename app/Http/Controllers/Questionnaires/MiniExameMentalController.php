@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\MiniExameMental;
 use Illuminate\Http\Request;
@@ -170,15 +172,7 @@ class MiniExameMentalController extends Controller
     {
         $this->authorizeTeamAccess($miniExameMental);
 
-        if ($miniExameMental->pedido_medico) {
-            Storage::disk('private')->delete($miniExameMental->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($miniExameMental->{$field});
-        }
-
-        $miniExameMental->delete();
+        QuestionnaireTrash::delete($miniExameMental, request()->user());
 
         return redirect()->route('questionnaires.mini-exame-mental.index')
             ->with('success', 'Questionário excluído com sucesso!');

@@ -121,6 +121,7 @@ class ActivityHistoryController extends Controller
                     'created_at',
                 ])
                 ->where('team_id', $teamId)
+                ->whereNull('deleted_at')
                 ->whereBetween('created_at', [$from, $to]);
 
             if (! $canViewAll) {

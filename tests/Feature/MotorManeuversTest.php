@@ -125,9 +125,8 @@ class MotorManeuversTest extends TestCase
         Storage::disk('private')->assertExists($signature);
         $this->assertSame($this->user->id, $q->updated_by);
         $this->delete(route("questionnaires.{$case['slug']}.destroy", $q))->assertRedirect();
-        $this->assertModelMissing($q);
-        Storage::disk('private')->assertMissing($pedido);
-        Storage::disk('private')->assertMissing($attachment->path);
+        $this->assertSoftDeleted($q);
+        Storage::disk('private')->assertExists([$pedido, $signature, $attachment->path]);
     }
 
     #[DataProvider('cases')]

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\TdahInfantil;
 use Illuminate\Http\Request;
@@ -166,15 +168,7 @@ class TdahInfantilController extends Controller
     {
         $this->authorizeTeamAccess($tdahInfantil);
 
-        if ($tdahInfantil->pedido_medico) {
-            Storage::disk('private')->delete($tdahInfantil->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($tdahInfantil->{$field});
-        }
-
-        $tdahInfantil->delete();
+        QuestionnaireTrash::delete($tdahInfantil, request()->user());
 
         return redirect()->route('questionnaires.tdah-infantil.index')
             ->with('success', 'Questionário excluído com sucesso!');

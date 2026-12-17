@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\QueryException;
@@ -45,6 +46,25 @@ class QuestionnaireDraft extends Model
         'revision' => 'integer',
         'discarded_at' => 'datetime',
     ];
+
+    public function scopeForActiveQuestionnaires(Builder $query): Builder
+    {
+        return $query->where(function (Builder $drafts) {
+            $drafts->where('mode', 'create');
+
+            foreach (config('questionnaires.types') as $type) {
+                $model = new $type['model'];
+                $drafts->orWhere(function (Builder $edit) use ($model, $type) {
+                    $edit->where('mode', 'edit')
+                        ->where('module', $type['slug'])
+                        ->whereExists($model->newQuery()->select($model->qualifyColumn('id'))
+                            ->whereColumn($model->qualifyColumn('id'), 'questionnaire_drafts.questionnaire_id')
+                            ->whereColumn($model->qualifyColumn('team_id'), 'questionnaire_drafts.team_id')
+                            ->toBase());
+                });
+            }
+        });
+    }
 
     public static function available(): bool
     {

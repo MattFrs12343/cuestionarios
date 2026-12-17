@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreQuestionnaireRequest;
 use App\Http\Requests\UpdateQuestionnaireRequest;
@@ -226,15 +228,7 @@ class ElectroencefalogramaController extends Controller
     {
         $this->authorizeTeamAccess($questionnaire);
 
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($questionnaire->{$field});
-        }
-
-        if ($questionnaire->pedido_medico) {
-            Storage::disk('private')->delete($questionnaire->pedido_medico);
-        }
-
-        $questionnaire->delete();
+        QuestionnaireTrash::delete($questionnaire, request()->user());
 
         return redirect()->route('questionnaires.electroencefalograma.index')
             ->with('success', __('questionnaires.deleted_successfully'));

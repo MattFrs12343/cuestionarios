@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Raimiste;
 use App\Support\BoolCoerce;
@@ -172,11 +174,7 @@ class RaimisteController extends Controller
     {
         $this->authorizeTeamAccess($raimiste);
 
-        if ($raimiste->pedido_medico) {
-            Storage::disk('private')->delete($raimiste->pedido_medico);
-        }
-
-        $raimiste->delete();
+        QuestionnaireTrash::delete($raimiste, request()->user());
 
         return redirect()->route('questionnaires.raimiste.index')
             ->with('success', 'Questionário excluído com sucesso!');

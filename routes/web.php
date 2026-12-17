@@ -20,6 +20,11 @@ Route::get('/dashboard', function () {
 Route::middleware('auth')->group(function () {
     Route::get('/search', [App\Http\Controllers\SearchController::class, 'index'])->name('search');
 
+    Route::get('/questionnaires/trash', [\App\Http\Controllers\QuestionnaireTrashController::class, 'index'])
+        ->name('questionnaires.trash.index');
+    Route::post('/questionnaires/trash/{entry}/restore', [\App\Http\Controllers\QuestionnaireTrashController::class, 'restore'])
+        ->whereNumber('entry')->name('questionnaires.trash.restore');
+
     // Historial de actividad: línea de tiempo de cuestionarios realizados.
     Route::get('/historial', [App\Http\Controllers\ActivityHistoryController::class, 'index'])
         ->name('history.index');

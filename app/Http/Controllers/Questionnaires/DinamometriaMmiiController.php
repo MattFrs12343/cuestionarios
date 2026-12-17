@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\DinamometriaMmii;
 use Illuminate\Http\Request;
@@ -292,15 +294,7 @@ class DinamometriaMmiiController extends Controller
     {
         $this->authorizeTeamAccess($dinamometriaMmii);
 
-        if ($dinamometriaMmii->pedido_medico) {
-            Storage::disk('private')->delete($dinamometriaMmii->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($dinamometriaMmii->{$field});
-        }
-
-        $dinamometriaMmii->delete();
+        QuestionnaireTrash::delete($dinamometriaMmii, request()->user());
 
         return redirect()->route('questionnaires.dinamometria-mmii.index')
             ->with('success', 'Questionário excluído com sucesso!');

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\FingerTapping;
 use App\Support\BoolCoerce;
@@ -188,15 +190,7 @@ class FingerTappingController extends Controller
     {
         $this->authorizeTeamAccess($fingerTapping);
 
-        if ($fingerTapping->pedido_medico) {
-            Storage::disk('private')->delete($fingerTapping->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($fingerTapping->{$field});
-        }
-
-        $fingerTapping->delete();
+        QuestionnaireTrash::delete($fingerTapping, request()->user());
 
         return redirect()->route('questionnaires.finger-tapping.index')
             ->with('success', 'Questionário excluído com sucesso!');

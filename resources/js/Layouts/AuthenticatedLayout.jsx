@@ -14,7 +14,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react';
 
 function SidebarContent({ modules, user, currentTeam, isAdmin, canManageRoles, canManageCollaborators, collapsed = false, onNavigate = () => {} }) {
-    const { url } = usePage();
+    const { url, props } = usePage();
     const pathname = (url || '/').split('?')[0];
     const navRef = useRef(null);
     const [openGroups, setOpenGroups] = useState(() => {
@@ -54,6 +54,7 @@ function SidebarContent({ modules, user, currentTeam, isAdmin, canManageRoles, c
         <nav ref={navRef} aria-label="Navegação principal" className={`${styles.sidebarScroll} min-h-0 flex-1 overflow-y-auto px-2 pb-5 pt-3`}>
             <Link title="Painel de pacientes" aria-current={pathname === '/questionnaires' ? 'page' : undefined} href={route('questionnaires.index')} onClick={onNavigate} className={navClass(pathname === '/questionnaires')}><ShellIcon name="patients" />{!collapsed && <span>Pacientes</span>}</Link>
             <Link title="Histórico de atividade" href={route('history.index')} onClick={onNavigate} aria-current={pathname === '/historial' ? 'page' : undefined} className={navClass(pathname === '/historial')}><ShellIcon name="history" />{!collapsed && <span>Histórico de atividade</span>}</Link>
+            {props.navigation?.questionnaireTrash && <Link title="Lixeira de questionários" href={route('questionnaires.trash.index')} onClick={onNavigate} aria-current={pathname === '/questionnaires/trash' ? 'page' : undefined} className={navClass(pathname === '/questionnaires/trash')}><ShellIcon name="trash" />{!collapsed && <span>Lixeira</span>}</Link>}
             {['Exames neurológicos', 'Avaliações e testes', 'TDAH'].map(group => {
                 const items = modules.filter(module => module.group === group);
                 if (!items.length) return null;

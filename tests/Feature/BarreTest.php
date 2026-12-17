@@ -6,6 +6,8 @@ use App\Models\Barre;
 use App\Models\Team;
 use App\Models\User;
 use App\Models\UserModule;
+use App\Support\QuestionnaireTrash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -105,9 +107,45 @@ class BarreTest extends TestCase
         Storage::disk('private')->assertExists($signature);
         Storage::disk('private')->assertExists($pedido);
         $this->delete(route('questionnaires.barre.destroy', $q))->assertRedirect();
-        $this->assertModelMissing($q);
-        Storage::disk('private')->assertMissing($pedido);
-        Storage::disk('private')->assertMissing($attachment->path);
+        $this->assertSoftDeleted($q);
+        Storage::disk('private')->assertExists([$pedido, $signature, $attachment->path]);
+        $this->get(route('questionnaires.barre.show', $q))->assertNotFound();
+        $this->get(route('attachments.show', $attachment))->assertNotFound();
+        $this->get(route('history.index'))->assertOk()->assertInertia(fn ($page) =>
+            $page->has('timeline.data', 0)->etc());
+        $this->get(route('questionnaires.trash.index'))->assertForbidden();
+        $entry = DB::table(QuestionnaireTrash::ENTRIES)->sole();
+        $this->assertSame($this->user->id, $entry->deleted_by);
+        $restore = route('questionnaires.trash.restore', $entry->id);
+        $this->post($restore)->assertForbidden();
+
+        Role::firstOrCreate(['name' => 'administrador']);
+        $otherTeam = Team::factory()->create();
+        $admin = User::factory()->create();
+        $admin->assignRole('administrador');
+        $admin->teams()->attach([$this->team->id, $otherTeam->id]);
+
+        $this->actingAs($admin)->withSession(['current_team_id' => $otherTeam->id])
+            ->get(route('questionnaires.trash.index'))->assertOk()->assertInertia(fn ($page) =>
+                $page->has('entries.data', 0)->etc());
+        $this->post($restore)->assertNotFound();
+
+        $this->withSession(['current_team_id' => $this->team->id])
+            ->get(route('questionnaires.trash.index'))->assertOk()->assertInertia(fn ($page) =>
+                $page->where('entries.data.0.deleted_by', $this->user->id)->etc());
+        $this->post($restore, ['expected_team_id' => $this->team->id])->assertRedirect()->assertSessionHasNoErrors();
+        $this->assertNotSoftDeleted($q);
+        $this->assertSame($signature, $q->refresh()->assinatura_paciente);
+        $this->assertSame($attachment->id, $q->attachments()->sole()->id);
+        $this->get(route('attachments.show', $attachment))->assertOk();
+        $this->get(route('questionnaires.trash.index', ['restored' => 1]))->assertOk()->assertInertia(fn ($page) =>
+            $page->where('entries.data.0.restored_by', $admin->id)->etc());
+
+        $this->actingAs($this->user)->delete(route('questionnaires.barre.destroy', $q))->assertRedirect();
+        $this->actingAs($admin)->post($restore)->assertRedirect();
+        $this->assertSoftDeleted($q);
+        $this->assertDatabaseCount(QuestionnaireTrash::ENTRIES, 2);
+
     }
 
     public function test_zero_seconds_is_preserved_and_all_source_alterations_are_supported(): void

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\Mingazzini;
 use App\Support\BoolCoerce;
@@ -266,15 +268,7 @@ class MingazziniController extends Controller
     {
         $this->authorizeTeamAccess($mingazzini);
 
-        if ($mingazzini->pedido_medico) {
-            Storage::disk('private')->delete($mingazzini->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($mingazzini->{$field});
-        }
-
-        $mingazzini->delete();
+        QuestionnaireTrash::delete($mingazzini, request()->user());
 
         return redirect()->route('questionnaires.mingazzini.index')
             ->with('success', 'Questionário excluído com sucesso!');

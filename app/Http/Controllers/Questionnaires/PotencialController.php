@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePotencialRequest;
 use App\Http\Requests\UpdatePotencialRequest;
@@ -167,15 +169,7 @@ class PotencialController extends Controller
     {
         $this->authorizeTeamAccess($potencial);
 
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($potencial->{$field});
-        }
-
-        if ($potencial->pedido_medico) {
-            Storage::disk('private')->delete($potencial->pedido_medico);
-        }
-
-        $potencial->delete();
+        QuestionnaireTrash::delete($potencial, request()->user());
 
         return redirect()->route('questionnaires.potencial.index')
             ->with('success', 'Questionário de Potencial excluído com sucesso!');

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Questionnaires;
 
+use App\Support\QuestionnaireTrash;
+
 use App\Http\Controllers\Controller;
 use App\Models\RastreioCognitivo;
 use Illuminate\Http\Request;
@@ -175,15 +177,7 @@ class RastreioCognitivoController extends Controller
     {
         $this->authorizeTeamAccess($rastreioCognitivo);
 
-        if ($rastreioCognitivo->pedido_medico) {
-            Storage::disk('private')->delete($rastreioCognitivo->pedido_medico);
-        }
-
-        foreach (self::SIGNATURE_FIELDS as $field) {
-            $this->deleteStoredSignature($rastreioCognitivo->{$field});
-        }
-
-        $rastreioCognitivo->delete();
+        QuestionnaireTrash::delete($rastreioCognitivo, request()->user());
 
         return redirect()->route('questionnaires.rastreio-cognitivo.index')
             ->with('success', 'Questionário excluído com sucesso!');

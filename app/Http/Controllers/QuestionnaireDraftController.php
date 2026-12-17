@@ -58,7 +58,7 @@ class QuestionnaireDraftController extends Controller
             ]);
         }
 
-        $drafts = $query->whereNull('discarded_at')->orderByDesc('updated_at')->limit(50)->get();
+        $drafts = $query->forActiveQuestionnaires()->whereNull('discarded_at')->orderByDesc('updated_at')->limit(50)->get();
 
         return response()->json(['drafts' => $drafts->map(fn ($draft) => $this->summary($draft))]);
     }
