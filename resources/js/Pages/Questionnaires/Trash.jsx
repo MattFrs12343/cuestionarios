@@ -1,3 +1,4 @@
+import ShellIcon from '@/Components/AdminShell/ShellIcon';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 
@@ -20,10 +21,19 @@ export default function Trash({ entries, restored, team }) {
     return (
         <AuthenticatedLayout
             header={
-                <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6">
+                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
                     <h1 className="text-xl font-bold text-gray-800 dark:text-zinc-100 sm:text-2xl">
                         Lixeira de questionários
                     </h1>
+                    <div className="flex shrink-0 items-center gap-3 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-600 px-5 py-3 text-white shadow-lg">
+                        <ShellIcon name="trash" className="h-7 w-7" />
+                        <div className="leading-tight">
+                            <div className="text-2xl font-bold">{entries.total}</div>
+                            <div className="text-xs font-medium uppercase tracking-wider">
+                                {restored ? 'Restaurados' : 'Excluídos'}
+                            </div>
+                        </div>
+                    </div>
                 </div>
             }
         >
